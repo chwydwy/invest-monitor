@@ -96,7 +96,7 @@ def build_request(company, title, body, model=None, *, classify_importance=False
             "홍보, 단순 언급, 기존 보도의 반복, 새 투자 정보 없음은 exclude다. "
             "후속 보도는 새 금액, 결정, 실적, 차질 등 본문에서 확인된 변화만 평가한다. "
             "참고 제목과 같은 사건이라도 본문의 실질적 새 사실은 반영한다. 참고 제목만으로 새 사실을 단정하거나 요약하지 않는다. "
-            "exclude이면 분류 한 줄로 끝낸다. high 또는 normal이면 이어서 한국어 핵심 요약 2~3줄을 쓴다. "
+            "exclude이면 분류 한 줄로 끝낸다. high 또는 normal이면 한국어 핵심 요약을 2~3문장 쓰고 각 문장은 반드시 별도 줄에 쓴다. "
         ) + system["content"][end:]
         if recent_titles:
             data["messages"][1]["content"] += "\n기존 전송 대상의 참고 제목:\n" + "\n".join(recent_titles)
@@ -120,9 +120,14 @@ def parse_importance(content):
         importance = marker[1]
         if importance == 'exclude' and len(lines) == 1:
             return importance, ''
-        summary = '\n'.join(lines[1:]).strip()
-        if (importance != 'exclude' and 2 <= len(lines[1:]) <= 3 and
-                all(line.strip() for line in lines[1:]) and is_korean_summary(summary) and
+        summary_lines = [line.strip() for line in lines[1:] if line.strip()]
+        if len(summary_lines) == 1:
+            # Providers sometimes merge sentences into one line. Only repair
+            # explicit sentence boundaries, never fabricate a missing sentence.
+            summary_lines = re.split(r'(?<=[.!?])\s+(?=[가-힣A-Za-z0-9])', summary_lines[0])
+        summary = '\n'.join(summary_lines)
+        if (importance != 'exclude' and 2 <= len(summary_lines) <= 3 and
+                is_korean_summary(summary) and
                 not re.search(r'(?im)^\s*(?:IMPORTANCE|SCORE)\s*:|\b(?:NO_SEND|SEND)\b', summary)):
             return importance, summary
     raise ValueError('invalid news importance response')

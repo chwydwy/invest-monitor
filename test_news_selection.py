@@ -106,6 +106,8 @@ class SelectionTest(unittest.TestCase):
         with self.q.db() as db:
             self.assertEqual(db.execute('SELECT state FROM news_candidates').fetchone()[0],'batched')
             self.assertIsNone(db.execute('SELECT completed FROM news_batches').fetchone()[0])
+            result=json.loads(db.execute('SELECT result FROM jobs').fetchone()[0])
+            self.assertEqual((result['failure'],result['finish_reason']),('incomplete_generation','length'))
 
     def test_not_selected_body_expiry_and_id_dedup(self):
         self.candidate(1);self.q.put('body:1',dict(body='cache'))

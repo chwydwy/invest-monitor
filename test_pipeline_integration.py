@@ -76,12 +76,22 @@ class IntegrationTest(unittest.TestCase):
                 self.assertEqual(outputs[0][1]['importance'],label)
         for invalid in ('NO_SEND','IMPORTANCE: exclude\n요약','IMPORTANCE: unknown\n한국어\n요약','IMPORTANCE: normal\n요약'):
             with self.assertRaises(ValueError):self.runtime.parse(dict(source='news',payload=prepared),invalid)
+        result,_=self.runtime.parse(dict(source='news',payload=prepared),
+                                  'IMPORTANCE: high\n공급계약을 체결했다. 계약금액은 2조원이다.')
+        self.assertEqual(result['summary'],'공급계약을 체결했다.\n계약금액은 2조원이다.')
         self.q.enqueue('news','999_1',prepared)
         self.http.answer='SEND\n분류가 없다.\n따라서 실패한다.'
         self.assertEqual(tick(self.q,self.runtime.transport,self.runtime.parse),'format_retry')
         with self.q.db() as db:
             self.assertEqual(tuple(db.execute('SELECT state,reason FROM jobs').fetchone()),('pending','http_598'))
             self.assertEqual(db.execute('SELECT count(*) FROM outputs').fetchone()[0],0)
+            self.assertEqual(json.loads(db.execute('SELECT result FROM jobs').fetchone()[0])['failure'],'output_validation')
+
+    def test_pending_title_job_uses_new_completion_budget_without_changing_request(self):
+        payload={'kind':'title_selection','request':{'max_tokens':1000,'messages':[]}}
+        self.runtime.transport(dict(source='news',payload=payload))
+        self.assertEqual(self.http.calls[-1][2]['json']['max_tokens'],4096)
+        self.assertEqual(payload['request']['max_tokens'],1000)
 
     def test_dart_importance_keeps_priority_no_send_and_rejects_missing_label(self):
         self.runtime.settings['classify_importance']=True

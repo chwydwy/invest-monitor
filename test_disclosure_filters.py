@@ -31,6 +31,23 @@ class DisclosureFiltersTest(unittest.TestCase):
                       'LG - [보험거래관련] 투자판단 관련 주요경영사항']:
             self.assertIsNone(excluded_title_reason(title),title)
 
+    def test_reported_group_disclosure_suffixes(self):
+        for title in ('DL - 대규모기업집단현황공시[분기별공시(대표회사용)]',
+                      'DL이앤씨 - [기재정정] 대규모 기업집단 현황공시\n[분기별공시(개별회사용)]',
+                      '동원산업 - [기재정정]대규모기업집단현황공시[연1회공시및1/4분기용(대표회사)]',
+                      'DL이앤씨 - 대규모기업집단현황공시[연1회공시및1/4분기용(개별회사)]'):
+            self.assertEqual(excluded_title_reason(title),'title_type:대규모기업집단현황공시')
+        for title in ('DL - 대규모기업집단현황공시 관련 안내','DL - 대규모기업집단현황공시[기타]'):
+            self.assertIsNone(excluded_title_reason(title))
+
+    def test_dl_real_disclosure_pair_cleaned_source_excerpt(self):
+        common='1. 제목 | 하안주공9단지 재건축사업 시공사 선정 | 2. 주요내용 | 예상 공사비 : 9,309억원'
+        parent='투자판단 관련 주요경영사항 자회사인 | 디엘이앤씨 주식회사 | 의 주요경영사항신고 | '+common
+        self.assertEqual(self.decision(parent,'DL','DL - 투자판단관련주요경영사항 (자회사의 주요경영사항)'),
+                         dict(exclude=True,reason='subsidiary_in_universe',target_codes=['375500']))
+        self.assertFalse(self.decision(common,'DL이앤씨','DL이앤씨 - 투자판단관련주요경영사항')['exclude'])
+        self.assertFalse(self.decision(parent.replace(' 주식회사',' 주식회사 외 1개사'),'DL')['exclude'])
+
     def test_inside_target_alias_and_explicit_codes(self):
         for target in ['LG화학','(주) LG화학','LG화학 주식회사','엘에스일렉트릭',
                        'LSELECTRIC','LG화학 (종목코드: 051910)']:

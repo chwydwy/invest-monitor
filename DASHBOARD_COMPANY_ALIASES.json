@@ -2,6 +2,7 @@
   "schema_version": 1,
   "display_name_rule": "Use the current KRX listed issue name when verified; preserve legal names and former listed names as aliases. Never rewrite historical event names.",
   "companies": [
+    {"name": "DL이앤씨", "stock_code": "375500", "legal_name": "디엘이앤씨 주식회사", "aliases": ["디엘이앤씨", "DL E&C"], "source": "https://kind.krx.co.kr/external/2026/03/17/001290/20260317004757/11011.htm"},
     {"name": "엘에스일렉트릭", "stock_code": "010120", "legal_name": "엘에스일렉트릭 주식회사", "aliases": ["LSELECTRIC", "LS ELECTRIC", "LS일렉트릭"], "source": "https://kind.krx.co.kr/external/2026/05/14/000825/20260514001826/11013.htm"},
     {"name": "CJ ENM", "stock_code": "035760", "legal_name": "씨제이이엔엠 주식회사", "aliases": ["CJENM", "씨제이이엔엠"], "source": "https://kind.krx.co.kr/external/2026/03/18/002094/20260318009785/11011.htm"},
     {"name": "JYP Ent.", "stock_code": "035900", "legal_name": "주식회사 제이와이피엔터테인먼트", "aliases": ["JYPEnt.", "JYP Entertainment", "제이와이피엔터테인먼트"], "source": "https://kind.krx.co.kr/corpdetail/totalinfo.do?isurCd=03590&kisComCd=609790&method=searchTotalInfo&repIsuCd=KR7035900000"},

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 DEFAULTS = dict(enabled=False, batch_size=30, max_wait_seconds=1800,
                 recent_titles=40, selection_daily_limit=120, summary_daily_limit=480)
+TITLE_COMPLETION_LIMIT = 4096  # Reasoning and final JSON share this budget.
 
 
 def initialize(db):
@@ -57,7 +58,7 @@ def build_request(rows, recent, model):
 출력은 선택한 기사 번호의 JSON 배열만이다. 예: [1,3] 또는 []. 설명·코드블록·다른 필드는 금지한다.'''
     return dict(model=model,messages=[dict(role='system',content=system),
         dict(role='user',content=json.dumps(dict(articles=titles,recent_reference_titles=recent),ensure_ascii=False))],
-        max_tokens=1000)
+        max_tokens=TITLE_COMPLETION_LIMIT)
 
 
 def create_batch(queue, model):

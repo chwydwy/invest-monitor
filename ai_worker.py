@@ -35,19 +35,34 @@ def tick(queue, transport, parse, preflight=None):
             return 'network_retry'
         status = response.status_code
         if status == 200:
+            failure, finish_reason, usage = 'response_shape', None, None
             try:
-                content = response.json()['choices'][0]['message']['content']
-                if not isinstance(content, str) or not content.strip():
-                    raise ValueError('empty content')
+                data = response.json()
+                usage = data.get('usage') if isinstance(data,dict) else None
+                choice = data['choices'][0]
+                raw_finish = choice.get('finish_reason')
+                finish_reason = raw_finish if raw_finish in ('stop','length','content_filter','error','tool_calls') else None
                 if ((job['payload'].get('kind')=='title_selection' or job['payload'].get('importance_version')) and
-                    response.json()['choices'][0].get('finish_reason') not in (None,'stop')):
-                    raise ValueError('incomplete content')
+                    raw_finish not in (None,'stop')):
+                    failure = 'incomplete_generation'
+                    raise ValueError(failure)
+                content = choice['message'].get('content')
+                if not isinstance(content,str) or not content.strip():
+                    failure = 'empty_final_content'
+                    raise ValueError(failure)
+                failure = 'output_validation'
                 result, outputs = parse(job, content)
-            except (KeyError, IndexError, ValueError, TypeError):
-                queue.finish(job, 598, result={'invalid_content':locals().get('content')})
+            except (KeyError, IndexError, ValueError, TypeError, AttributeError):
+                usage = usage if isinstance(usage,dict) else {}
+                details = usage.get('completion_tokens_details')
+                reasoning = details.get('reasoning_tokens') if isinstance(details,dict) else None
+                completion = usage.get('completion_tokens')
+                queue.finish(job, 598, result=dict(failure=failure, finish_reason=finish_reason,
+                    completion_tokens=completion if type(completion) is int else None,
+                    reasoning_tokens=reasoning if type(reasoning) is int else None))
                 return 'format_retry'
             if isinstance(result,dict):
-                result['usage']=response.json().get('usage')
+                result['usage']=usage
             queue.finish(job, 200, result, outputs)
             return 'complete'
         headers = response.headers

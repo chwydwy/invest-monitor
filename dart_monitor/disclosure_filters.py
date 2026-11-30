@@ -6,8 +6,12 @@ EXCLUDED_TITLE_TYPES = frozenset({
     '특수관계인과의보험거래',
     '의결권대리행사권유참고서류',
     '주주명부폐쇄기간또는기준일설정',
+    '대규모기업집단현황공시',
 })
 CORRECTION_PREFIX = re.compile(r'^(?:\[(?:기재정정|첨부정정|정정)\]|\((?:기재정정|첨부정정|정정)\))')
+GROUP_REPORT_TYPE = re.compile(
+    r'대규모기업집단현황공시\[(?:분기별공시\((?:대표|개별)회사용\)|연1회공시및1/4분기용\((?:대표|개별)회사(?:용)?\))\]'
+)
 
 
 def compact(text):
@@ -38,6 +42,8 @@ def title_type(title, company=None):
 
 def excluded_title_reason(title, company=None):
     kind = title_type(title,company)
+    if GROUP_REPORT_TYPE.fullmatch(kind):
+        kind = '대규모기업집단현황공시'
     return 'title_type:' + kind if kind in EXCLUDED_TITLE_TYPES else None
 
 
@@ -51,7 +57,8 @@ def _name_key(name):
 def subsidiary_decision(title, body, reporter, companies, aliases):
     """Only the declaration '자회사인 X 의 주요경영사항신고' is evidence.
 
-    Never select arbitrary companies mentioned in the report or acquisition
+    Resolve the declared full legal name through the same verified company
+    identities as the listed name. Never select companies merely mentioned in the report or acquisition
     target fields. Multiple/nested declarations are retained for review.
     """
     if not re.search(r'(?:자회사|종속회사)의주요경영사항', compact(title)):
