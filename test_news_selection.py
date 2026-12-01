@@ -156,6 +156,27 @@ class SelectionTest(unittest.TestCase):
         self.now=(int(self.now//86400)+1)*86400
         self.assertEqual(self.q.reserve()['payload']['kind'],'title_selection')
 
+    def test_three_same_day_title_turns_then_carryover_without_resetting_on_restart(self):
+        from datetime import datetime
+        self.now=datetime.fromisoformat('2026-12-01T23:57:00+09:00').timestamp()
+        self.q.news_policy['batch_size']=1
+        for n in range(2):
+            self.candidate(n)
+            create_batch(self.q,'free')
+            self.now+=1
+        self.now+=600
+        for n in range(2,6):
+            self.candidate(n)
+            create_batch(self.q,'free')
+            self.now+=1
+        for expected in (2,3,4,0,5,1):
+            reopened=Queue(self.path,lambda:self.now)
+            reopened.news_policy=self.q.news_policy
+            job=reopened.reserve()
+            self.assertEqual(job['payload']['article_ids'],[str(expected)])
+            reopened.finish(job,200,dict(selected=[]))
+            self.now+=60
+
     def test_cutover_keeps_cursor_and_ignores_pre_cutover_publications(self):
         from datetime import datetime, timezone
         self.q.put('cursor',1);retire(self.q,self.now)

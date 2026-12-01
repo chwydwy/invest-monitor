@@ -4,10 +4,11 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from operations_metrics import initialize as initialize_metrics, mark
+from operations_metrics import KST, initialize as initialize_metrics, mark
 import news_selection
 
 DEFAULTS = dict(interval=60, total=900, news=600, dart=200, retry=100, max_attempts=3)
+FRESH_TITLE_TURNS = 3
 
 
 class Queue:
@@ -135,15 +136,26 @@ class Queue:
                 return None
             last_source = meta.get('last_source', 'news')
             sources = ['dart', 'news'] if last_source == 'news' else ['news', 'dart']
+            local_now = datetime.fromtimestamp(now, KST)
+            local_day = local_now.date().isoformat()
+            midnight = local_now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+            previous = meta.get('title_rotation', {})
+            fresh_turns = previous.get('fresh_turns', 0) if previous.get('day') == local_day else 0
+            prefer_today = fresh_turns < FRESH_TITLE_TURNS
             for source in sources:
                 stage_used={r[0]:r[1] for r in db.execute("SELECT CASE WHEN json_extract(j.payload,'$.kind')='title_selection' THEN 'selection' ELSE 'summary' END,count(*) FROM attempts a JOIN jobs j ON j.id=a.job WHERE j.source='news' AND a.day=? AND a.bucket='news' GROUP BY 1",(day,))}
                 summary_pending=db.execute("SELECT count(*) FROM jobs WHERE source='news' AND state='pending' AND coalesce(json_extract(payload,'$.kind'),'')!='title_selection' AND attempts=0").fetchone()[0]
-                for row in db.execute("SELECT * FROM jobs WHERE source=? AND state='pending' AND due<=? ORDER BY CASE WHEN json_extract(payload,'$.kind')='title_selection' THEN 1 ELSE 0 END,created,id", (source, now)):
+                rows = db.execute("""SELECT * FROM jobs WHERE source=? AND state='pending' AND due<=?
+                    ORDER BY CASE WHEN json_extract(payload,'$.kind')='title_selection' THEN
+                        CASE WHEN (created>=?)=? THEN 1 ELSE 2 END ELSE 0 END,created,id""",
+                    (source, now, midnight, prefer_today))
+                for row in rows:
                     bucket = 'retry' if row['attempts'] else source
                     if used.get(bucket, 0) >= self.limits[bucket]:
                         continue
+                    payload = json.loads(row['payload'])
+                    selection = source == 'news' and payload.get('kind') == 'title_selection'
                     if source=='news' and self.news_policy['enabled']:
-                        selection=json.loads(row['payload']).get('kind')=='title_selection'
                         summary_left=self.news_policy['summary_daily_limit']-stage_used.get('summary',0)
                         if selection and (summary_left<=summary_pending or
                             (not row['attempts'] and stage_used.get('selection',0)>=self.news_policy['selection_daily_limit'])):
@@ -153,7 +165,11 @@ class Queue:
                     attempt = db.execute('INSERT INTO attempts(job,day,bucket,started,outcome) VALUES (?,?,?,?,?)',
                                          (row['id'], day, bucket, now, 'running')).lastrowid
                     db.execute('INSERT OR REPLACE INTO meta VALUES (?,?)', ('last_source', json.dumps(source)))
-                    return dict(row, attempt_id=attempt, payload=json.loads(row['payload']))
+                    if selection:
+                        next_turns = min(fresh_turns + 1, FRESH_TITLE_TURNS) if row['created'] >= midnight else 0
+                        db.execute('INSERT OR REPLACE INTO meta VALUES (?,?)',
+                                   ('title_rotation', json.dumps(dict(day=local_day, fresh_turns=next_turns))))
+                    return dict(row, attempt_id=attempt, payload=payload)
         return None
 
     def finish(self, job, status, result=None, outputs=(), retry_after=0, daily=False):
