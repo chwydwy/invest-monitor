@@ -403,6 +403,8 @@ class Runtime:
         if payload.get('kind')=='title_selection':
             # Pending batches already contain the old 1000-token cap.
             request['max_tokens']=news_selection.TITLE_COMPLETION_LIMIT
+            if request.get('model')=='nvidia/nemotron-3-ultra-550b-a55b:free':
+                request['reasoning']={'max_tokens':news_selection.TITLE_REASONING_LIMIT}
         return self.http.post('https://openrouter.ai/api/v1/chat/completions',
             headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},
             json=request,timeout=60)

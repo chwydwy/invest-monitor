@@ -2,10 +2,12 @@
 import json
 import uuid
 from datetime import datetime, timezone
+from ai_worker import InvalidAIOutput
 
 DEFAULTS = dict(enabled=False, batch_size=30, max_wait_seconds=1800,
                 recent_titles=40, selection_daily_limit=120, summary_daily_limit=480)
 TITLE_COMPLETION_LIMIT = 4096  # Reasoning and final JSON share this budget.
+TITLE_REASONING_LIMIT = 2048
 
 
 def initialize(db):
@@ -92,10 +94,15 @@ def create_batch(queue, model):
 
 
 def parse_selection(job, content):
-    selected=json.loads(content)
-    if not isinstance(selected,list) or any(type(n) is not int for n in selected):raise ValueError('selection must be integer array')
+    try:
+        selected=json.loads(content)
+    except json.JSONDecodeError as exc:
+        raise InvalidAIOutput('selection_invalid_json') from exc
+    if not isinstance(selected,list) or any(type(n) is not int for n in selected):
+        raise InvalidAIOutput('selection_invalid_shape')
     size=len(job['payload']['article_ids'])
-    if len(set(selected))!=len(selected) or any(n<1 or n>size for n in selected):raise ValueError('selection number out of range')
+    if len(set(selected))!=len(selected) or any(n<1 or n>size for n in selected):
+        raise InvalidAIOutput('selection_invalid_numbers')
     return dict(kind='title_selection',selected=selected),[]
 
 

@@ -1,6 +1,7 @@
 """Existing production prompt and validation, without credentials or I/O."""
 import re
 from difflib import SequenceMatcher
+from ai_worker import InvalidAIOutput
 from .news_quality import has_new_headline_fact, has_material_update, same_issue
 
 def normalize_for_comparison(text):
@@ -115,19 +116,27 @@ def parse_response(content):
 
 def parse_importance(content):
     lines = content.strip().splitlines()
-    marker = re.fullmatch(r'IMPORTANCE: (high|normal|exclude)', lines[0].strip()) if lines else None
-    if marker:
-        importance = marker[1]
-        if importance == 'exclude' and len(lines) == 1:
-            return importance, ''
-        summary_lines = [line.strip() for line in lines[1:] if line.strip()]
-        if len(summary_lines) == 1:
-            # Providers sometimes merge sentences into one line. Only repair
-            # explicit sentence boundaries, never fabricate a missing sentence.
-            summary_lines = re.split(r'(?<=[.!?])\s+(?=[가-힣A-Za-z0-9])', summary_lines[0])
-        summary = '\n'.join(summary_lines)
-        if (importance != 'exclude' and 2 <= len(summary_lines) <= 3 and
-                is_korean_summary(summary) and
-                not re.search(r'(?im)^\s*(?:IMPORTANCE|SCORE)\s*:|\b(?:NO_SEND|SEND)\b', summary)):
-            return importance, summary
-    raise ValueError('invalid news importance response')
+    first = lines[0].strip() if lines else ''
+    marker = re.fullmatch(r'IMPORTANCE: (high|normal|exclude)', first)
+    if not marker:
+        other = re.search(r'(?i)\bIMPORTANCE\b\s*[:：]\s*(.*)', first)
+        if other is None:
+            raise InvalidAIOutput('importance_missing')
+        if not re.search(r'(?i)\b(?:high|normal|exclude)\b', other[1]):
+            raise InvalidAIOutput('importance_invalid_value')
+        raise InvalidAIOutput('importance_marker_format')
+    importance = marker[1]
+    if importance == 'exclude' and len(lines) == 1:
+        return importance, ''
+    summary_lines = [line.strip() for line in lines[1:] if line.strip()]
+    if len(summary_lines) == 1:
+        # Only repair explicit sentence boundaries.
+        summary_lines = re.split(r'(?<=[.!?])\s+(?=[가-힣A-Za-z0-9])', summary_lines[0])
+    summary = '\n'.join(summary_lines)
+    if importance == 'exclude' or re.search(r'(?im)(?:^\s*\**\s*(?:IMPORTANCE|SCORE)\s*[:：]|\b(?:NO_SEND|SEND)\b)', summary):
+        raise InvalidAIOutput('summary_unexpected_content')
+    if not 2 <= len(summary_lines) <= 3:
+        raise InvalidAIOutput('summary_line_count')
+    if not is_korean_summary(summary):
+        raise InvalidAIOutput('summary_language')
+    return importance, summary

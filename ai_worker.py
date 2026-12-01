@@ -1,11 +1,35 @@
 """Single analysis call per tick; callbacks build and validate existing prompts."""
 from email.utils import parsedate_to_datetime
+import json
 from dashboard_sender import exclusive_lock
 from operations_metrics import mark
 
 
 class DeliveryHold(Exception):
     pass
+
+
+class InvalidAIOutput(ValueError):
+    """A parser-defined failure code, with no model text."""
+
+
+def attempt_diagnostics(job, status=None, failure=None, finish_reason=None, usage=None):
+    usage = usage if isinstance(usage, dict) else {}
+    details = usage.get('completion_tokens_details')
+    reasoning = details.get('reasoning_tokens') if isinstance(details, dict) else None
+    counts = dict(prompt_tokens=usage.get('prompt_tokens'),
+                  completion_tokens=usage.get('completion_tokens'), reasoning_tokens=reasoning)
+    diag = dict(http_status=status, failure=failure, finish_reason=finish_reason,
+                **{k: v if type(v) is int and v >= 0 else None for k, v in counts.items()})
+    if job['payload'].get('kind') == 'title_selection':
+        articles = job['payload'].get('article_ids')
+        diag['batch_size'] = len(articles) if isinstance(articles, list) else None
+        try:
+            prompt = json.loads(job['payload']['request']['messages'][-1]['content'])
+            diag['reference_titles'] = len(prompt['recent_reference_titles'])
+        except (KeyError, IndexError, TypeError, ValueError):
+            diag['reference_titles'] = None
+    return diag
 
 
 def retry_seconds(headers, now):
@@ -31,7 +55,7 @@ def tick(queue, transport, parse, preflight=None):
         try:
             response = transport(job)
         except Exception:
-            queue.finish(job, 599)
+            queue.finish(job, 599, diagnostics=attempt_diagnostics(job, failure='network_error'))
             return 'network_retry'
         status = response.status_code
         if status == 200:
@@ -52,18 +76,16 @@ def tick(queue, transport, parse, preflight=None):
                     raise ValueError(failure)
                 failure = 'output_validation'
                 result, outputs = parse(job, content)
-            except (KeyError, IndexError, ValueError, TypeError, AttributeError):
-                usage = usage if isinstance(usage,dict) else {}
-                details = usage.get('completion_tokens_details')
-                reasoning = details.get('reasoning_tokens') if isinstance(details,dict) else None
-                completion = usage.get('completion_tokens')
-                queue.finish(job, 598, result=dict(failure=failure, finish_reason=finish_reason,
-                    completion_tokens=completion if type(completion) is int else None,
-                    reasoning_tokens=reasoning if type(reasoning) is int else None))
+            except (KeyError, IndexError, ValueError, TypeError, AttributeError) as exc:
+                if isinstance(exc, InvalidAIOutput):
+                    failure = str(exc)
+                diag = attempt_diagnostics(job, status, failure, finish_reason, usage)
+                queue.finish(job, 598, result=diag, diagnostics=diag)
                 return 'format_retry'
             if isinstance(result,dict):
                 result['usage']=usage
-            queue.finish(job, 200, result, outputs)
+            queue.finish(job, 200, result, outputs,
+                         diagnostics=attempt_diagnostics(job, status, finish_reason=finish_reason, usage=usage))
             return 'complete'
         headers = response.headers
         delay = retry_seconds(headers, queue.clock())
@@ -83,7 +105,8 @@ def tick(queue, transport, parse, preflight=None):
                 daily = any(word in message for word in ('daily','per day','per-day'))
             except (ValueError, TypeError):
                 pass
-        queue.finish(job, status, result={'http_status':status,'retry_after_seconds':delay,'daily_limit':daily},retry_after=delay, daily=daily)
+        queue.finish(job, status, result={'http_status':status,'retry_after_seconds':delay,'daily_limit':daily},
+                     retry_after=delay, daily=daily, diagnostics=attempt_diagnostics(job, status, 'http_error'))
         return 'http_' + str(status)
 
 

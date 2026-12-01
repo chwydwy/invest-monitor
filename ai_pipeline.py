@@ -39,6 +39,11 @@ class Queue:
             ''')
             initialize_metrics(db,self.clock())
             news_selection.initialize(db)
+            attempt_columns = {row[1] for row in db.execute('PRAGMA table_info(attempts)')}
+            if 'stage' not in attempt_columns:
+                db.execute('ALTER TABLE attempts ADD COLUMN stage TEXT')
+            if 'diagnostics' not in attempt_columns:
+                db.execute('ALTER TABLE attempts ADD COLUMN diagnostics TEXT')
 
     def record(self,source=None,metric=None,item=None,success=None):
         try:
@@ -112,7 +117,8 @@ class Queue:
         # HTTP request has uncertain provider usage: retain its charged attempt.
         with self.db() as db:
             db.execute("UPDATE jobs SET state=CASE WHEN attempts>=? THEN 'hold' ELSE 'pending' END,reason='interrupted_request' WHERE state='running'",(self.limits['max_attempts'],))
-            db.execute("UPDATE attempts SET outcome='unknown_after_restart' WHERE outcome='running'")
+            db.execute("UPDATE attempts SET outcome='unknown_after_restart', diagnostics=? WHERE outcome='running'",
+                       (json.dumps({'failure': 'interrupted_request'}),))
 
     def reserve(self):
         now = self.clock()
@@ -162,8 +168,9 @@ class Queue:
                             continue
                         if not selection and not row['attempts'] and summary_left<=0:continue
                     db.execute("UPDATE jobs SET state='running',attempts=attempts+1 WHERE id=?", (row['id'],))
-                    attempt = db.execute('INSERT INTO attempts(job,day,bucket,started,outcome) VALUES (?,?,?,?,?)',
-                                         (row['id'], day, bucket, now, 'running')).lastrowid
+                    stage = 'title_selection' if selection else 'news_summary' if source == 'news' else 'dart'
+                    attempt = db.execute('INSERT INTO attempts(job,day,bucket,started,outcome,stage) VALUES (?,?,?,?,?,?)',
+                                         (row['id'], day, bucket, now, 'running', stage)).lastrowid
                     db.execute('INSERT OR REPLACE INTO meta VALUES (?,?)', ('last_source', json.dumps(source)))
                     if selection:
                         next_turns = min(fresh_turns + 1, FRESH_TITLE_TURNS) if row['created'] >= midnight else 0
@@ -172,7 +179,7 @@ class Queue:
                     return dict(row, attempt_id=attempt, payload=payload)
         return None
 
-    def finish(self, job, status, result=None, outputs=(), retry_after=0, daily=False):
+    def finish(self, job, status, result=None, outputs=(), retry_after=0, daily=False, diagnostics=None):
         now = self.clock()
         attempts = job['attempts'] + 1
         reason = 'http_' + str(status)
@@ -199,8 +206,9 @@ class Queue:
                     db.execute('INSERT OR REPLACE INTO meta VALUES (?,?)', ('pause_reason',json.dumps('daily_limit' if daily else 'rate_limit')))
             db.execute('UPDATE jobs SET state=?,due=?,result=?,reason=? WHERE id=?',
                        (state, due, json.dumps(result, ensure_ascii=False), reason, job['id']))
-            db.execute('UPDATE attempts SET outcome=? WHERE id=?',
-                       ('success' if status == 200 else reason, job['attempt_id']))
+            db.execute('UPDATE attempts SET outcome=?,diagnostics=? WHERE id=?',
+                       ('success' if status == 200 else reason,
+                        json.dumps(diagnostics) if diagnostics is not None else None, job['attempt_id']))
             selection=job['payload'].get('kind')=='title_selection'
             if selection:
                 db.execute('UPDATE news_batches SET state=? WHERE id=?',(state,job['payload']['batch_id']))

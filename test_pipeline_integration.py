@@ -85,13 +85,41 @@ class IntegrationTest(unittest.TestCase):
         with self.q.db() as db:
             self.assertEqual(tuple(db.execute('SELECT state,reason FROM jobs').fetchone()),('pending','http_598'))
             self.assertEqual(db.execute('SELECT count(*) FROM outputs').fetchone()[0],0)
-            self.assertEqual(json.loads(db.execute('SELECT result FROM jobs').fetchone()[0])['failure'],'output_validation')
+            self.assertEqual(json.loads(db.execute('SELECT result FROM jobs').fetchone()[0])['failure'],'importance_missing')
+        self.now+=120
+        self.http.answer='IMPORTANCE: exclude'
+        self.assertEqual(tick(self.q,self.runtime.transport,self.runtime.parse),'complete')
+        with self.q.db() as db:
+            attempts=list(db.execute('SELECT bucket,stage,outcome,diagnostics FROM attempts ORDER BY id'))
+            self.assertEqual([tuple(row)[:3] for row in attempts],
+                             [('news','news_summary','http_598'),('retry','news_summary','success')])
+            self.assertEqual(json.loads(attempts[0]['diagnostics'])['failure'],'importance_missing')
+            self.assertIsNone(json.loads(attempts[1]['diagnostics'])['failure'])
+            self.assertNotIn('분류가 없다',attempts[0]['diagnostics'])
 
     def test_pending_title_job_uses_new_completion_budget_without_changing_request(self):
-        payload={'kind':'title_selection','request':{'max_tokens':1000,'messages':[]}}
+        payload={'kind':'title_selection','request':{'model':'nvidia/nemotron-3-ultra-550b-a55b:free',
+                   'max_tokens':1000,'messages':[]}}
         self.runtime.transport(dict(source='news',payload=payload))
         self.assertEqual(self.http.calls[-1][2]['json']['max_tokens'],4096)
+        self.assertEqual(self.http.calls[-1][2]['json']['reasoning'],{'max_tokens':2048})
         self.assertEqual(payload['request']['max_tokens'],1000)
+
+    def test_news_attempt_records_distinguish_empty_http_and_network(self):
+        self.q.enqueue('news','trace',dict(kind='news_summary',importance_version=1))
+        empty=Response(dict(choices=[dict(message=dict(content=''),finish_reason='stop')]))
+        self.assertEqual(tick(self.q,lambda _:empty,self.runtime.parse),'format_retry')
+        self.now+=120
+        self.assertEqual(tick(self.q,lambda _:Response({},status=503),self.runtime.parse),'http_503')
+        self.now+=120
+        def timeout(_):
+            raise requests.Timeout('request details should not be stored')
+        self.assertEqual(tick(self.q,timeout,self.runtime.parse),'network_retry')
+        with self.q.db() as db:
+            rows=[json.loads(r[0]) for r in db.execute('SELECT diagnostics FROM attempts ORDER BY id')]
+        self.assertEqual([(r['failure'],r['http_status']) for r in rows],
+                         [('empty_final_content',200),('http_error',503),('network_error',None)])
+        self.assertNotIn('request details',str(rows))
 
     def test_dart_importance_keeps_priority_no_send_and_rejects_missing_label(self):
         self.runtime.settings['classify_importance']=True

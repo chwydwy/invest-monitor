@@ -101,13 +101,17 @@ class SelectionTest(unittest.TestCase):
 
     def test_truncated_response_is_not_zero(self):
         self.candidate(1);self.now+=1800;create_batch(self.q,'free')
-        response=Response(dict(choices=[dict(message=dict(content='[]'),finish_reason='length')]))
+        response=Response(dict(choices=[dict(message=dict(content='[]'),finish_reason='length')],
+                               usage=dict(completion_tokens=4096,completion_tokens_details=dict(reasoning_tokens=4096))))
         self.assertEqual(tick(self.q,lambda j:response,parse_selection),'format_retry')
         with self.q.db() as db:
             self.assertEqual(db.execute('SELECT state FROM news_candidates').fetchone()[0],'batched')
             self.assertIsNone(db.execute('SELECT completed FROM news_batches').fetchone()[0])
             result=json.loads(db.execute('SELECT result FROM jobs').fetchone()[0])
             self.assertEqual((result['failure'],result['finish_reason']),('incomplete_generation','length'))
+            recorded=json.loads(db.execute('SELECT diagnostics FROM attempts').fetchone()[0])
+            self.assertEqual((recorded['completion_tokens'],recorded['reasoning_tokens']), (4096,4096))
+            self.assertEqual((recorded['batch_size'],recorded['reference_titles']), (1,0))
 
     def test_not_selected_body_expiry_and_id_dedup(self):
         self.candidate(1);self.q.put('body:1',dict(body='cache'))
