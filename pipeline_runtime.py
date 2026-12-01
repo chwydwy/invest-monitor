@@ -154,7 +154,8 @@ class Runtime:
         if self.q.clock() < self.q.get('scan_provider_pause',0):
             return 'provider_pause'
         scanner = Scanner(self.q,self.companies,self.settings['news_start_at'],
-                          self.settings.get('news_interval',45),self.settings.get('max_pages',5))
+                          self.settings.get('news_interval',45),self.settings.get('max_pages',5),
+                          observe=lambda fields:print(json.dumps(fields),flush=True))
         return scanner.step(self.fetch_news_page,active_news(self.q.clock()))
 
     def _legacy_ids(self):

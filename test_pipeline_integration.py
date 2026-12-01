@@ -247,20 +247,33 @@ class IntegrationTest(unittest.TestCase):
         from news_scan import Scanner
         page_data={'clusters':[{'items':[dict(officeId='999',articleId='100',officeName='가상언론',
                           title='LG화학 공급계약',datetime='202611231804')]}]}
-        scanner=Scanner(self.q,self.runtime.companies,'2026-11-23T00:00:00+09:00',pages=2)
+        observed=[]
+        scanner=Scanner(self.q,self.runtime.companies,'2026-11-23T00:00:00+09:00',interval=20,pages=2,
+                        observe=observed.append)
+        first_start=self.now
         with patch.object(self.http,'get',return_value=Response(page_data)) as get:
             self.assertEqual(scanner.step(self.runtime.fetch_news_page),'more_pages')
             self.assertEqual(get.call_args.kwargs['params']['page'],1)
-        self.now+=45
+        self.now+=19
         reopened=Queue(self.q.path,lambda:self.now)
-        scanner=Scanner(reopened,self.runtime.companies,'2026-11-23T00:00:00+09:00',pages=2)
+        scanner=Scanner(reopened,self.runtime.companies,'2026-11-23T00:00:00+09:00',interval=20,pages=2,
+                        observe=observed.append)
         with patch.object(self.http,'get',return_value=Response({'clusters':[]})) as get:
+            self.assertEqual(scanner.step(self.runtime.fetch_news_page),'waiting')
+            get.assert_not_called()
+            self.now+=1
             self.assertEqual(scanner.step(self.runtime.fetch_news_page),'success')
             self.assertEqual(get.call_args.kwargs['params']['page'],2)
         self.assertEqual(reopened.get('cursor'),1)
-        self.now+=45
+        self.now+=19
         with patch.object(self.http,'get',return_value=Response(status=429,headers={'Retry-After':'900'})):
+            self.assertEqual(scanner.step(self.runtime.fetch_news_page),'waiting')
+            self.now+=1
             self.assertEqual(scanner.step(self.runtime.fetch_news_page),'HTTPError')
+        self.assertEqual([(row['page'],row['started']-first_start,row['http_status']) for row in observed],
+                         [(1,0,200),(2,20,200),(1,40,429)])
+        self.assertEqual(reopened.get('scan_due'),self.now+300)
+        self.assertEqual(reopened.get('scan_provider_pause'),self.now+900)
         self.assertEqual(self.runtime.news_step(),'provider_pause')
 
     def test_uncertain_telegram_is_not_automatically_resent(self):

@@ -4,7 +4,7 @@
   "ai_db": "/home/pi5dart/.local/state/invest-monitor/analysis.sqlite3",
   "dashboard_db": "/home/pi5dart/workspace/dashboard_outbox.sqlite3",
   "news_start_at": "REPLACE_WITH_ACTUAL_EXPANSION_START_ISO8601_WITH_OFFSET",
-  "news_interval": 45,
+  "news_interval": 20,
   "max_pages": 5,
   "page_size": 15,
   "news_selection": {

@@ -25,14 +25,22 @@ def universe(root=None):
 
 
 class Scanner:
-    def __init__(self, queue, companies, start_at, interval=45, pages=5):
+    def __init__(self, queue, companies, start_at, interval=45, pages=5, observe=None):
         self.q, self.companies = queue, companies
         self.start = datetime.fromisoformat(start_at)
         if self.start.tzinfo is None:
             raise ValueError('expansion start requires an explicit timezone')
         if not companies or pages<1:
             raise ValueError('companies and a positive page limit are required')
-        self.interval, self.pages = max(45, interval), pages
+        self.interval, self.pages = max(20, interval), pages
+        self.observe = observe
+
+    def record_observation(self, **fields):
+        if self.observe:
+            try:
+                self.observe(fields)
+            except OSError:
+                pass
 
     def step(self, fetch, active=True):
         if not active:
@@ -60,7 +68,17 @@ class Scanner:
         try:
             for _ in range(1):
                 last_start = self.q.clock()
-                batch, exhausted = fetch(code, page)
+                try:
+                    batch, exhausted = fetch(code, page)
+                except Exception as exc:
+                    status = getattr(getattr(exc, 'response', None), 'status_code', None)
+                    self.record_observation(event='news_list_request', code=code, page=page,
+                        started=last_start, elapsed=self.q.clock()-last_start, interval=self.interval,
+                        result=type(exc).__name__, http_status=status)
+                    raise
+                self.record_observation(event='news_list_request', code=code, page=page,
+                    started=last_start, elapsed=self.q.clock()-last_start, interval=self.interval,
+                    result='success', http_status=200)
                 for item in batch:
                     date = datetime.fromisoformat(item['published_at'])
                     if date < max(boundary, floor):
@@ -93,7 +111,10 @@ class Scanner:
         self.q.put('scan_progress', {})
         started = self.q.get('cycle_started', now)
         if cursor + 1 == len(self.companies):
-            self.q.put('cycle_seconds', self.q.clock() - started)
-            started = self.q.clock()
+            completed = self.q.clock()
+            self.q.put('cycle_seconds', completed - started)
+            self.record_observation(event='news_list_cycle', cycle_started=started, completed=completed,
+                                    elapsed=completed-started, company_count=len(self.companies))
+            started = completed
         self.q.put('cycle_started', started)
         return gap or 'success'
