@@ -114,10 +114,18 @@ def _classify(call, response, now, delay):
     status, data = response.status, response.data
     if status == 200:
         actual = usage(call.model, data)
+        candidates = data.get('candidates') if call.model == FLASH and isinstance(data, dict) else None
+        finish = (candidates[0].get('finishReason') if isinstance(candidates, list) and candidates and
+                  isinstance(candidates[0], dict) else None)
+        if finish not in ('STOP', 'MAX_TOKENS', 'SAFETY', 'RECITATION', 'LANGUAGE', 'OTHER',
+                          'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'MALFORMED_FUNCTION_CALL',
+                          'IMAGE_SAFETY', 'UNEXPECTED_TOOL_CALL', 'TOO_MANY_TOOL_CALLS',
+                          'FINISH_REASON_UNSPECIFIED'):
+            finish = None
         try:
-            return Result('complete', 'ok', value=parse_answer(call, data), usage=actual), None
+            return Result('complete', 'ok', value=parse_answer(call, data), usage=actual, finish_reason=finish), None
         except InvalidAnswer as exc:
-            return Result('held', str(exc), usage=actual), None
+            return Result('held', str(exc), usage=actual, finish_reason=finish), None
     error, details = _error_details(data)
     if status == 429:
         daily = _daily_quota(error, details)
@@ -173,7 +181,8 @@ class Trial:
                     type(approved.attempts) is not int or not 1 <= approved.attempts <= 2):
                 return Result('held', 'live_free_project_or_limits_unverified')
             key = os.environ.get(KEY_ENV, '').strip()
-            if not re.fullmatch(r'[A-Za-z0-9_-]+', key):
+            # AI Studio authorization keys can contain a dot (for example, AQ.).
+            if not re.fullmatch(r'[A-Za-z0-9_.-]+', key):
                 return Result('held', 'live_test_key_missing_or_invalid')
             transport, cap, mode = lambda url, body: _post(url, body, key), approved.attempts, 'live'
         admission = self.ledger.reserve(self.project, mode, operation, call, self.clock(),

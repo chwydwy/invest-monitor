@@ -29,6 +29,7 @@ class Result:
     retry_at: float | None = None
     value: object = None
     usage: dict | None = None
+    finish_reason: str | None = None
 
 
 def pacific_day(now):
@@ -76,9 +77,12 @@ class Ledger:
                     model TEXT NOT NULL, operation TEXT NOT NULL, digest TEXT NOT NULL,
                     started REAL NOT NULL, pacific_day TEXT NOT NULL, estimated_input INTEGER NOT NULL,
                     actual_input INTEGER, actual_output INTEGER, actual_thinking INTEGER, actual_total INTEGER,
-                    state TEXT NOT NULL, reason TEXT NOT NULL, retry_at REAL, http_status INTEGER
+                    state TEXT NOT NULL, reason TEXT NOT NULL, retry_at REAL, http_status INTEGER,
+                    finish_reason TEXT
                 )
             ''')
+            if 'finish_reason' not in {row[1] for row in db.execute('PRAGMA table_info(gemini_attempts)')}:
+                db.execute('ALTER TABLE gemini_attempts ADD COLUMN finish_reason TEXT')
             db.execute('''CREATE INDEX IF NOT EXISTS gemini_budget_window
                 ON gemini_attempts(project, mode, started)''')
             db.execute('''CREATE INDEX IF NOT EXISTS gemini_budget_day
@@ -150,9 +154,9 @@ class Ledger:
     def finish(self, attempt, result, status, cooldown=None):
         observed = result.usage or {}
         with self.write() as db:
-            db.execute('''UPDATE gemini_attempts SET state=?,reason=?,retry_at=?,http_status=?,
+            db.execute('''UPDATE gemini_attempts SET state=?,reason=?,retry_at=?,http_status=?,finish_reason=?,
                 actual_input=?,actual_output=?,actual_thinking=?,actual_total=? WHERE id=?''',
-                       (result.state, result.reason, result.retry_at, status,
+                       (result.state, result.reason, result.retry_at, status, result.finish_reason,
                         observed.get('input'), observed.get('output'), observed.get('thinking'),
                         observed.get('total'), attempt))
             if cooldown:
@@ -171,6 +175,9 @@ class Ledger:
                 WHERE type='table' AND name='gemini_attempts'""").fetchone():
                 return []
             db.row_factory = sqlite3.Row
-            return [dict(row) for row in db.execute('''SELECT project,mode,model,operation,started,pacific_day,
+            finish = ('finish_reason' if 'finish_reason' in
+                      {row[1] for row in db.execute('PRAGMA table_info(gemini_attempts)')}
+                      else 'NULL AS finish_reason')
+            return [dict(row) for row in db.execute(f'''SELECT project,mode,model,operation,started,pacific_day,
                 estimated_input,actual_input,actual_output,actual_thinking,actual_total,state,reason,
-                retry_at,http_status FROM gemini_attempts ORDER BY id''')]
+                retry_at,http_status,{finish} FROM gemini_attempts ORDER BY id''')]

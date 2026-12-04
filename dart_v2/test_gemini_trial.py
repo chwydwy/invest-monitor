@@ -287,3 +287,14 @@ print(json.dumps([result.state, result.reason, result.retry_at, len(trial.ledger
                              .reason, 'live_trial_limit')
             self.assertEqual(mock_post.call_count, 2)
         self.assertNotIn('mock-only', self.db.read_bytes().decode('utf-8', errors='ignore'))
+
+    def test_live_accepts_dotted_auth_key_without_accepting_header_breaks(self):
+        approved = LiveApproval('test-project', self.limits, True, True, 2)
+        trial = self.trial(live=True, transport=None, approval=approved)
+        with patch('dart_v2.gemini_trial._post', return_value=flash_response()) as mock_post:
+            with patch.dict(os.environ, {KEY_ENV: 'AQ.fixture\r\nX-Test: injected'}):
+                self.assertEqual(trial.attempt('one', FLASH_CALL).reason, 'live_test_key_missing_or_invalid')
+                mock_post.assert_not_called()
+            with patch.dict(os.environ, {KEY_ENV: 'AQ.fixture-only'}):
+                self.assertEqual(trial.attempt('one', FLASH_CALL).state, 'complete')
+            mock_post.assert_called_once_with(ENDPOINTS[FLASH], FLASH_CALL.body, 'AQ.fixture-only')
