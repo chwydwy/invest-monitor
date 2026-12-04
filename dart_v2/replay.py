@@ -4,6 +4,7 @@ import re
 import sqlite3
 import stat
 from contextlib import closing
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import gettempdir
 from urllib.parse import parse_qs, urlsplit
@@ -22,6 +23,20 @@ CREATE TABLE IF NOT EXISTS rss_items (
     creator_original TEXT,
     link_original TEXT,
     published_at_original TEXT
+)
+'''
+CAPTURE_SCHEMA = '''
+CREATE TABLE IF NOT EXISTS rss_capture (
+    item_key TEXT PRIMARY KEY REFERENCES rss_items(item_key),
+    collected_at TEXT NOT NULL
+)
+'''
+CONFLICT_SCHEMA = '''
+CREATE TABLE IF NOT EXISTS rss_conflicts (
+    item_key TEXT NOT NULL REFERENCES rss_items(item_key),
+    variant TEXT NOT NULL,
+    collected_at TEXT NOT NULL,
+    PRIMARY KEY (item_key, variant)
 )
 '''
 
@@ -107,14 +122,30 @@ def replay(rss_path, db_path):
     path, _ = checked_db(db_path)
     rows = read_rss(rss_path)
     path.parent.mkdir(exist_ok=True)
+    inserted = duplicates = conflicts = 0
+    collected_at = datetime.now(timezone.utc).isoformat()
     with closing(sqlite3.connect(path)) as db, db:
+        db.execute('PRAGMA foreign_keys = ON')
         db.execute('BEGIN IMMEDIATE')
         db.execute(f'PRAGMA application_id = {APPLICATION_ID}')
-        db.execute(SCHEMA)
-        db.executemany('INSERT INTO rss_items VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(item_key) DO NOTHING', rows)
-        inserted = db.total_changes
+        for schema in (SCHEMA, CAPTURE_SCHEMA, CONFLICT_SCHEMA):
+            db.execute(schema)
+        for row in rows:
+            prior = db.execute('SELECT * FROM rss_items WHERE item_key = ?', (row[0],)).fetchone()
+            if prior is None:
+                db.execute('INSERT INTO rss_items VALUES (?, ?, ?, ?, ?, ?)', row)
+                db.execute('INSERT INTO rss_capture VALUES (?, ?)', (row[0], collected_at))
+                inserted += 1
+            elif prior == row:
+                duplicates += 1
+            else:
+                variant = json.dumps(row[1:], ensure_ascii=False, separators=(',', ':'))
+                db.execute('INSERT INTO rss_conflicts VALUES (?, ?, ?) ON CONFLICT DO NOTHING',
+                           (row[0], variant, collected_at))
+                conflicts += 1
         total = db.execute('SELECT COUNT(*) FROM rss_items').fetchone()[0]
-    return dict(db=str(path), read=len(rows), inserted=inserted, duplicates=len(rows) - inserted, total=total)
+    return dict(db=str(path), read=len(rows), inserted=inserted, duplicates=duplicates,
+                conflicts=conflicts, total=total)
 
 
 def inspect_db(db_path):

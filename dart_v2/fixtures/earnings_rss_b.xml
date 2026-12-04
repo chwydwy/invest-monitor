@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>DART v2 시험용 가상 RSS B</title>
+    <item>
+      <title>샘플전자 - 분기보고서</title>
+      <dc:creator>샘플전자</dc:creator>
+      <link>https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20990102000001</link>
+      <pubDate>2099-01-02 09:00:00</pubDate>
+    </item>
+  </channel>
+</rss>

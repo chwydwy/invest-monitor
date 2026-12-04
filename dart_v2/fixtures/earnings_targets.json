@@ -1,0 +1,16 @@
+[
+  {
+    "company_id": "fixture-a",
+    "name": "샘플전자",
+    "aliases": ["Sample Electronics", "샘플 전자"],
+    "stock_code": "000001",
+    "dart_corp_code": "00000001"
+  },
+  {
+    "company_id": "fixture-b",
+    "name": "표본지주",
+    "aliases": ["Sample Holding"],
+    "stock_code": "000002",
+    "dart_corp_code": "00000002"
+  }
+]

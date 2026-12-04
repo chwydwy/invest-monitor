@@ -39,7 +39,7 @@ else:
 '''
 
 
-class ReplayTest(unittest.TestCase):
+class OfflineTestCase(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -58,6 +58,8 @@ class ReplayTest(unittest.TestCase):
             self.assertNotIn('OFFLINE GUARD:', result.stderr)
         return json.loads(result.stdout) if expected == 0 else result.stderr
 
+
+class ReplayTest(OfflineTestCase):
     def ingest(self, rss=RSS, db=None, **kwargs):
         return self.run_cli('replay', '--rss', rss, '--db', db or self.db, **kwargs)
 
@@ -93,7 +95,7 @@ class ReplayTest(unittest.TestCase):
             '20990101000001', '20990101000004').replace('(코스피) 샘플전자', '[기재정정] 샘플전자')
         rss.write_text(new.replace('결산실적공시예고', '다른 제목'), encoding='utf-8')
         batch = self.ingest(rss)
-        self.assertEqual((batch['inserted'], batch['duplicates'], batch['total']), (1, 2, 4))
+        self.assertEqual((batch['inserted'], batch['duplicates'], batch['conflicts'], batch['total']), (1, 1, 1, 4))
         items = self.run_cli('inspect', '--db', self.db)['items']
         self.assertEqual(items[1]['title_original'], '샘플전자 - 결산실적공시예고')
         self.assertEqual(items[3]['receipt_no'], '20990101000004')
