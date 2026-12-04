@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>DART v2 오프라인 시험용 가상 RSS</title>
+    <item>
+      <title>(코스피) 샘플전자 - 연결재무제표 기준 영업(잠정)실적(공정공시)</title>
+      <dc:creator>샘플전자</dc:creator>
+      <link>https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20990101000001</link>
+      <pubDate>Thu, 01 Jan 2099 09:01:02 +0900</pubDate>
+    </item>
+    <item>
+      <title>샘플전자 - 결산실적공시예고</title>
+      <dc:creator> 유가증권시장 </dc:creator>
+      <link>https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20990101000002&amp;src=fixture</link>
+      <pubDate>2099-01-01 09:05:00</pubDate>
+    </item>
+    <item>
+      <title>목록 밖 기업 -
+ [기재정정] 샘플 보고서</title>
+      <dc:creator>다른 제출인</dc:creator>
+      <link>https://example.invalid/dsaf001/main.do?rcpNo=20990101000003</link>
+    </item>
+  </channel>
+</rss>
