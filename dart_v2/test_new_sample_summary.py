@@ -22,6 +22,7 @@ BORDERLINE = {3, 6, 8, 10, 12, 16, 17, 20, 21, 22, 23, 24}
 CRITICAL = {3, 11, 16, 21}
 EXCLUDE = {13, 15, 20}
 NO_RULE = {19, 21, 24}
+SUMMARIES_SHA256 = '55ab4c062666771f5634d51aa43a8911f1f04de902e9dd4d3825404321238744'
 
 
 class FixtureTest(unittest.TestCase):
@@ -69,6 +70,16 @@ class FixtureTest(unittest.TestCase):
             ns.write_case_types(target)
             self.assertEqual(target.read_bytes(), before)
         self.assertNotIn(b'\r\n', before)
+
+    def test_frozen_summaries_cover_the_24_cases_from_the_live_run(self):
+        raw = ns.SUMMARIES.read_bytes()
+        self.assertNotIn(b'\r\n', raw)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), SUMMARIES_SHA256)
+        summaries = ns.load_summaries()
+        self.assertEqual(list(summaries), list(self.cases))
+        for receipt, row in summaries.items():
+            self.assertEqual((row['state'], row['origin'], row['max_output_tokens']), ('summarized', '007b1', 2048))
+            self.assertEqual(row['request_sha256'], hashlib.sha256(ns.request(self.cases[receipt]).body).hexdigest())
 
 
 class NewSampleSummaryTest(unittest.TestCase):
