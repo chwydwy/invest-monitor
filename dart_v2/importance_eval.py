@@ -12,6 +12,7 @@ FIXTURES = Path(__file__).with_name('fixtures')
 SUMMARIES = FIXTURES / 'dart006_summaries.json'
 EXPECTED = FIXTURES / 'dart006_expected.json'
 REVIEW_RULE = FIXTURES / 'dart006_review_rule.json'
+INPUTS = FIXTURES / 'dart006_inputs.json'
 PROMPT_VERSION = 'dart006-decision-v2'
 GRADES = ('exclude', 'normal', 'critical')
 
@@ -45,6 +46,23 @@ def load_summaries(path=SUMMARIES):
             raise ValueError(f"summary output hash mismatch: {row['receipt']}")
         summaries[row['receipt']] = {'case': case, 'summary': row['output']}
     return summaries
+
+
+def load_inputs(path=INPUTS):
+    """DART-006B0 fixed inputs for the added candidates; every hash is re-checked."""
+    cases = json.loads(Path(path).read_text(encoding='utf-8'))['cases']
+    inputs = {}
+    for case in cases:
+        receipt = case['receipt']
+        if receipt in inputs or not case['viewer'].endswith(f'rcpNo={receipt}'):
+            raise ValueError(f'input receipt mismatch: {receipt}')
+        if not case['input'].strip() or digest(case['input']) != case['input_sha256']:
+            raise ValueError(f'input hash mismatch: {receipt}')
+        if not case['sources'] or any(f'rcpNo={receipt}&' not in s['url'] or not s['read_at_kst'] or
+                                      len(s['html_sha256']) != 64 for s in case['sources']):
+            raise ValueError(f'input source mismatch: {receipt}')
+        inputs[receipt] = case
+    return inputs
 
 
 def verified_numbers(case):

@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from .gemini_contract import DECISION
 from .importance_eval import (CHOICES, GRADES, INSTRUCTIONS, PROMPT_VERSION, decision_request, evaluate,
-                              load_expected, load_review_rule, load_summaries)
+                              load_expected, load_inputs, load_review_rule, load_summaries)
 
 
 def mock_decision(choice, confidence=0.9, top=0.8, output_tokens=0):
@@ -149,6 +149,41 @@ class ImportanceEvaluationTest(unittest.TestCase):
             grades.write_text(json.dumps({'expected': {'1': {'grade': 'high'}}}), encoding='utf-8')
             with self.assertRaises(ValueError):
                 load_expected(grades)
+
+
+class FixedInputsTest(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch('socket.socket', side_effect=AssertionError('No network in preparation')))
+        self.enterContext(patch('dart_v2.gemini_trial._post', side_effect=AssertionError('No live API')))
+        self.path = Path(__file__).with_name('fixtures') / 'dart006_inputs.json'
+        self.inputs = load_inputs()
+
+    def test_added_candidates_are_fixed_with_sources_and_no_grades(self):
+        unlabeled = {r for r, g in load_expected().items() if g is None}
+        self.assertEqual(set(self.inputs), unlabeled)
+        self.assertEqual(len(self.inputs), 22)
+        for receipt, case in self.inputs.items():
+            self.assertTrue(case['input'].strip())
+            if len(case['sources']) > 1 or case['input'].startswith('['):
+                self.assertTrue(all(len(line) <= 1000 for line in case['input'].splitlines()), receipt)
+            for key in ('grade', 'expected', 'suggested', 'v1', 'decision'):
+                self.assertNotIn(key, case)
+        self.assertIn('정정후', self.inputs['20261203800503']['input'].replace(' ', ''))
+        self.assertIn('(추후 확정)', self.inputs['20261111000261']['input'])
+        self.assertEqual([o['chars'] for o in self.inputs['20261006000329']['omitted']], [2507, 2093, 1041])
+
+    def test_tampered_input_or_source_is_rejected(self):
+        source = json.loads(self.path.read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, 'inputs.json')
+            for change, message in ((lambda c: c.update(input=c['input'] + ' '), 'input hash'),
+                                    (lambda c: c.update(viewer=c['viewer'][:-1] + '0'), 'receipt'),
+                                    (lambda c: c['sources'][0].update(read_at_kst=''), 'source')):
+                data = json.loads(json.dumps(source))
+                change(data['cases'][0])
+                path.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, message):
+                    load_inputs(path)
 
 
 if __name__ == '__main__':
