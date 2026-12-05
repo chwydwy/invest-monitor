@@ -19,7 +19,7 @@ EXPECTED = {
     '20260527800625': ['facility_investment', 'correction'],      # 한화에어로스페이스 정정
     '20260617000504': ['treasury_acquisition', 'correction'],     # 미래에셋증권 정정 (title names the original type)
     '20261130800288': ['other'],                                  # DL이앤씨 투자판단관련주요경영사항
-    '20261123000383': ['restructuring', 'correction'],            # 케이티스카이라이프 합병 정정
+    '20261123000383': ['restructuring', 'merger_subsidiary_full', 'correction'],  # 케이티스카이라이프 합병 정정 (F1: 조건형 문단)
     '20261204800252': ['supply_contract'],                        # 현대건설
     '20261204800082': ['supply_contract'],                        # 두산퓨얼셀
     '20261102800892': ['contract_termination'],                   # 대웅제약
@@ -33,8 +33,8 @@ EXPECTED = {
     '20260521000101': ['bonus_issue'],                            # 셀트리온
     '20261130800662': ['treasury_retirement'],                    # 카카오
     '20261203800503': ['treasury_retirement', 'correction'],      # 케이티앤지 정정
-    '20261204800711': ['other'],                                  # 엘에스일렉트릭 타법인주식 취득 (자회사 여부 불명)
-    '20261123000211': ['restructuring'],                          # 한화솔루션 합병 (100% 자회사 여부 불명)
+    '20261204800711': ['acquisition_subsidiary'],                 # 엘에스일렉트릭 타법인주식 취득 (F1: 조건형 문단)
+    '20261123000211': ['restructuring', 'merger_subsidiary_full'],  # 한화솔루션 합병 (F1: 조건형 문단)
     '20260326000976': ['restructuring'],                          # 롯데케미칼 분할
     '20261030800708': ['largest_shareholder_change'],             # 롯데렌탈
     '20261021900399': ['trading_halt'],                           # 비나텍
@@ -83,6 +83,8 @@ class DisclosureTypeTest(unittest.TestCase):
     def test_rule_edges(self):
         self.assertEqual(classify('주요사항보고서(유무상증자결정)'), ['rights_issue_paid', 'bonus_issue'])
         self.assertEqual(classify('주권매매거래정지 (회사합병)'), ['trading_halt'])
+        self.assertEqual(classify('주요사항보고서(회사분할합병결정)'), ['restructuring'])
+        self.assertEqual(classify('[기재정정]타법인 주식 및 출자증권 취득결정'), ['acquisition_subsidiary', 'correction'])
         self.assertEqual(classify('주권매매거래정지해제'), ['trading_halt'])
         self.assertEqual(classify('단일판매ㆍ공급계약해지'), ['contract_termination'])
         self.assertEqual(classify('주요사항보고서(주식분할결정)'), ['other'])
@@ -91,7 +93,7 @@ class DisclosureTypeTest(unittest.TestCase):
     def test_rules_are_data_and_only_use_criteria_keys(self):
         rules = load_rules()
         self.assertTrue(rules)
-        self.assertTrue({r['type'] for r in rules} <= set(CRITERIA_TYPES) - {'correction', 'other'})
+        self.assertTrue({r['type'] for r in rules} == set(CRITERIA_TYPES) - {'correction', 'other'})
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder, 'rules.json')
             path.write_text(json.dumps({'rules': [{'type': 'unknown', 'any': ['x']}]}), encoding='utf-8')
@@ -103,10 +105,14 @@ class DisclosureTypeTest(unittest.TestCase):
         self.assertEqual(report['titles'], 34)
         self.assertEqual(report['corrections'], 8)  # 7 of the 30 cases and 1 synthetic RSS item
         self.assertEqual(report['markers'], {'기재정정': 8})
-        self.assertEqual(sum(report['types'].values()), 34 + 7)  # the synthetic correction is only 'correction'
+        # 34 titles + 7 corrections beside a type + 2 merger_subsidiary_full beside restructuring (F1)
+        self.assertEqual(sum(report['types'].values()), 34 + 7 + 2)
         self.assertEqual(report['types']['supply_contract'], 4)
         self.assertEqual(report['base_titles']['신규시설투자등'], 5)
-        self.assertEqual(len(report['unclassified']), 7)
+        self.assertEqual(report['types']['merger_subsidiary_full'], 2)
+        self.assertEqual(report['types']['acquisition_subsidiary'], 1)
+        self.assertEqual(report['types']['other'], 5)
+        self.assertEqual(len(report['unclassified']), 6)
 
 
 class CriteriaInjectionTest(unittest.TestCase):
