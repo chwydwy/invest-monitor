@@ -2,7 +2,7 @@
 
 Reuses the DART-005 prompt (dart005-summary-v1), key store and response checks. No Decision calls.
 B1 is complete and its database is only read. The DART-006B2 supplement (stage b1s) calls #16 once
-with a 2,048-token output limit into its own database.
+with a 2,048-token output limit into its own database. Both stages are complete and refused since DART-007B1.
 """
 
 import argparse
@@ -47,7 +47,7 @@ B1 = Spec('b1', 'dart-006b1-flash.sqlite3', 22, 1024, None,
           'bac4830d9187eae943b26c664749e689c51eef9698bf67d6b80e0d9fbd7bcf0d', '', runnable=False)
 B1S = Spec('b1s', 'dart-006b1s-flash.sqlite3', 1, 2048, ('20260326000976',),
            'bc5ee2f2a1301e795208f3074cacdeca706e6176b8f6e7711df83469dd2dae53',
-           'DART-006B2 supplement for #16: output limit 2048 differs from DART-005 and B1 (1024)', runnable=True)
+           'DART-006B2 supplement for #16: output limit 2048 differs from DART-005 and B1 (1024)', runnable=False)
 SPECS = {spec.stage: spec for spec in (B1, B1S)}
 DB_NAME = B1.db_name
 FORBIDDEN_DB_NAMES = {'dart-005-quality.sqlite3', 'dart-005a-live.sqlite3'}

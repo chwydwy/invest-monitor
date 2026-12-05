@@ -1,0 +1,203 @@
+{
+  "note": "새 표본 24건 기대 등급. Work 제안(DART-007B-GRADING.md)을 사용자가 2026-12-06 \"참고안 그대로\"로 확정했다. Decision 요청에 넣지 않는다. rule: 확정/제안/없음/정정원칙(정정 원칙으로 확정), borderline: 경계 건. 이후 바꾸지 않는다. 바꾸면 새 버전으로 기록한다.",
+  "labels": {
+    "exclude": "제외",
+    "normal": "일반",
+    "critical": "중요(매우 중요)"
+  },
+  "inputs_sha256": "9756c199ce10811e340269893715b86eec83278102e74d1af4516b051228fd2c",
+  "expected": {
+    "20260929800185": {
+      "seq": 1,
+      "company": "OCI",
+      "grade": "normal",
+      "rule": "확정",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260512900980": {
+      "seq": 2,
+      "company": "코미코",
+      "grade": "normal",
+      "rule": "확정",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260508801104": {
+      "seq": 3,
+      "company": "한국앤컴퍼니",
+      "grade": "critical",
+      "rule": "확정",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260729800512": {
+      "seq": 4,
+      "company": "HD현대중공업",
+      "grade": "normal",
+      "rule": "확정",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260128800588": {
+      "seq": 5,
+      "company": "삼성물산",
+      "grade": "normal",
+      "rule": "확정",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260420800615": {
+      "seq": 6,
+      "company": "크래프톤",
+      "grade": "normal",
+      "rule": "확정",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20261112000083": {
+      "seq": 7,
+      "company": "SNT모티브",
+      "grade": "normal",
+      "rule": "제안",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20261028000423": {
+      "seq": 8,
+      "company": "보령",
+      "grade": "normal",
+      "rule": "제안",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260602000363": {
+      "seq": 9,
+      "company": "다우기술",
+      "grade": "normal",
+      "rule": "확정",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260825000424": {
+      "seq": 10,
+      "company": "SK이노베이션",
+      "grade": "normal",
+      "rule": "제안",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260901800102": {
+      "seq": 11,
+      "company": "KG모빌리티플랫폼",
+      "grade": "critical",
+      "rule": "제안",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260320801902": {
+      "seq": 12,
+      "company": "삼성바이오로직스",
+      "grade": "normal",
+      "rule": "제안",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260202801571": {
+      "seq": 13,
+      "company": "NAVER",
+      "grade": "exclude",
+      "rule": "정정원칙",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260723000062": {
+      "seq": 14,
+      "company": "티앤엘",
+      "grade": "normal",
+      "rule": "확정",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20261109000003": {
+      "seq": 15,
+      "company": "서진시스템",
+      "grade": "exclude",
+      "rule": "정정원칙",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260413800913": {
+      "seq": 16,
+      "company": "DL이앤씨",
+      "grade": "critical",
+      "rule": "제안",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260417800665": {
+      "seq": 17,
+      "company": "효성",
+      "grade": "normal",
+      "rule": "제안",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260130800370": {
+      "seq": 18,
+      "company": "한국가스공사",
+      "grade": "normal",
+      "rule": "제안",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260929800544": {
+      "seq": 19,
+      "company": "에스원",
+      "grade": "normal",
+      "rule": "없음",
+      "borderline": false,
+      "confirmed": "2026-12-06"
+    },
+    "20260116900548": {
+      "seq": 20,
+      "company": "에코프로",
+      "grade": "exclude",
+      "rule": "정정원칙",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260422800818": {
+      "seq": 21,
+      "company": "LG디스플레이",
+      "grade": "critical",
+      "rule": "없음",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20261130800418": {
+      "seq": 22,
+      "company": "한미반도체",
+      "grade": "normal",
+      "rule": "정정원칙",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260910800627": {
+      "seq": 23,
+      "company": "HD현대",
+      "grade": "normal",
+      "rule": "제안",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    },
+    "20260401801656": {
+      "seq": 24,
+      "company": "LG",
+      "grade": "normal",
+      "rule": "없음",
+      "borderline": true,
+      "confirmed": "2026-12-06"
+    }
+  }
+}

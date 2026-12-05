@@ -190,6 +190,10 @@ class CandidateSummaryTest(unittest.TestCase):
             with patch('sys.argv', ['candidate_summary', *args]), self.assertRaises(SystemExit):
                 cs.main()
         self.assertFalse(self.path.exists())
+        # Since DART-007B1 the real b1s stage is refused too; the key handling is checked on a runnable copy.
+        self.assertFalse(cs.B1S.runnable)
+        runnable = dataclasses.replace(cs.B1S, runnable=True)
+        self.enterContext(patch.dict(cs.SPECS, {'b1s': runnable}))
         key = self.enterContext(patch('dart_v2.candidate_summary.load_key', return_value='mock.key'))
         self.enterContext(patch('dart_v2.candidate_summary.time.sleep'))
         self.enterContext(patch('dart_v2.candidate_summary._post', return_value=Response(403, {}, {})))
@@ -205,7 +209,7 @@ class CandidateSummaryTest(unittest.TestCase):
         self.assertNotIn(cs.KEY_ENV, os.environ)
         run, = cs.report(self.path)['runs']
         self.assertEqual((run['operator'], run['key_source'], run['stage']), ('claude-code', 'stored-key', 'b1s'))
-        entry.assert_called_with(cs.B1S)
+        entry.assert_called_with(runnable)
 
 
 class SupplementTest(unittest.TestCase):

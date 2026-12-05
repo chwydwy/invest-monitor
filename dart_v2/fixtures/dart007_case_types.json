@@ -1,0 +1,229 @@
+{
+  "note": "DART-007B1: 24건의 유형 분류 결과(disclosure_type.classify, 규칙 파일 F2). DART-007C Decision 기준 주입 입력.",
+  "rules_sha256": "f220806f7a0925d3f8a7d3bc3a5f47fb6832f52fbedf32803a050a5afc11ca22",
+  "inputs_sha256": "9756c199ce10811e340269893715b86eec83278102e74d1af4516b051228fd2c",
+  "types": [
+    {
+      "seq": 1,
+      "receipt": "20260929800185",
+      "company": "OCI",
+      "title": "매매거래정지및정지해제(중요내용공시) (영업정지)",
+      "types": [
+        "trading_halt"
+      ]
+    },
+    {
+      "seq": 2,
+      "receipt": "20260512900980",
+      "company": "코미코",
+      "title": "주권매매거래정지 (무상증자)",
+      "types": [
+        "trading_halt"
+      ]
+    },
+    {
+      "seq": 3,
+      "receipt": "20260508801104",
+      "company": "한국앤컴퍼니",
+      "title": "횡령ㆍ배임사실확인 (자회사의 주요경영사항)",
+      "types": [
+        "embezzlement_breach"
+      ]
+    },
+    {
+      "seq": 4,
+      "receipt": "20260729800512",
+      "company": "HD현대중공업",
+      "title": "현금ㆍ현물배당결정",
+      "types": [
+        "dividend"
+      ]
+    },
+    {
+      "seq": 5,
+      "receipt": "20260128800588",
+      "company": "삼성물산",
+      "title": "현금ㆍ현물배당결정",
+      "types": [
+        "dividend"
+      ]
+    },
+    {
+      "seq": 6,
+      "receipt": "20260420800615",
+      "company": "크래프톤",
+      "title": "주식소각결정",
+      "types": [
+        "treasury_retirement"
+      ]
+    },
+    {
+      "seq": 7,
+      "receipt": "20261112000083",
+      "company": "SNT모티브",
+      "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
+      "types": [
+        "treasury_acquisition"
+      ]
+    },
+    {
+      "seq": 8,
+      "receipt": "20261028000423",
+      "company": "보령",
+      "title": "주요사항보고서(자기주식처분결정)",
+      "types": [
+        "treasury_acquisition"
+      ]
+    },
+    {
+      "seq": 9,
+      "receipt": "20260602000363",
+      "company": "다우기술",
+      "title": "주요사항보고서(회사합병결정)",
+      "types": [
+        "restructuring",
+        "merger_subsidiary_full"
+      ]
+    },
+    {
+      "seq": 10,
+      "receipt": "20260825000424",
+      "company": "SK이노베이션",
+      "title": "주요사항보고서(회사합병결정)",
+      "types": [
+        "restructuring",
+        "merger_subsidiary_full"
+      ]
+    },
+    {
+      "seq": 11,
+      "receipt": "20260901800102",
+      "company": "KG모빌리티플랫폼",
+      "title": "최대주주등소유주식변동신고서(최대주주변경시)",
+      "types": [
+        "largest_shareholder_change"
+      ]
+    },
+    {
+      "seq": 12,
+      "receipt": "20260320801902",
+      "company": "삼성바이오로직스",
+      "title": "유상증자결정(종속회사의주요경영사항)",
+      "types": [
+        "rights_issue_paid"
+      ]
+    },
+    {
+      "seq": 13,
+      "receipt": "20260202801571",
+      "company": "NAVER",
+      "title": "[기재정정] 유상증자결정(종속회사의주요경영사항)",
+      "types": [
+        "rights_issue_paid",
+        "correction"
+      ]
+    },
+    {
+      "seq": 14,
+      "receipt": "20260723000062",
+      "company": "티앤엘",
+      "title": "주요사항보고서(무상증자결정)",
+      "types": [
+        "bonus_issue"
+      ]
+    },
+    {
+      "seq": 15,
+      "receipt": "20261109000003",
+      "company": "서진시스템",
+      "title": "[기재정정] 주요사항보고서(전환사채권발행결정)",
+      "types": [
+        "convertible_bond",
+        "correction"
+      ]
+    },
+    {
+      "seq": 16,
+      "receipt": "20260413800913",
+      "company": "DL이앤씨",
+      "title": "단일판매ㆍ공급계약해지",
+      "types": [
+        "contract_termination"
+      ]
+    },
+    {
+      "seq": 17,
+      "receipt": "20260417800665",
+      "company": "효성",
+      "title": "단일판매ㆍ공급계약해지 (자회사의 주요경영사항)",
+      "types": [
+        "contract_termination"
+      ]
+    },
+    {
+      "seq": 18,
+      "receipt": "20260130800370",
+      "company": "한국가스공사",
+      "title": "소송등의제기ㆍ신청(일정금액이상의청구)",
+      "types": [
+        "litigation"
+      ]
+    },
+    {
+      "seq": 19,
+      "receipt": "20260929800544",
+      "company": "에스원",
+      "title": "단일판매ㆍ공급계약체결",
+      "types": [
+        "supply_contract"
+      ]
+    },
+    {
+      "seq": 20,
+      "receipt": "20260116900548",
+      "company": "에코프로",
+      "title": "[기재정정] 단일판매ㆍ공급계약체결 (자회사의 주요경영사항)",
+      "types": [
+        "supply_contract",
+        "correction"
+      ]
+    },
+    {
+      "seq": 21,
+      "receipt": "20260422800818",
+      "company": "LG디스플레이",
+      "title": "신규시설투자등",
+      "types": [
+        "facility_investment"
+      ]
+    },
+    {
+      "seq": 22,
+      "receipt": "20261130800418",
+      "company": "한미반도체",
+      "title": "[기재정정] 신규시설투자등(자율공시)",
+      "types": [
+        "facility_investment",
+        "correction"
+      ]
+    },
+    {
+      "seq": 23,
+      "receipt": "20260910800627",
+      "company": "HD현대",
+      "title": "타법인주식및출자증권취득결정 (자회사의 주요경영사항)",
+      "types": [
+        "acquisition_subsidiary"
+      ]
+    },
+    {
+      "seq": 24,
+      "receipt": "20260401801656",
+      "company": "LG",
+      "title": "투자판단관련주요경영사항 (자회사의 주요경영사항) (항암 신약 후보물질 Licensein 계약 체결)",
+      "types": [
+        "other"
+      ]
+    }
+  ]
+}
