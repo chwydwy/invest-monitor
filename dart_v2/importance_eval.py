@@ -12,7 +12,7 @@ FIXTURES = Path(__file__).with_name('fixtures')
 SUMMARIES = FIXTURES / 'dart006_summaries.json'
 EXPECTED = FIXTURES / 'dart006_expected.json'
 REVIEW_RULE = FIXTURES / 'dart006_review_rule.json'
-PROMPT_VERSION = 'dart006-decision-v1'
+PROMPT_VERSION = 'dart006-decision-v2'
 GRADES = ('exclude', 'normal', 'critical')
 
 INSTRUCTIONS = """개인 투자자에게 이 공시를 알릴지와 얼마나 눈에 띄게 알릴지 고르세요.
@@ -23,7 +23,7 @@ INSTRUCTIONS = """개인 투자자에게 이 공시를 알릴지와 얼마나 �
 선정·검토·결정·체결·완료 같은 확정 단계의 차이를 구분하세요."""
 
 CHOICES = {
-    'exclude': '알림 제외: 투자 판단에 영향이 없거나 행정적·형식적 공시다. 단순 오기·절사·서식 정정, 실질 변화 없는 반복 공시 등.',
+    'exclude': '알림 제외: 투자 판단에 영향이 없거나 행정적·형식적 성격의 공시다.',
     'normal': '일반: 투자자가 알아 둘 만한 정보지만 실적·재무·기업가치·투자 가정을 즉시 바꿀 정도는 아니다. 공시 목록에 표시한다.',
     'critical': '매우 중요: 실적·현금흐름·재무구조·기업가치·주주가치·지배구조나 기존 투자 가정에 큰 변화를 줄 수 있어 즉시 확인해야 한다. 요약 화면 노출 후보다.',
 }
@@ -126,6 +126,15 @@ def evaluate(requests, responses, expected, rule):
             report['critical_misses'].append({'receipt': receipt, 'choice': choice})
         if grade != 'critical' and choice == 'critical':
             report['false_alarms'].append({'receipt': receipt, 'expected': grade})
+    excluded = {g: {'missing': 0, 'invalid': 0, 'review': 0} for g in GRADES}
+    report['critical_excluded'] = []
+    for reason in ('missing', 'invalid', 'review'):
+        for item in report[reason]:
+            receipt = item if isinstance(item, str) else item['receipt']
+            excluded[expected[receipt]][reason] += 1
+            if expected[receipt] == 'critical':
+                report['critical_excluded'].append({'receipt': receipt, 'reason': reason})
+    report['excluded_by_grade'] = excluded
     report['agreement'] = report['agreed'] / report['scored'] if report['scored'] else None
     report['confusion'] = matrix
     return report

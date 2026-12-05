@@ -5,8 +5,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from .gemini_contract import DECISION
-from .importance_eval import (CHOICES, GRADES, INSTRUCTIONS, decision_request, evaluate, load_expected,
-                              load_review_rule, load_summaries)
+from .importance_eval import (CHOICES, GRADES, INSTRUCTIONS, PROMPT_VERSION, decision_request, evaluate,
+                              load_expected, load_review_rule, load_summaries)
 
 
 def mock_decision(choice, confidence=0.9, top=0.8, output_tokens=0):
@@ -61,13 +61,26 @@ class ImportanceEvaluationTest(unittest.TestCase):
         lg = json.loads(self.requests['20260824800215'].body)['input']
         self.assertIn('- 없음', lg)
 
+    def test_instructions_and_choices_hold_no_case_specific_expressions(self):
+        self.assertEqual(PROMPT_VERSION, 'dart006-decision-v2')
+        shared = INSTRUCTIONS + ''.join(CHOICES.values())
+        markers = {'절사', '오기', '서식', '수량', '한도', '시공사', '물적분할', '재해명', 'M17', 'HCN', 'LTE-R'}
+        for summary in self.summaries.values():
+            case = summary['case']
+            markers.add(case['company'])
+            for fact in case['facts']:
+                if fact['kind'] == 'number':
+                    markers.add(fact['expected'])
+        for marker in markers:
+            self.assertNotIn(marker, shared, marker)
+
     def test_perfect_agreement(self):
         responses = {r: mock_decision(g) for r, g in self.labeled().items()}
         report = evaluate(self.requests, responses, self.expected, UNSET)
         self.assertEqual((report['scored'], report['agreed'], report['agreement']), (8, 8, 1.0))
         self.assertEqual(report['review_rule'], 'unset')
         self.assertEqual(len(report['unlabeled']), 22)
-        self.assertEqual((report['critical_misses'], report['false_alarms']), ([], []))
+        self.assertEqual((report['critical_misses'], report['false_alarms'], report['critical_excluded']), ([], [], []))
         self.assertEqual(report['confusion']['normal']['normal'], 5)
 
     def test_misses_and_false_alarms_are_counted_separately_without_weights(self):
@@ -97,6 +110,12 @@ class ImportanceEvaluationTest(unittest.TestCase):
                          {'20260807800602', '20260527800625', '20261123000383'})
         self.assertEqual(report['scored'], 4)
         self.assertEqual(report['critical_misses'], [])
+        self.assertEqual(report['critical_excluded'], [{'receipt': '20260527800625', 'reason': 'invalid'},
+                                                       {'receipt': '20260807800602', 'reason': 'invalid'}])
+        self.assertEqual(report['excluded_by_grade'], {
+            'exclude': {'missing': 0, 'invalid': 0, 'review': 0},
+            'normal': {'missing': 1, 'invalid': 1, 'review': 0},
+            'critical': {'missing': 0, 'invalid': 2, 'review': 0}})
 
     def test_review_rule_is_external_and_applies_only_when_set(self):
         responses = {r: mock_decision(g, confidence=0.4, top=0.5) for r, g in self.labeled().items()}
@@ -111,6 +130,8 @@ class ImportanceEvaluationTest(unittest.TestCase):
             self.assertIsNone(report['agreement'])
             self.assertEqual(len(report['review']), 8)
             self.assertEqual(report['review'][0]['reasons'], ['low_confidence'])
+            self.assertEqual(report['excluded_by_grade']['critical']['review'], 2)
+            self.assertEqual({i['reason'] for i in report['critical_excluded']}, {'review'})
             path.write_text(json.dumps({'min_confidence': 1.5, 'min_top_probability': None}), encoding='utf-8')
             with self.assertRaises(ValueError):
                 load_review_rule(path)
