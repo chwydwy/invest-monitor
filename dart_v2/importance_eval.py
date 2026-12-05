@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .gemini_contract import InvalidAnswer, decision_call, parse_decision
+from .number_trace import trace
 from .summary_eval import load_cases
 
 
@@ -13,6 +14,9 @@ SUMMARIES = FIXTURES / 'dart006_summaries.json'
 EXPECTED = FIXTURES / 'dart006_expected.json'
 REVIEW_RULE = FIXTURES / 'dart006_review_rule.json'
 INPUTS = FIXTURES / 'dart006_inputs.json'
+CANDIDATE_SUMMARIES = FIXTURES / 'dart006b_summaries.json'
+FLAGS = ('unsupported_number', 'unknown_as_zero')
+KIND_LABELS = {'number': '수치', 'date': '날짜', 'time': '시각'}
 PROMPT_VERSION = 'dart006-decision-v2'
 GRADES = ('exclude', 'normal', 'critical')
 
@@ -70,16 +74,69 @@ def verified_numbers(case):
             if fact['kind'] == 'number']
 
 
-def decision_input(case, summary):
-    numbers = verified_numbers(case)
+def decision_input(case, summary, numbers=None):
+    numbers = verified_numbers(case) if numbers is None else numbers
     lines = [f"[공시] {case['company']} — {case['title']}", '', '[공시 요약]', summary.strip(), '',
              '[Python 검증 수치]']
     lines += [f'- {name}: {value} {unit or ""}'.rstrip() for name, value, unit in numbers] or ['- 없음']
     return '\n'.join(lines)
 
 
-def decision_request(case, summary):
-    return decision_call(decision_input(case, summary), INSTRUCTIONS, CHOICES)
+def decision_request(case, summary, numbers=None):
+    return decision_call(decision_input(case, summary, numbers), INSTRUCTIONS, CHOICES)
+
+
+def load_candidate_summaries(path=CANDIDATE_SUMMARIES):
+    """DART-006B1 summaries (and the #16 supplement) for the 22 fixed candidates, unchanged.
+
+    Returns receipt -> {'case', 'summary', 'origin', 'max_output_tokens'} for usable summaries only, in table order.
+    """
+    inputs = load_inputs()
+    rows = json.loads(Path(path).read_text(encoding='utf-8'))['summaries']
+    if [row['receipt'] for row in rows] != list(inputs):
+        raise ValueError('candidate summaries do not follow the fixed candidates')
+    summaries = {}
+    for row in rows:
+        case = inputs[row['receipt']]
+        if case['input_sha256'] != row['input_sha256']:
+            raise ValueError(f"summary input mismatch: {row['receipt']}")
+        if row['state'] != 'summarized':
+            continue
+        if not row['output'] or digest(row['output']) != row['output_sha256']:
+            raise ValueError(f"summary output hash mismatch: {row['receipt']}")
+        summaries[row['receipt']] = {'case': case, 'summary': row['output'], 'origin': row['origin'],
+                                     'max_output_tokens': row['max_output_tokens']}
+    return summaries
+
+
+def candidate_numbers(case, summary):
+    """Python-verified numbers for a candidate: only supported and supported_converted trace items."""
+    return [(KIND_LABELS[item['kind']], item['value'], item['unit'])
+            for item in trace(summary, case['input'])['verified']]
+
+
+def candidate_flags(case, summary):
+    counts = trace(summary, case['input'])['counts']
+    return {flag: counts[flag] for flag in FLAGS if counts[flag]}
+
+
+def b2_cases():
+    """All Decision cases in B2 order: the 8 DART-005 cases, then candidates #1-22 that have a summary."""
+    cases = {}
+    for receipt, item in load_summaries().items():
+        cases[receipt] = {'case': item['case'], 'summary': item['summary'], 'origin': 'dart005',
+                          'numbers': verified_numbers(item['case']), 'flags': {}}
+    for receipt, item in load_candidate_summaries().items():
+        cases[receipt] = {'case': item['case'], 'summary': item['summary'], 'origin': item['origin'],
+                          'numbers': candidate_numbers(item['case'], item['summary']),
+                          'flags': candidate_flags(item['case'], item['summary'])}
+    return cases
+
+
+def b2_requests(cases=None):
+    cases = b2_cases() if cases is None else cases
+    return {receipt: decision_request(item['case'], item['summary'], item['numbers'])
+            for receipt, item in cases.items()}
 
 
 def load_expected(path=EXPECTED):
@@ -156,3 +213,75 @@ def evaluate(requests, responses, expected, rule):
     report['agreement'] = report['agreed'] / report['scored'] if report['scored'] else None
     report['confusion'] = matrix
     return report
+
+
+BINS = ((0.0, 0.5), (0.5, 0.6), (0.6, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1.0001))
+UNSET_RULE = {'min_confidence': None, 'min_top_probability': None}
+
+
+def bin_label(value):
+    for low, high in BINS:
+        if low <= value < high:
+            return f'{low:.1f}-{min(high, 1.0):.1f}'
+    raise ValueError(f'value out of range: {value}')
+
+
+def evaluate_rounds(requests, rows, expected, flags=None, rounds=3):
+    """B2 report from stored rows (dicts with round, receipt, state, response).
+
+    Per round: the DESIGN 1.7 items from evaluate() with the review rule unset. Across rounds: unstable
+    choices, confidence and chosen-probability ranges, correct/incorrect distributions, mismatches and
+    flagged cases. No threshold is applied and no rule merges the rounds.
+    """
+    flags = flags or {}
+    per_round, answers = {}, {}
+    for round_ in range(1, rounds + 1):
+        responses = {}
+        for row in rows:
+            if row['round'] == round_ and row.get('response') is not None:
+                data = row['response']
+                responses[row['receipt']] = json.loads(data) if isinstance(data, str) else data
+        per_round[round_] = evaluate(requests, responses, expected, UNSET_RULE)
+        for receipt, data in responses.items():
+            if receipt not in requests:
+                continue
+            try:
+                answers[(receipt, round_)] = parse_decision(data, requests[receipt])
+            except (InvalidAnswer, AttributeError, TypeError, ValueError):
+                pass
+    cases = {}
+    distribution = {kind: {outcome: {} for outcome in ('correct', 'incorrect')}
+                    for kind in ('confidence', 'chosen_probability')}
+    for receipt in requests:
+        grade = expected.get(receipt)
+        runs = [(r, answers[(receipt, r)]) for r in range(1, rounds + 1) if (receipt, r) in answers]
+        choices = [a['choice'] for _, a in runs]
+        confidences = [a['confidence'] for _, a in runs]
+        chosen = [a['probabilities'][a['choice']] for _, a in runs]
+        cases[receipt] = {
+            'expected': grade, 'choices': {r: a['choice'] for r, a in runs},
+            'answered': len(runs), 'stable': len(runs) == rounds and len(set(choices)) == 1,
+            'agreed': sum(c == grade for c in choices),
+            'confidence': [min(confidences), max(confidences)] if runs else None,
+            'chosen_probability': [min(chosen), max(chosen)] if runs else None,
+            'flags': flags.get(receipt, {})}
+        if grade is None:
+            continue
+        for _, a in runs:
+            outcome = 'correct' if a['choice'] == grade else 'incorrect'
+            for kind, value in (('confidence', a['confidence']),
+                                ('chosen_probability', a['probabilities'][a['choice']])):
+                label = bin_label(value)
+                distribution[kind][outcome][label] = distribution[kind][outcome].get(label, 0) + 1
+    mismatches = [{'receipt': r, 'expected': c['expected'],
+                   'rounds': {round_: {'choice': a['choice'], 'confidence': a['confidence'],
+                                       'probabilities': a['probabilities']}
+                              for round_ in range(1, rounds + 1)
+                              if (a := answers.get((r, round_))) is not None}}
+                  for r, c in cases.items()
+                  if c['expected'] is not None and any(ch != c['expected'] for ch in c['choices'].values())]
+    return {'prompt_version': PROMPT_VERSION, 'review_rule': 'unset', 'rounds': per_round, 'cases': cases,
+            'unstable': [r for r, c in cases.items() if c['answered'] and not c['stable']],
+            'distribution': distribution, 'mismatches': mismatches,
+            'flagged': {r: cases[r] for r in flags if r in cases},
+            'not_requested': sorted(r for r in expected if r not in requests)}

@@ -1,3 +1,4 @@
+import dataclasses
 import hashlib
 import json
 import os
@@ -159,8 +160,8 @@ class CandidateSummaryTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cs.start_run(self.path.with_name(name), 'user', 'mock', self.limits, self.clock())
             self.assertFalse(self.path.with_name(name).exists())
-        with patch.object(cs, 'REQUESTS_HASH', '0' * 64), self.assertRaises(ValueError):
-            cs.frozen_cases()
+        with self.assertRaises(ValueError):
+            cs.frozen_cases(dataclasses.replace(cs.B1, requests_hash='0' * 64))
         with self.assertRaises(ValueError):
             cs.start_run(self.path, 'someone', 'mock', self.limits, self.clock())
         self.assertEqual(self.calls, [])
@@ -181,8 +182,11 @@ class CandidateSummaryTest(unittest.TestCase):
 
     def test_cli_requires_confirmation_stored_key_and_keeps_key_out_of_output(self):
         entry = self.enterContext(patch('dart_v2.candidate_summary.fixed_path', return_value=self.path))
-        for args in (['run', '--limits', '15', '250000', '500', '--stored-key', '--operator', 'user'],
-                     ['run', '--verified-free-unlinked', '--limits', '15', '250000', '500', '--operator', 'user']):
+        for args in (['--stage', 'b1s', 'run', '--limits', '15', '250000', '500', '--stored-key', '--operator', 'user'],
+                     ['--stage', 'b1s', 'run', '--verified-free-unlinked', '--limits', '15', '250000', '500',
+                      '--operator', 'user'],
+                     ['run', '--verified-free-unlinked', '--limits', '15', '250000', '500', '--stored-key',
+                      '--operator', 'user']):
             with patch('sys.argv', ['candidate_summary', *args]), self.assertRaises(SystemExit):
                 cs.main()
         self.assertFalse(self.path.exists())
@@ -190,7 +194,7 @@ class CandidateSummaryTest(unittest.TestCase):
         self.enterContext(patch('dart_v2.candidate_summary.time.sleep'))
         self.enterContext(patch('dart_v2.candidate_summary._post', return_value=Response(403, {}, {})))
         printed = StringIO()
-        with patch('sys.argv', ['candidate_summary', 'run', '--verified-free-unlinked', '--limits', '15',
+        with patch('sys.argv', ['candidate_summary', '--stage', 'b1s', 'run', '--verified-free-unlinked', '--limits', '15',
                                 '250000', '500', '--stored-key', '--operator', 'claude-code']), \
                 redirect_stdout(printed):
             self.assertEqual(cs.main(), 2)
@@ -200,7 +204,65 @@ class CandidateSummaryTest(unittest.TestCase):
         self.assertNotIn(b'mock.key', self.path.read_bytes())
         self.assertNotIn(cs.KEY_ENV, os.environ)
         run, = cs.report(self.path)['runs']
-        self.assertEqual((run['operator'], run['key_source']), ('claude-code', 'stored-key'))
+        self.assertEqual((run['operator'], run['key_source'], run['stage']), ('claude-code', 'stored-key', 'b1s'))
+        entry.assert_called_with(cs.B1S)
+
+
+class SupplementTest(unittest.TestCase):
+    """DART-006B2 #16 supplement: one Flash-Lite call with a 2,048-token output limit, own database."""
+
+    def setUp(self):
+        self.temp = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(replay, 'gettempdir', return_value=self.temp))
+        self.enterContext(patch('socket.socket', side_effect=AssertionError('No sockets')))
+        self.path = replay.test_directory() / cs.B1S.db_name
+        self.limits = Limits(15, 250_000, 500)
+        self.clock = Clock()
+        self.calls = []
+
+    def go(self, item):
+        def transport(url, body):
+            self.calls.append(body)
+            return item
+        run_id = cs.start_run(self.path, 'claude-code', 'mock', self.limits, self.clock(), cs.B1S)
+        return cs.run(self.path, run_id, self.limits, transport, clock=self.clock, sleep=self.clock.sleep,
+                      spec=cs.B1S)
+
+    def test_only_case_16_once_with_2048_limit_and_recorded_difference(self):
+        self.assertEqual(list(cs.frozen_cases(cs.B1S)), ['20260326000976'])
+        self.assertEqual(cs.B1S.cap, 1)
+        self.assertEqual(self.go(reply()), 'all_attempted')
+        body = json.loads(self.calls[0])
+        self.assertEqual(body['generationConfig']['maxOutputTokens'], 2048)
+        self.assertEqual(body['contents'][0]['parts'][0]['text'],
+                         json.loads(flash_input(cs.frozen_cases(cs.B1S)['20260326000976']).body)
+                         ['contents'][0]['parts'][0]['text'])
+        data = cs.report(self.path)
+        row, = data['rows']
+        self.assertEqual((row['seq'], row['state']), (16, 'summarized'))
+        run, = data['runs']
+        self.assertEqual((run['stage'], run['max_output_tokens'], run['attempt_cap']), ('b1s', 2048, 1))
+        self.assertIn('differs', run['note'])
+        self.assertEqual(self.go(reply()), 'all_attempted')
+        self.assertEqual(len(self.calls), 1)
+
+    def test_truncated_again_is_held_and_never_recalled(self):
+        self.assertEqual(self.go(reply('응답 일부', finish='MAX_TOKENS')), 'all_attempted')
+        self.assertEqual([(r['state'], r['reason']) for r in cs.report(self.path)['rows']],
+                         [('held', 'truncated_answer')])
+        self.assertEqual(self.go(reply()), 'all_attempted')
+        self.assertEqual(len(self.calls), 1)
+
+    def test_stop_and_other_receipts_or_b1_requests_are_refused(self):
+        self.assertEqual(self.go(Response(429, {}, {})), 'stopped')
+        self.assertEqual(self.go(reply()), 'previous_stop_or_uncertain')
+        run_id = cs.start_run(self.path, 'user', 'mock', self.limits, self.clock(), cs.B1S)
+        case = cs.load_inputs()['20260326000976']
+        for receipt, call in (('20261204800252', cs.request(cs.load_inputs()['20261204800252'], cs.B1S)),
+                              ('20260326000976', flash_input(case))):
+            with self.assertRaises(ValueError):
+                cs.attempt(self.path, run_id, 16, receipt, call, self.limits, lambda *_: reply(), spec=cs.B1S)
+        self.assertEqual(len(self.calls), 1)
 
 
 if __name__ == '__main__':
