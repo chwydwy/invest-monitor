@@ -2,3 +2,4 @@ dart_v2/fixtures/dart007_criteria.json -text
 dart_v2/fixtures/dart007_candidates.json -text
 dart_v2/fixtures/dart007_inputs.json -text
 dart_v2/fixtures/dart007_sample_selection.json -text
+dart_v2/fixtures/dart007_type_rules.json -text

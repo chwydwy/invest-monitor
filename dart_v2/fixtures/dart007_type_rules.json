@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "note": "DART-007A 제목 기반 유형 규칙. 근거는 docs/DART-007-CRITERIA.md 1절의 '대상 공시' 칸이다. 제목을 NFKC로 정규화하고 공백과 가운데점(ㆍ·・•)을 지운 뒤 포함 여부로 비교한다. 순서대로 검사하며 exclusive 규칙이 맞으면 뒤 규칙은 보지 않는다. merger_subsidiary_full(완전 자회사 합병)과 acquisition_subsidiary(이미 자회사인 회사의 추가 취득)는 조건형 문단이다. 조건 충족 여부는 제목으로 판별할 수 없으므로 해당할 수 있는 제목(회사합병, 타법인주식및출자증권취득)에 항상 붙이고 판단은 모델이 입력으로 한다(DART-007A-REVIEW F1).",
+  "note": "DART-007A 제목 기반 유형 규칙. 근거는 docs/DART-007-CRITERIA.md 1절의 '대상 공시' 칸이다. 제목을 NFKC로 정규화하고 공백과 가운데점(ㆍ·・•)을 지운 뒤 포함 여부로 비교한다. 순서대로 검사하며 exclusive 규칙이 맞으면 뒤 규칙은 보지 않는다. merger_subsidiary_full(완전 자회사 합병)과 acquisition_subsidiary(이미 자회사인 회사의 추가 취득)는 조건형 문단이다. 조건 충족 여부는 제목으로 판별할 수 없으므로 해당할 수 있는 제목(회사합병, 타법인주식및출자증권취득)에 항상 붙이고 판단은 모델이 입력으로 한다(DART-007A-REVIEW F1). none에 든 말이 있으면 그 규칙은 맞지 않는다. dividend는 배당결정 제목만 잡고 주주명부폐쇄(기준일) 공시는 잡지 않으며, contract_termination은 신탁계약 해지를 제외한다(DART-007B0-REVIEW F2).",
   "rules": [
     {"type": "trading_halt", "any": ["매매거래정지", "거래정지"], "exclusive": true},
     {"type": "embezzlement_breach", "any": ["횡령", "배임"]},
-    {"type": "dividend", "any": ["배당결정", "현금배당", "현물배당"]},
+    {"type": "dividend", "any": ["현금배당결정", "현물배당결정", "현금현물배당결정"]},
     {"type": "treasury_retirement", "any": ["주식소각"]},
     {"type": "treasury_acquisition", "any": ["자기주식취득", "자기주식처분"]},
     {"type": "restructuring", "any": ["회사합병", "회사분할", "분할합병", "영업양수", "영업양도"]},
@@ -13,7 +13,7 @@
     {"type": "rights_issue_paid", "any": ["유상증자", "유무상증자"]},
     {"type": "bonus_issue", "any": ["무상증자"]},
     {"type": "convertible_bond", "any": ["전환사채", "교환사채", "신주인수권부사채"]},
-    {"type": "contract_termination", "any": ["계약해지"]},
+    {"type": "contract_termination", "any": ["계약해지"], "none": ["신탁계약해지"]},
     {"type": "litigation", "any": ["소송"]},
     {"type": "supply_contract", "any": ["공급계약체결"]},
     {"type": "facility_investment", "any": ["신규시설투자"]},

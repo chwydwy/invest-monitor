@@ -10,6 +10,31 @@ from .test_disclosure_type import EXPECTED
 
 
 INPUTS = ss.FIXTURES / 'dart007_inputs.json'
+# The 20 picks kept by F2, with the input SHA-256 frozen in DART-007B0 (d3e2c4d). They must not change.
+KEPT_INPUTS = {
+    '20260929800185': 'ea9e098d0317c1a3b21a7f122436dbca7aab9b0e6e4c8f925014086815726d74',
+    '20260512900980': 'c3d4763780f5389d297ea262b9b085c168b9dea5c9e168a51943aad559ccb085',
+    '20260508801104': 'aac55941bb43a86f98fb3766058816e764f8409a14ef79c22fd59b133c2b204a',
+    '20260420800615': 'd48d512adda43b433419fc4299eddba0bd7903b3e87391e63a959fe63ddf2c81',
+    '20261112000083': 'e7bac2ef1823f9389a72dd1ed49b529fbd567dc8b1e1af7c3f91788b716b10c3',
+    '20261028000423': '88822483326c636cb97e71288efcf13c08605d51d0025b455880cf6313651627',
+    '20260602000363': '0a3b59ea49ee347e9fd530ba0cc0eda1ee86e6a8a9984c227fa2b166da645fc8',
+    '20260825000424': '832e14c80ae1f4c1058505e0c768eaa2784fde24662d808f43efe70b8cfe557c',
+    '20260901800102': 'a43239e96ad749e97efce57db6244abab05ba1e4f396dee2c8c2b5a385c27730',
+    '20260320801902': '6e9e7ae7ad00f5ff33acb59a0ec7fb7f454acf1c4b73f902cae2e640b1a2706f',
+    '20260202801571': 'd2d9ee189709992bdd5a24daf39f88b87355f80576df52ba083623f6863a7b55',
+    '20260723000062': '195328d434ed617e16b514fcefc443424cb26d700717c6a80fe43fdb10839d6d',
+    '20261109000003': '23fd436bc492a365cc92fec800ebe2b6ed1559176a23c9351e9649ef4287aa75',
+    '20260130800370': 'e45615feb4405d88e5ee9c45c766c8d0121b82acfd91fffb9264614a9d5e49ea',
+    '20260929800544': 'b16d9214f8da08e65f4a985801accf2fb9d8d398fdfe9d952e0395bb353ef19e',
+    '20260116900548': 'b2cfe27992ca717b7c59d95858b74e6e4bf8dcc243501dd823a7bdaa5f14b3e7',
+    '20260422800818': 'fcf8fdba4629907458eb1ee43483bc65cad33b806a874c43c609b6f5d4bed2ea',
+    '20261130800418': 'be7836c29f202aaecb5bd5afbdb5b1e25743085ff79180247cd0e37eff573d38',
+    '20260910800627': 'f6d2a0b39ebbef48d24d713e9b221a72c0feda73df08b9da346bcd58b0418b9a',
+    '20260401801656': '4ecde706557f230d26abf66df9fa72988455496671940c0096333d59b09dacdc',
+}
+F2_NEW = {'20260729800512': 'dividend', '20260128800588': 'dividend',
+          '20260413800913': 'contract_termination', '20260417800665': 'contract_termination'}
 
 
 def row(receipt, company, title, date='2026-05-01'):
@@ -98,6 +123,21 @@ class FrozenSampleTest(unittest.TestCase):
         for p in picks:
             self.assertTrue(ss.PERIOD[0] <= p['date'] <= ss.PERIOD[1])
             self.assertIn(p['quota_type'], ss.types_of({'title': p['title']}))
+
+    def test_f2_keeps_twenty_picks_and_replaces_only_four(self):
+        picks = {p['receipt']: p for p in self.selection['picks']}
+        self.assertEqual(set(picks), set(KEPT_INPUTS) | set(F2_NEW))
+        self.assertEqual({r: picks[r]['quota_type'] for r in F2_NEW}, F2_NEW)
+        self.assertEqual(set(self.selection['superseded']), set(ss.SUPERSEDED))
+        self.assertFalse(set(ss.SUPERSEDED) & set(picks))
+        for receipt, item in ss.SUPERSEDED.items():
+            row = next(r for r in self.candidates['rows'] if r['rcept_no'] == receipt)
+            self.assertNotIn(item['quota_type'], ss.types_of(row))
+        inputs = {c['receipt']: c for c in self.inputs['cases']}
+        for receipt, digest in KEPT_INPUTS.items():
+            self.assertEqual(inputs[receipt]['input_sha256'], digest)
+        for receipt in F2_NEW:
+            self.assertEqual(inputs[receipt]['types'], picks[receipt]['types'])
 
     def test_inputs_are_frozen_for_every_pick_with_hashes(self):
         cases = self.inputs['cases']

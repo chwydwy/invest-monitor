@@ -44,6 +44,29 @@
   "20261203000288": "케이티앤지 자기주식취득결과보고서(2026-12-03). DART-006 #21 케이티앤지 [기재정정]주식소각결정(20261203800503)의 정정 사유인 자기주식 취득 완료의 결과보고서로, 취득가액총액 359,999,891,750원이 소각 정정 후 금액과 같다"
  },
  "unreadable": {},
+ "superseded": {
+  "20260312802313": {
+   "company": "한미약품",
+   "quota_type": "dividend",
+   "reason": "F2: 주주명부폐쇄(기준일) 결정은 배당결정이 아니어서 dividend 규칙에서 빠짐"
+  },
+  "20260204800323": {
+   "company": "DB손해보험",
+   "quota_type": "dividend",
+   "reason": "F2: 주주명부폐쇄(기준일) 결정은 배당결정이 아니어서 dividend 규칙에서 빠짐"
+  },
+  "20260909000484": {
+   "company": "한국철강",
+   "quota_type": "contract_termination",
+   "reason": "F2: 자기주식취득 신탁계약 해지는 contract_termination에서 제외(none: 신탁계약해지)"
+  },
+  "20260910000403": {
+   "company": "시프트업",
+   "quota_type": "contract_termination",
+   "reason": "F2: 신탁계약해지 결과보고서는 contract_termination에서 제외(none: 신탁계약해지)"
+  }
+ },
+ "revision": "F2(2026-12-06): dividend·contract_termination 규칙을 좁히고 같은 시드·절차로 다시 뽑음. 다른 20건은 그대로",
  "log": {
   "types": {
    "trading_halt": {
@@ -93,25 +116,25 @@
     "shortfall": 0
    },
    "dividend": {
-    "candidates": 956,
+    "candidates": 584,
     "lanes": {
      "general": {
-      "candidates": 956,
+      "candidates": 584,
       "walk": [
        [
-        "20260312802313",
+        "20260729800512",
         "selected"
        ],
        [
-        "20260204800323",
+        "20260128800588",
         "selected"
        ]
       ]
      }
     },
     "picked": [
-     "20260312802313",
-     "20260204800323"
+     "20260729800512",
+     "20260128800588"
     ],
     "shortfall": 0
    },
@@ -266,25 +289,29 @@
     "shortfall": 0
    },
    "contract_termination": {
-    "candidates": 129,
+    "candidates": 22,
     "lanes": {
      "general": {
-      "candidates": 129,
+      "candidates": 22,
       "walk": [
        [
-        "20260909000484",
+        "20261102800892",
+        "excluded_dart005_006"
+       ],
+       [
+        "20260413800913",
         "selected"
        ],
        [
-        "20260910000403",
+        "20260417800665",
         "selected"
        ]
       ]
      }
     },
     "picked": [
-     "20260909000484",
-     "20260910000403"
+     "20260413800913",
+     "20260417800665"
     ],
     "shortfall": 0
    },
@@ -440,10 +467,10 @@
    "correction": false
   },
   {
-   "receipt": "20260312802313",
-   "company": "한미약품",
-   "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
-   "date": "2026-03-12",
+   "receipt": "20260729800512",
+   "company": "HD현대중공업",
+   "title": "현금ㆍ현물배당결정",
+   "date": "2026-07-29",
    "quota_type": "dividend",
    "lane": "general",
    "types": [
@@ -452,10 +479,10 @@
    "correction": false
   },
   {
-   "receipt": "20260204800323",
-   "company": "DB손해보험",
-   "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
-   "date": "2026-02-04",
+   "receipt": "20260128800588",
+   "company": "삼성물산",
+   "title": "현금ㆍ현물배당결정",
+   "date": "2026-01-28",
    "quota_type": "dividend",
    "lane": "general",
    "types": [
@@ -588,23 +615,22 @@
    "correction": true
   },
   {
-   "receipt": "20260909000484",
-   "company": "한국철강",
-   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
-   "date": "2026-09-09",
+   "receipt": "20260413800913",
+   "company": "DL이앤씨",
+   "title": "단일판매ㆍ공급계약해지",
+   "date": "2026-04-13",
    "quota_type": "contract_termination",
    "lane": "general",
    "types": [
-    "treasury_acquisition",
     "contract_termination"
    ],
    "correction": false
   },
   {
-   "receipt": "20260910000403",
-   "company": "시프트업",
-   "title": "신탁계약해지결과보고서",
-   "date": "2026-09-10",
+   "receipt": "20260417800665",
+   "company": "효성",
+   "title": "단일판매ㆍ공급계약해지 (자회사의 주요경영사항)",
+   "date": "2026-04-17",
    "quota_type": "contract_termination",
    "lane": "general",
    "types": [

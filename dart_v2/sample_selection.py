@@ -176,6 +176,17 @@ SAME_EVENT = {
                       '정정 사유인 자기주식 취득 완료의 결과보고서로, 취득가액총액 359,999,891,750원이 소각 정정 후 금액과 같다',
 }
 UNREADABLE = {}
+# DART-007B0-REVIEW F2: picks of the first selection that the narrowed rules no longer put in their quota type.
+SUPERSEDED = {
+    '20260312802313': {'company': '한미약품', 'quota_type': 'dividend',
+                       'reason': 'F2: 주주명부폐쇄(기준일) 결정은 배당결정이 아니어서 dividend 규칙에서 빠짐'},
+    '20260204800323': {'company': 'DB손해보험', 'quota_type': 'dividend',
+                       'reason': 'F2: 주주명부폐쇄(기준일) 결정은 배당결정이 아니어서 dividend 규칙에서 빠짐'},
+    '20260909000484': {'company': '한국철강', 'quota_type': 'contract_termination',
+                       'reason': 'F2: 자기주식취득 신탁계약 해지는 contract_termination에서 제외(none: 신탁계약해지)'},
+    '20260910000403': {'company': '시프트업', 'quota_type': 'contract_termination',
+                       'reason': 'F2: 신탁계약해지 결과보고서는 contract_termination에서 제외(none: 신탁계약해지)'},
+}
 
 
 def build_selection(rows, case_receipts, candidates_sha256):
@@ -193,6 +204,8 @@ def build_selection(rows, case_receipts, candidates_sha256):
         'candidates_file_sha256': candidates_sha256,
         'excluded_count': len(excluded_receipts(rows, case_receipts)),
         'merger_full': MERGER_FULL, 'same_event': SAME_EVENT, 'unreadable': UNREADABLE,
+        'superseded': SUPERSEDED,
+        'revision': 'F2(2026-12-06): dividend·contract_termination 규칙을 좁히고 같은 시드·절차로 다시 뽑음. 다른 20건은 그대로',
         'log': log, 'picks': picks,
     }
 

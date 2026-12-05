@@ -32,7 +32,8 @@ def load_rules(path=RULES):
     rules = data['rules']
     for rule in rules:
         if (rule.get('type') not in CRITERIA_TYPES or rule['type'] in ('correction', 'other') or
-                not rule.get('any') or not all(isinstance(k, str) and k for k in rule['any'])):
+                not rule.get('any') or not all(isinstance(k, str) and k for k in rule['any']) or
+                not all(isinstance(k, str) and k for k in rule.get('none', []))):
             raise ValueError(f'invalid type rule: {rule!r}')
     return rules
 

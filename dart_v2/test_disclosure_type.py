@@ -90,6 +90,18 @@ class DisclosureTypeTest(unittest.TestCase):
         self.assertEqual(classify('주요사항보고서(주식분할결정)'), ['other'])
         self.assertEqual(classify('주요사항보고서(교환사채권발행결정)'), ['convertible_bond'])
 
+    def test_f2_dividend_and_contract_termination_are_narrowed(self):
+        self.assertEqual(classify('현금ㆍ현물배당결정'), ['dividend'])
+        self.assertEqual(classify('현금ㆍ현물배당결정 (분기배당)'), ['dividend'])
+        self.assertEqual(classify('[기재정정]현금ㆍ현물배당결정'), ['dividend', 'correction'])
+        self.assertEqual(classify('현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정'), ['other'])
+        self.assertEqual(classify('주식배당결정'), ['other'])
+        self.assertEqual(classify('단일판매ㆍ공급계약해지 (자회사의 주요경영사항)'), ['contract_termination'])
+        self.assertEqual(classify('주요사항보고서(자기주식취득신탁계약해지결정)'), ['treasury_acquisition'])
+        self.assertEqual(classify('신탁계약해지결과보고서'), ['other'])
+        rules = {r['type']: r for r in load_rules()}
+        self.assertEqual(rules['contract_termination']['none'], ['신탁계약해지'])
+
     def test_rules_are_data_and_only_use_criteria_keys(self):
         rules = load_rules()
         self.assertTrue(rules)
