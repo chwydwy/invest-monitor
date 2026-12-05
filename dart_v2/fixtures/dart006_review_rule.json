@@ -1,0 +1,5 @@
+{
+  "note": "검토 필요 분류 규칙. 임계값은 사용자 합의 전까지 null(미설정)이며 기본값이 없다. 값이 null이면 그 조건은 적용하지 않는다.",
+  "min_confidence": null,
+  "min_top_probability": null
+}

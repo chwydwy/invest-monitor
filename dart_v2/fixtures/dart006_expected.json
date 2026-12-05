@@ -1,0 +1,130 @@
+{
+  "note": "기대 등급은 사용자가 DART-006-CALIBRATION.md에서 정한다. null은 미정이며 평가에서 제외된다. Decision 요청에 넣지 않는다.",
+  "labels": {
+    "exclude": "제외",
+    "normal": "일반",
+    "critical": "중요(매우 중요)"
+  },
+  "expected": {
+    "20260609900839": {
+      "grade": "normal",
+      "confirmed": "2026-12-05"
+    },
+    "20260807800602": {
+      "grade": "critical",
+      "confirmed": "2026-12-05"
+    },
+    "20260617000461": {
+      "grade": "normal",
+      "confirmed": "2026-12-05"
+    },
+    "20260824800215": {
+      "grade": "normal",
+      "confirmed": "2026-12-05"
+    },
+    "20260527800625": {
+      "grade": "critical",
+      "confirmed": "2026-12-05"
+    },
+    "20260617000504": {
+      "grade": "exclude",
+      "confirmed": "2026-12-05"
+    },
+    "20261130800288": {
+      "grade": "normal",
+      "confirmed": "2026-12-05"
+    },
+    "20261123000383": {
+      "grade": "normal",
+      "confirmed": "2026-12-05"
+    },
+    "20261204900684": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204900590": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261203900382": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204800729": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261203900277": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261202800565": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261130901213": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204000185": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204000402": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204000645": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261203000107": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204900421": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261203800503": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204800711": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261201000346": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261105000565": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261201900880": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204900743": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204900467": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261202900700": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261204900605": {
+      "grade": null,
+      "confirmed": null
+    },
+    "20261203800636": {
+      "grade": null,
+      "confirmed": null
+    }
+  }
+}
