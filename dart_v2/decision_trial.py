@@ -34,7 +34,7 @@ ROUNDS = 3
 ATTEMPT_CAP = 100
 MIN_INTERVAL = 10.0
 # Pinned after the #16 supplement so that every Decision request is frozen before the first call.
-REQUESTS_HASH = None
+REQUESTS_HASH = 'fa8c951177e0c13757d353a8c35afbb1821c94486d4c541305d8dfc3d174f692'
 OPERATORS = ('claude-code', 'user')
 KST = ZoneInfo('Asia/Seoul')
 TABLE = 'dart006b2_decision'

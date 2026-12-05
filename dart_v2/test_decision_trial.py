@@ -43,10 +43,12 @@ class DecisionInputTest(unittest.TestCase):
         self.enterContext(patch('socket.socket', side_effect=AssertionError('No sockets')))
         self.temp = self.enterContext(tempfile.TemporaryDirectory())
 
-    def test_twenty_nine_without_supplement_then_thirty_in_b2_order(self):
+    def test_thirty_cases_in_b2_order_with_the_supplement_for_16(self):
         requests = ie.b2_requests()
-        self.assertEqual(len(requests), 29)
-        self.assertNotIn(CASE_16, requests)
+        self.assertEqual(len(requests), 30)
+        self.assertEqual(dt.frozen_requests(), requests)
+        real = ie.load_candidate_summaries()[CASE_16]
+        self.assertEqual((real['origin'], real['max_output_tokens']), ('b1s', 2048))
         self.enterContext(with_supplement(self.temp))
         cases = ie.b2_cases()
         order = list(ie.load_summaries()) + list(ie.load_inputs())
@@ -132,10 +134,12 @@ class DecisionTrialTest(unittest.TestCase):
         return transport
 
     def test_unpinned_or_changed_requests_are_refused(self):
-        with self.assertRaises(ValueError):
+        with patch.object(dt, 'REQUESTS_HASH', None), self.assertRaises(ValueError):
             dt.frozen_requests()
         with self.assertRaises(ValueError):
             dt.frozen_requests('0' * 64)
+        with self.assertRaises(ValueError):  # the mock #16 summary is not the pinned one
+            dt.frozen_requests(dt.REQUESTS_HASH)
 
     def test_three_rounds_in_order_once_each_spaced_and_recorded(self):
         self.assertEqual(self.go(self.fake()), 'all_attempted')
