@@ -26,19 +26,27 @@ class ImportanceEvaluationTest(unittest.TestCase):
         self.enterContext(patch('socket.socket', side_effect=AssertionError('No network in preparation')))
         self.enterContext(patch('dart_v2.gemini_trial._post', side_effect=AssertionError('No live API')))
         self.summaries = load_summaries()
-        self.expected = load_expected()
+        self.all_expected = load_expected()
+        # The 8 summarized cases are scored here; the 22 added candidates have no summary until DART-006B1.
+        self.expected = {r: g for r, g in self.all_expected.items() if r in self.summaries}
         self.requests = {r: decision_request(s['case'], s['summary']) for r, s in self.summaries.items()}
 
     def labeled(self):
         return {r: g for r, g in self.expected.items() if g is not None}
 
-    def test_fixtures_hold_confirmed_grades_and_unlabeled_candidates(self):
+    def test_fixtures_hold_confirmed_grades_for_all_thirty_cases(self):
         self.assertEqual(len(self.summaries), 8)
-        self.assertEqual(len(self.expected), 30)
-        labeled = self.labeled()
-        self.assertEqual(set(labeled), set(self.summaries))
-        self.assertEqual(sorted(labeled.values()).count('critical'), 2)
-        self.assertEqual(sorted(labeled.values()).count('exclude'), 1)
+        self.assertEqual(len(self.all_expected), 30)
+        grades = list(self.all_expected.values())
+        self.assertNotIn(None, grades)
+        self.assertEqual((grades.count('critical'), grades.count('normal'), grades.count('exclude')), (6, 20, 4))
+        self.assertEqual(set(self.labeled()), set(self.summaries))
+        self.assertEqual(sorted(self.labeled().values()).count('critical'), 2)
+        self.assertEqual(sorted(self.labeled().values()).count('exclude'), 1)
+        added = {r: g for r, g in self.all_expected.items() if r not in self.summaries}
+        self.assertEqual(set(added), set(load_inputs()))
+        self.assertEqual({g: list(added.values()).count(g) for g in GRADES},
+                         {'critical': 4, 'normal': 15, 'exclude': 3})
         self.assertEqual(load_review_rule(), UNSET)
 
     def test_request_uses_summary_and_verified_numbers_without_answer_key(self):
@@ -79,9 +87,13 @@ class ImportanceEvaluationTest(unittest.TestCase):
         report = evaluate(self.requests, responses, self.expected, UNSET)
         self.assertEqual((report['scored'], report['agreed'], report['agreement']), (8, 8, 1.0))
         self.assertEqual(report['review_rule'], 'unset')
-        self.assertEqual(len(report['unlabeled']), 22)
+        self.assertEqual(report['unlabeled'], [])
         self.assertEqual((report['critical_misses'], report['false_alarms'], report['critical_excluded']), ([], [], []))
         self.assertEqual(report['confusion']['normal']['normal'], 5)
+        full = evaluate(self.requests, responses, self.all_expected, UNSET)
+        self.assertEqual(full['scored'], 8)
+        self.assertEqual(set(full['missing']), set(load_inputs()))
+        self.assertEqual(full['excluded_by_grade']['critical']['missing'], 4)
 
     def test_misses_and_false_alarms_are_counted_separately_without_weights(self):
         responses = {r: mock_decision(g) for r, g in self.labeled().items()}
@@ -159,8 +171,8 @@ class FixedInputsTest(unittest.TestCase):
         self.inputs = load_inputs()
 
     def test_added_candidates_are_fixed_with_sources_and_no_grades(self):
-        unlabeled = {r for r, g in load_expected().items() if g is None}
-        self.assertEqual(set(self.inputs), unlabeled)
+        added = set(load_expected()) - set(load_summaries())
+        self.assertEqual(set(self.inputs), added)
         self.assertEqual(len(self.inputs), 22)
         for receipt, case in self.inputs.items():
             self.assertTrue(case['input'].strip())

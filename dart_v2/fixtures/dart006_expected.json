@@ -1,5 +1,5 @@
 {
-  "note": "기대 등급은 사용자가 DART-006-CALIBRATION.md에서 정한다. null은 미정이며 평가에서 제외된다. Decision 요청에 넣지 않는다.",
+  "note": "기대 등급은 사용자가 확정했다(기존 8건: DART-006-CALIBRATION.md, 추가 22건: DART-006-GRADING.md, 2026-12-05). Decision 요청에 넣지 않는다.",
   "labels": {
     "exclude": "제외",
     "normal": "일반",
@@ -39,92 +39,92 @@
       "confirmed": "2026-12-05"
     },
     "20261204800252": {
-      "grade": null,
-      "confirmed": null
+      "grade": "critical",
+      "confirmed": "2026-12-05"
     },
     "20261204800082": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261102800892": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261203800147": {
-      "grade": null,
-      "confirmed": null
+      "grade": "exclude",
+      "confirmed": "2026-12-05"
     },
     "20261201800658": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261119800399": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261130901213": {
-      "grade": null,
-      "confirmed": null
+      "grade": "exclude",
+      "confirmed": "2026-12-05"
     },
     "20261006000329": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261111000261": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261126000731": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20260521000101": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261130800662": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261203800503": {
-      "grade": null,
-      "confirmed": null
+      "grade": "exclude",
+      "confirmed": "2026-12-05"
     },
     "20261204800711": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261123000211": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20260326000976": {
-      "grade": null,
-      "confirmed": null
+      "grade": "critical",
+      "confirmed": "2026-12-05"
     },
     "20261030800708": {
-      "grade": null,
-      "confirmed": null
+      "grade": "critical",
+      "confirmed": "2026-12-05"
     },
     "20261021900399": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20260724900555": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261014800643": {
-      "grade": null,
-      "confirmed": null
+      "grade": "critical",
+      "confirmed": "2026-12-05"
     },
     "20261117800549": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     },
     "20261203800636": {
-      "grade": null,
-      "confirmed": null
+      "grade": "normal",
+      "confirmed": "2026-12-05"
     }
   }
 }
