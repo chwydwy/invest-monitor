@@ -2,12 +2,14 @@
 
 Literal matching only: no unit conversion and no arithmetic. Thousands separators are ignored and
 dates are compared in ISO form (2026-12-04, 2026.12.04 and 2026년 12월 4일 are the same date).
+Two-digit-year dates ('26.10.30.) are matched as written, without adding a century.
 """
 
 import re
 
 
 DATE = re.compile(r'(?<!\d)(\d{4})\s*(?:-|\.|년)\s*(\d{1,2})\s*(?:-|\.|월)\s*(\d{1,2})(?:\s*일)?(?!\d)')
+SHORT_DATE = re.compile(r"'(\d{2}\.\d{1,2}\.\d{1,2})\.?(?!\d)")  # '26.10.30. kept literal, no century added
 TIME = re.compile(r'(?<![\d:])(\d{1,2}:\d{2})(?![\d:])')
 UNITS = ('조 원', '조원', '억 원', '억원', '백만 원', '백만원', '천 원', '천원', '만 원', '만원', '원', '%p', '%',
          '만주', '주', '개월', '년', '일', '배', '회', '명', '건', '개', '조', '억', '만', 'KRW', 'USD')
@@ -38,6 +40,9 @@ def extract(summary):
         items.append({'kind': 'date', 'text': m[0], 'value': f'{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}',
                       'unit': None, 'span': m.span()})
     rest = DATE.sub(lambda m: ' ' * len(m[0]), summary)
+    for m in SHORT_DATE.finditer(rest):
+        items.append({'kind': 'date', 'text': m[0], 'value': "'" + m[1], 'unit': None, 'span': m.span()})
+    rest = SHORT_DATE.sub(lambda m: ' ' * len(m[0]), rest)
     for m in TIME.finditer(rest):
         items.append({'kind': 'time', 'text': m[0], 'value': m[1], 'unit': None, 'span': m.span()})
     rest = TIME.sub(lambda m: ' ' * len(m[0]), rest)

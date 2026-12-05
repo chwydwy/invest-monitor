@@ -36,6 +36,13 @@ class NumberTraceTest(unittest.TestCase):
         self.assertEqual(trace('금액 546,200원', SOURCE)['items'][0]['status'], 'unsupported_number')
         self.assertEqual(trace('비율 7.85%', SOURCE)['items'][0]['status'], 'unsupported_number')
 
+    def test_two_digit_year_dates_match_only_as_written(self):
+        source = "소송 진행 경과 - '26.10.30. : 항소심 사건 접수"
+        result = trace("- '26.10.30.: 항소심 접수, '26.11.02.: 보정명령, 2026-10-30 접수", source)
+        self.assertEqual([(i['value'], i['status']) for i in result['items']],
+                         [("'26.10.30", 'supported'), ("'26.11.02", 'unsupported_number'),
+                          ('2026-10-30', 'unsupported_number')])
+
 
 if __name__ == '__main__':
     unittest.main()
