@@ -6,3 +6,4 @@ dart_v2/fixtures/dart007_type_rules.json -text
 dart_v2/fixtures/dart007_expected.json -text
 dart_v2/fixtures/dart007_case_types.json -text
 dart_v2/fixtures/dart007_summaries.json -text
+dart_v2/fixtures/dart007_b2_round3.json -text
