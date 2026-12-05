@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "prompt_version": "dart007-decision-v3",
+  "frozen": "2026-12-06",
+  "source": "docs/DART-007-CRITERIA.md",
+  "types": {
+    "trading_halt": {
+      "status": "확정",
+      "text": "거래정지 공시는 사유가 형식적·절차상이어도 최소 일반으로 판단하세요. 알림 제외로 판단하지 마세요."
+    },
+    "embezzlement_breach": {
+      "status": "확정",
+      "text": "횡령·배임 혐의 공시는 혐의 금액이나 자기자본 대비 비중이 작아도 매우 중요로 판단하세요."
+    },
+    "dividend": {
+      "status": "확정",
+      "text": "배당 공시는 배당 규모나 배당률이 높아도 일반으로 판단하세요."
+    },
+    "treasury_retirement": {
+      "status": "확정",
+      "text": "주식 소각 공시는 규모가 작아도 일반으로 판단하세요."
+    },
+    "treasury_acquisition": {
+      "status": "제안",
+      "text": "자기주식 취득·처분 공시는 규모가 작으면 일반으로 판단하세요."
+    },
+    "merger_subsidiary_full": {
+      "status": "확정",
+      "text": "완전(100%) 자회사와의 합병처럼 경제적 변화가 없는 합병은 일반으로 판단하세요."
+    },
+    "restructuring": {
+      "status": "제안",
+      "text": "사업구조나 지배구조를 바꾸는 대형 합병·분할·영업양수도는 매우 중요 후보로 보세요. 규모 기준은 입력의 수치로 판단하세요."
+    },
+    "largest_shareholder_change": {
+      "status": "제안",
+      "text": "최대주주 변경은 지분율이 같아도 지배 주체가 바뀌면 매우 중요로 판단하세요."
+    },
+    "rights_issue_paid": {
+      "status": "제안",
+      "text": "유상증자 공시는 일반에서 시작하고, 입력의 수치로 희석과 자금 목적을 보고 판단하세요."
+    },
+    "bonus_issue": {
+      "status": "확정",
+      "text": "무상증자 공시는 일반으로 판단하세요."
+    },
+    "convertible_bond": {
+      "status": "확정",
+      "text": "전환사채·교환사채·신주인수권부사채 발행 공시는 일반으로 판단하세요."
+    },
+    "contract_termination": {
+      "status": "제안",
+      "text": "계약 해지 공시는 해지 시점이 오래됐거나 이행률이 낮아 영향이 작으면 일반으로 판단하세요."
+    },
+    "litigation": {
+      "status": "제안",
+      "text": "소송 공시는 청구 금액이 의미 있어도 책임 범위가 제한되면 일반으로 판단하세요."
+    },
+    "acquisition_subsidiary": {
+      "status": "제안",
+      "text": "이미 자회사인 회사의 지분 추가 취득은 일반으로 판단하세요."
+    },
+    "supply_contract": {
+      "status": "미정(숫자 기준)",
+      "text": "공급계약 공시는 입력의 매출 대비 비중과 절대 규모를 함께 보고, 둘 다 크면 매우 중요로 판단하세요."
+    },
+    "facility_investment": {
+      "status": "미정(숫자 기준)",
+      "text": "시설투자 공시는 입력의 자기자본 대비 비중과 절대 규모를 함께 보고 판단하세요."
+    },
+    "correction": {
+      "status": "확정",
+      "text": "정정공시는 원공시의 중요성을 따르지 말고 정정 전후의 실질 차이로 판단하세요. 날짜 오기·문구 정리·확정치 반영은 알림 제외, 일정이 추후 확정으로 바뀐 정정은 일반, 금액·기간·상대방이 크게 바뀌면 바뀐 내용의 등급을 따르세요."
+    },
+    "other": {
+      "status": "확정",
+      "text": ""
+    }
+  }
+}

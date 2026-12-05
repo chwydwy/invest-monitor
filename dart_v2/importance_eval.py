@@ -285,3 +285,52 @@ def evaluate_rounds(requests, rows, expected, flags=None, rounds=3):
             'distribution': distribution, 'mismatches': mismatches,
             'flagged': {r: cases[r] for r in flags if r in cases},
             'not_requested': sorted(r for r in expected if r not in requests)}
+
+
+# DART-007A: type criteria appended to the v2 instructions (prompt dart007-decision-v3). v2 stays unchanged.
+PROMPT_VERSION_V3 = 'dart007-decision-v3'
+CRITERIA = FIXTURES / 'dart007_criteria.json'
+CRITERIA_SHA256 = '3102f952341dd547b881afb4e314c0ab8d7eac349c416ab4015a0acb72c9b629'
+CRITERIA_HEADER = '[공시 유형별 기준]'
+
+
+def validate_criteria(data):
+    from .disclosure_type import CRITERIA_TYPES
+    types = data.get('types') if isinstance(data, dict) else None
+    if (data.get('prompt_version') != PROMPT_VERSION_V3 or not isinstance(types, dict) or
+            set(types) != set(CRITERIA_TYPES) or
+            any(not isinstance(v, dict) or not isinstance(v.get('text'), str) or not isinstance(v.get('status'), str)
+                for v in types.values()) or types['other']['text'] != ''):
+        raise ValueError('criteria do not match the DART-007 format')
+    return data
+
+
+def load_criteria(path=CRITERIA, expected_sha256=CRITERIA_SHA256):
+    """Frozen DART-007 criteria. The hash is computed on LF line endings and must match."""
+    raw = Path(path).read_bytes().replace(b'\r\n', b'\n')
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError('criteria hash differs from the frozen DART-007 criteria')
+    return validate_criteria(json.loads(raw.decode('utf-8')))
+
+
+def build_decision_instructions(types, criteria):
+    """v2 instructions plus one paragraph per classified type, in the given order.
+
+    With only 'other' (or no type with criteria text) the result is the v2 instructions byte for byte.
+    """
+    known = criteria['types']
+    paragraphs = []
+    for key in dict.fromkeys(types):
+        if key not in known:
+            raise ValueError(f'unknown disclosure type: {key}')
+        text = known[key]['text'].strip()
+        if text and text not in paragraphs:
+            paragraphs.append(text)
+    if not paragraphs:
+        return INSTRUCTIONS
+    return INSTRUCTIONS + '\n\n' + CRITERIA_HEADER + '\n' + '\n'.join(paragraphs)
+
+
+def decision_request_v3(case, summary, numbers, types, criteria):
+    return decision_call(decision_input(case, summary, numbers), build_decision_instructions(types, criteria),
+                         CHOICES)
