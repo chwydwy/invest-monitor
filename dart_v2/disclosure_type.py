@@ -23,7 +23,8 @@ CRITERIA_TYPES = ('trading_halt', 'embezzlement_breach', 'dividend', 'treasury_r
                   'supply_contract', 'facility_investment', 'correction', 'other')
 # Bracketed markers removed to get the base title. Only DART-003 corrections set the correction flag.
 MARKER = re.compile(r'^\s*[\[(]\s*(기재\s*정정|첨부\s*정정|첨부\s*추가|발행\s*조건\s*확정|정정\s*명령\s*부과)\s*[\])]\s*')
-DOTS = re.compile(r'[ㆍ·・•‧∙]')
+# NFKC turns the Hangul compatibility dot (U+318D) into U+119E, the form DART titles carry after normalization.
+DOTS = re.compile('[ᆞㆍ·・•‧∙]')
 
 
 def load_rules(path=RULES):

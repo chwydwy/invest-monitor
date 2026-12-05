@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from . import importance_eval as ie
-from .disclosure_type import CRITERIA_TYPES, classify, fixture_titles, frequency, load_rules, split_title
+from .disclosure_type import CRITERIA_TYPES, classify, fixture_titles, frequency, load_rules, normalized, split_title
 from .summary_eval import load_cases
 
 
@@ -74,6 +74,8 @@ class DisclosureTypeTest(unittest.TestCase):
         self.assertEqual(classify('[첨부추가]주요사항보고서(유상증자결정)'), ['rights_issue_paid'])
         self.assertEqual(split_title('샘플 - [첨부추가]주요사항보고서(유상증자결정)'),
                          ('주요사항보고서(유상증자결정)', ['첨부추가'], False))
+        for dot in 'ㆍᆞ·・•':
+            self.assertEqual(normalized(f'현금{dot} 현물배당결정'), '현금현물배당결정', dot)
         self.assertEqual(classify('[기재정정]투자판단관련주요경영사항'), ['correction'])
         self.assertEqual(classify('분기보고서'), ['other'])
         self.assertEqual(classify(''), ['other'])
