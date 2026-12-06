@@ -21,14 +21,15 @@ class KeyPushTest(unittest.TestCase):
         def run(argv, **kw):
             self.seen.append((argv, kw))
             stdout = out if out is not None else f'600:{len(KEY) + 1}\n'
-            return subprocess.CompletedProcess(argv, code, stdout, '')
+            return subprocess.CompletedProcess(argv, code, stdout.encode('ascii'), b'')
         return run
 
     def test_key_only_on_standard_input(self):
         self.assertEqual(kp.push(KEY, 'pi5', run=self.runner()), 'written')
         argv, kw = self.seen[0]
         self.assertNotIn(KEY, ' '.join(argv))
-        self.assertEqual(kw['input'], KEY + '\n')
+        self.assertEqual(kw['input'], (KEY + '\n').encode('ascii'))   # bytes: no CRLF from Windows text mode
+        self.assertNotIn('text', kw)
         self.assertEqual(argv[:6], ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', 'pi5'])
         self.assertEqual(len(argv), 7)
         self.assertTrue(argv[-1].startswith("sh -c 'set -eu"))
