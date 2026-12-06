@@ -1,0 +1,32 @@
+# DART-011 parallel run on the Pi5 (draft, not installed). v1 keeps sending; this unit only stores v2 results.
+# Replace USER and the checkout path, then install only after the user approves DART-011C.
+[Unit]
+Description=invest-monitor v2 DART parallel run (stores results only, sends nothing)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=USER
+Group=USER
+WorkingDirectory=/home/USER/workspace
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=DART_V2_PARALLEL_DB=/home/USER/.local/state/invest-monitor-v2/parallel.sqlite3
+# Key: /home/USER/.config/invest-monitor-v2/gemini.key, mode 600, owner USER (never in the v1 settings folder).
+ExecStart=/usr/bin/python3 -X utf8 -B -m dart_v2.parallel run-once --live --key-source file --max-items 15 --max-gets 60
+# Exit 2 = settings or path error, 3 = stop flag or provider stop: never retried automatically.
+Restart=on-failure
+RestartSec=300
+RestartPreventExitStatus=2 3
+TimeoutStartSec=25min
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=30%
+MemoryMax=300M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/USER/.local/state/invest-monitor-v2
