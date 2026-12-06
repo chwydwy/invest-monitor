@@ -1,0 +1,13 @@
+# DART-011 parallel run timer (draft, not installed): every 10 minutes on weekdays 08:00-19:50 KST.
+# The 19:30-19:50 runs also check the whole day against the public daily list (gap recovery).
+[Unit]
+Description=invest-monitor v2 DART parallel run every 10 minutes on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08..19:00/10:00 Asia/Seoul
+AccuracySec=30s
+Persistent=false
+Unit=dart-v2-parallel.service
+
+[Install]
+WantedBy=timers.target
