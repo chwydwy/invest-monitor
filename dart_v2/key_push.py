@@ -43,7 +43,9 @@ def push(key, host, *, replace=False, run=subprocess.run):
         raise ValueError('key missing or invalid')
     # ssh joins its arguments into one remote command line, so the script goes as one quoted word.
     argv = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', host, 'sh -c ' + shlex.quote(remote_script(replace))]
-    done = run(argv, input=key + '\n', capture_output=True, text=True, timeout=60)
+    # Bytes, not text: text mode on Windows would turn the line end into CRLF on the Pi.
+    done = run(argv, input=(key + '\n').encode('ascii'), capture_output=True, timeout=60)
+    stdout = done.stdout.decode('ascii', errors='replace') if isinstance(done.stdout, bytes) else done.stdout
     if done.returncode == 3:
         return 'exists_not_replaced'
     if done.returncode == 4:
@@ -51,7 +53,7 @@ def push(key, host, *, replace=False, run=subprocess.run):
     if done.returncode != 0:
         return f'ssh_failed_{done.returncode}'
     expected = f'600:{len(key) + 1}'
-    return 'written' if done.stdout.strip() == expected else 'unexpected_remote_report'
+    return 'written' if stdout.strip() == expected else 'unexpected_remote_report'
 
 
 def main(argv=None):
