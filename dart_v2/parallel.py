@@ -46,7 +46,7 @@ from .gemini_trial import ENDPOINTS, _classify, _post
 from .importance_eval import (CHOICES, CRITERIA_SHA256, INSTRUCTIONS, PROMPT_VERSION_V3, candidate_flags,
                               candidate_numbers, decision_request_v3, load_criteria)
 from .number_trace import trace
-from .replay import RSS_CREATOR, receipt_number
+from .replay import RSS_CREATOR
 from .summary_eval import PROMPT, PROMPT_VERSION, digest, format_ok, prompt_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -447,6 +447,12 @@ def parse_rss(content):
     return out
 
 
+def rss_receipt(link):
+    """The receipt number as v1 reads it (`rcpNo=` anywhere in the link), limited to exactly 14 digits."""
+    match = re.search(r'rcpNo=(\d+)', link or '')
+    return match[1] if match and len(match[1]) == 14 else None
+
+
 def add_item(db, receipt, *, source, title, creator, link, pub, now):
     return db.execute('''INSERT OR IGNORE INTO items (receipt, source, title, creator, link, pub_original,
         collected_at, state, updated) VALUES (?,?,?,?,?,?,?,'new',?)''',
@@ -476,7 +482,7 @@ def collect(store, content, now, *, live):
                        (now, kst_day(now), last, 'previous_link_not_in_feed'))
             out['gap'] = True
         for entry in reversed(new):
-            receipt = receipt_number(entry['link'])
+            receipt = rss_receipt(entry['link'])
             if not receipt:
                 out['skipped_no_receipt'] += 1
                 continue
