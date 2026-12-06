@@ -32,7 +32,8 @@ ITEMS = [
 BODIES = {
     '20261204000101': '단일판매ㆍ공급계약 체결\n계약금액 1,200억원\n최근 매출액 대비 15.2%\n계약기간 2026-12-04 ~ 2027-12-31',
     '20261204000104': '정정신고(보고)\n정정사항\n항목 정정전 정정후\n취득금액 1,000억원 1,500억원\n취득목적 사업 확장',
-    '20261204000105': '투자판단 관련 주요경영사항\n' + '가나다라마바사 ' * 20_000,
+    '20261204000105': '투자판단 관련 주요경영사항\n' + '\n'.join(
+        f'{i:05d} 사업 현황 설명 줄이다 가나다라마바사 아자차카타파하 ' * 2 for i in range(2_000)) + '\n투자금액 9,876억원',
 }
 
 
@@ -111,17 +112,21 @@ class PipelineTest(Base):
         self.assertEqual(self.state('20261204000102')['state'], 'earnings')
         self.assertEqual(self.store.rows('SELECT COUNT(*) AS n FROM earnings_queue')[0]['n'], 1)
         self.assertEqual(self.grade('20261204000101')['final_grade'], 'normal')
-        self.assertEqual(self.grade('20261204000105')['detail'], 'input_over_tpm')
-        self.assertEqual(self.grade('20261204000105')['final_grade'], 'review')
+        self.assertIsNone(self.grade('20261204000105')['detail'])
+        self.assertEqual(self.grade('20261204000105')['final_grade'], 'normal')
+        long = self.store.rows("SELECT * FROM summaries WHERE receipt='20261204000105'")[0]
+        self.assertEqual((long['input_chars'], long['input_limit'], long['cut']),
+                         (len(BODIES['20261204000105']), 40_000, 'line'))
+        self.assertLessEqual(long['sent_chars'], 40_000)
         correction = self.grade('20261204000104')
         self.assertEqual(correction['model_grade'], 'critical')
         self.assertEqual((correction['rule_applied'], correction['final_with_rule']), (1, 'review'))
         relation = self.store.rows('SELECT * FROM relations WHERE receipt=?', ('20261204000104',))[0]
         self.assertIn('evidence', json.loads(relation['family']))
-        # Two Flash and two Decision calls (the long body never reaches the model), spaced by the intervals.
+        # Three Flash and three Decision calls (the long body as its front part), spaced by the intervals.
         models = [u for u, _, _ in self.calls]
-        self.assertEqual(models.count(ENDPOINTS[FLASH]), 2)
-        self.assertEqual(models.count(ENDPOINTS[DECISION]), 2)
+        self.assertEqual(models.count(ENDPOINTS[FLASH]), 3)
+        self.assertEqual(models.count(ENDPOINTS[DECISION]), 3)
         flash_times = [t for u, _, t in self.calls if u == ENDPOINTS[FLASH]]
         self.assertGreaterEqual(flash_times[1] - flash_times[0], pl.INTERVAL[FLASH])
         self.assertEqual({r['state'] for r in self.store.rows('SELECT state FROM calls')}, {'done'})
@@ -129,8 +134,10 @@ class PipelineTest(Base):
         self.clock.now += 600
         second = self.run_once()
         self.assertEqual(second['collect']['added'], 0)
-        self.assertEqual(len(self.calls), 4)
+        self.assertEqual(len(self.calls), 6)
         self.assertEqual(self.store.rows('SELECT * FROM grades ORDER BY receipt'), before)
+        self.assertEqual(json.loads(self.store.rows('SELECT pins FROM runs ORDER BY id LIMIT 1')[0]['pins'])
+                         ['input_chars'], 40_000)
 
     def test_both_finals_match_the_engine(self):
         self.run_once()
@@ -143,6 +150,64 @@ class PipelineTest(Base):
             self.assertEqual(grade['policy_sha256'], self.pinned['record']['policy_sha256'])
             rule = engine.is_correction and result.model_grade == 'critical'
             self.assertEqual(grade['final_with_rule'], 'review' if rule else result.final_grade)
+
+    def test_a_body_up_to_the_limit_is_sent_unchanged(self):
+        self.run_once([ITEMS[0]])
+        row = self.store.rows("SELECT * FROM summaries WHERE receipt='20261204000101'")[0]
+        body = BODIES['20261204000101']
+        self.assertEqual((row['input_chars'], row['sent_chars'], row['cut']), (len(body), len(body), None))
+        case = pl.case_of(self.store, self.store.rows("SELECT * FROM items WHERE receipt='20261204000101'")[0])
+        self.assertEqual(self.calls[0][1], pl.flash_call(pl.prompt_for(case), max_output_tokens=pl.SUMMARY_TOKENS).body)
+
+    def test_long_body_is_summarized_from_its_front_part_and_checked_against_it(self):
+        self.flash = iter([flash_reply('앞부분 요약이다.\n- 투자금액: 9,876억원\n\n투자자 유의사항:\n변동될 수 있음.')])
+        self.run_once([ITEMS[4]])
+        request = self.calls[0][1].decode('utf-8')
+        self.assertNotIn('9,876', request)                     # the tail was not sent
+        self.assertIn('00000 사업 현황', request)
+        row = self.store.rows("SELECT * FROM summaries WHERE receipt='20261204000105'")[0]
+        self.assertEqual(row['state'], 'summarized')
+        self.assertGreaterEqual(json.loads(row['trace_counts'])['unsupported_number'], 1)   # checked against the front
+        self.assertNotIn('9,876', row['numbers'])
+        item = self.store.rows("SELECT * FROM items WHERE receipt='20261204000105'")[0]
+        self.assertEqual(len(pl.sent_case(self.store, item)['input']), row['sent_chars'])
+        self.assertEqual(len(pl.case_of(self.store, item)['input']), row['input_chars'])
+        self.assertEqual(self.grade('20261204000105')['final_grade'], 'normal')   # cut alone is not review
+
+    def test_input_still_over_the_tpm_line_after_the_cut_is_review(self):
+        bodies = dict(BODIES, **{'20261204000105': '가나다라마바사아\n' * 30_000})
+        self.run_once([ITEMS[4]], reader=pl.fixed_reader(bodies), input_chars=400_000)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.grade('20261204000105')['detail'], 'input_over_tpm')
+        row = self.store.rows("SELECT * FROM summaries WHERE receipt='20261204000105'")[0]
+        self.assertEqual((row['state'], row['input_limit'], row['sent_chars']), ('skipped', 400_000, 270_000))
+
+    def test_cut_rules_and_the_limit_setting(self):
+        self.assertEqual(pl.cut_input('가\n나', 10), ('가\n나', None))
+        text = '\n'.join(['가' * 9] * 10)                         # 99 characters, a line break every 10
+        front, cut = pl.cut_input(text, 45)
+        self.assertEqual((front, cut), ('\n'.join(['가' * 9] * 4), 'line'))
+        self.assertTrue(text.startswith(front))
+        self.assertEqual(pl.cut_input('짧은 머리\n' + '가' * 100, 50), ('짧은 머리\n' + '가' * 44, 'char'))
+        self.assertEqual(pl.input_limit(environ={}), 40_000)
+        self.assertEqual(pl.input_limit(environ={pl.INPUT_CHARS_ENV: '50000'}), 50_000)
+        self.assertEqual(pl.input_limit(30_000, environ={pl.INPUT_CHARS_ENV: '50000'}), 30_000)
+        for bad in (999, 400_001):
+            with self.assertRaises(ValueError):
+                pl.input_limit(bad)
+
+    def test_v1_lists_come_from_the_v1_root_and_modules_must_match(self):
+        root = self.home / 'v1checkout'
+        for name in pl.V1_MODULES + pl.V1_LISTS:
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_bytes((pl.ROOT / name).read_bytes())
+        self.assertEqual(pl.V1Rules(root).root, root)
+        self.assertEqual(pl.v1_root(environ={pl.V1_ROOT_ENV: str(root)}), root)
+        self.assertEqual(pl.v1_root(environ={}), pl.ROOT)
+        (root / pl.V1_MODULES[0]).write_bytes((pl.ROOT / pl.V1_MODULES[0]).read_bytes() + b'\n# changed\n')
+        self.assertEqual(pl.v1_module_differences(root), [pl.V1_MODULES[0]])
+        with self.assertRaises(ValueError):
+            pl.V1Rules(root)
 
     def test_dry_run_reads_and_filters_without_calls(self):
         out = self.run_once(transport=False)
@@ -261,6 +326,19 @@ class FailureTest(Base):
         self.assertEqual(states[0], 'unknown_after_restart')
         self.assertEqual(self.grade('20261204000101')['final_grade'], 'normal')
         self.assertIsNone(self.store.get('lock'))
+
+    def test_status_reports_the_first_day_checks(self):
+        self.flash = iter([flash_reply(status=429)])
+        content = rss(ITEMS[:1]).replace(b'</channel>', b'<item><title>x</title><link>https://dart.fss.or.kr/x</link>'
+                                                        b'</item></channel>')
+        pl.run_once(self.store, rules=self.rules, pinned=self.pinned, clock=self.clock, sleep=self.clock.sleep,
+                    rss=content, reader=pl.fixed_reader(BODIES), transport=self.transport)
+        with self.store.db() as db:
+            db.execute("INSERT INTO gets (at, method, url, status, bytes, purpose) VALUES (?, 'GET', 'u', 503, 0, 'page')",
+                       (self.clock(),))
+        day = pl.status(self.store, self.clock())['last_24h']
+        self.assertEqual((day['runs'], day['rss_items_read'], day['skipped_no_receipt']), (1, 2, 1))
+        self.assertEqual((day['gets'], day['gets_failed'], day['http_429']), (1, 1, 1))
 
     def test_a_fresh_lock_blocks_a_second_run(self):
         self.store.put('lock', {'at': self.clock(), 'pid': 1})
