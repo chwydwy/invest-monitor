@@ -281,6 +281,15 @@ class CollectionTest(Base):
         self.assertEqual(gap['day'], '2026-12-04')
         self.assertEqual(pl.days_to_recover(self.store, self.clock()), ['2026-12-04'])
 
+    def test_receipt_is_read_from_any_rcpno_link_as_v1_does(self):
+        self.assertEqual(pl.rss_receipt('https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000101'), '20261204000101')
+        self.assertEqual(pl.rss_receipt('http://dart.fss.or.kr/api/link.jsp?rcpNo=20261204000101'), '20261204000101')
+        for bad in ('https://dart.fss.or.kr/x?rcpNo=2026120400010', 'https://dart.fss.or.kr/x?rcpNo=202612040001011',
+                    'https://dart.fss.or.kr/x', None):
+            self.assertIsNone(pl.rss_receipt(bad))
+        content = rss(ITEMS[:1]).replace(b'dsaf001/main.do', b'api/link.jsp')
+        self.assertEqual(pl.collect(self.store, content, self.clock(), live=False)['added'], 1)
+
     def test_recovery_adds_missing_receipts_as_recovered(self):
         pl.collect(self.store, rss(ITEMS[:1]), self.clock(), live=False)
         self.store.rows("INSERT INTO gaps (detected_at, day, reason) VALUES (?, '2026-12-04', 'test')", (self.clock(),))
