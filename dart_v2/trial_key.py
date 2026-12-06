@@ -8,7 +8,10 @@ import re
 import stat
 import sys
 import warnings
-from ctypes import wintypes
+try:  # importable on Linux (Pi5) too; DPAPI itself still requires Windows
+    from ctypes import wintypes
+except (ImportError, ValueError):
+    wintypes = None
 from pathlib import Path
 
 
@@ -35,7 +38,7 @@ def verify_node(path, *, directory=False):
 
 
 class Blob(ctypes.Structure):
-    _fields_ = [('size', wintypes.DWORD), ('data', ctypes.POINTER(ctypes.c_ubyte))]
+    _fields_ = [('size', ctypes.c_uint32), ('data', ctypes.POINTER(ctypes.c_ubyte))]  # DWORD
 
 
 def dpapi(content, *, decrypt):
