@@ -46,7 +46,7 @@ class ReportTest(Base):
         v1_copy(self.copy, {
             '20261204000101': ('complete', 'SEND', 'high'),        # v2 normal  -> risk 2
             '20261204000104': ('complete', 'NO_SEND', None),       # v2 critical (correction) -> risk 1
-            '20261204000105': ('complete', 'SEND', 'normal'),      # v2 review
+            '20261204000105': ('complete', 'SEND', 'normal'),      # v2 normal from the front part
             '20261204000102': ('discovery', 'excluded', 'earnings_rule'),
             '20261204000199': ('hold', None, None),                # v1 only, unavailable
             '20261130000001': ('complete', 'SEND', 'high'),        # outside the v2 days
@@ -70,16 +70,19 @@ class ReportTest(Base):
         out = pr.build_report(self.store, self.copy, self.home / 'report', seed=7, now=self.clock())
         self.assertEqual(hashlib.sha256(self.copy.read_bytes()).hexdigest(), before)
         stats = out['stats']
-        self.assertEqual(stats['both_graded'], 2)
+        self.assertEqual(stats['both_graded'], 2)              # the front-part body is counted on its own
+        self.assertEqual({k: stats['input_truncated'][k] for k in ('count', 'both_graded', 'agreement')},
+                         {'count': 1, 'both_graded': 1, 'agreement': 1})
+        self.assertEqual(stats['input_truncated']['input_chars']['count'], 1)
         self.assertEqual(stats['agreement'], 0)
-        self.assertEqual(stats['v2_review'], 1)
-        self.assertEqual(stats['long_input'], 1)
+        self.assertEqual(stats['v2_review'], 0)
+        self.assertEqual(stats['long_input'], 0)
         self.assertEqual(stats['corrections'], 1)
         self.assertEqual(stats['disagreements_by_risk'], {1: 1, 2: 1})
         self.assertEqual(stats['confusion_v1_rows_v2_columns']['critical']['normal'], 1)
         self.assertEqual(stats['v1_labels']['v1_unavailable'], 1)
         self.assertEqual(stats['correction_rule']['cases'], 1)
-        self.assertEqual(stats['correction_rule']['review_with_rule'], 2)
+        self.assertEqual(stats['correction_rule']['review_with_rule'], 1)
         self.assertFalse(stats['critical_candidates_enough'])
         self.assertEqual([r['receipt'] for r in out['judging']], ['20261204000104', '20261204000101'])
         report = self.home / 'report'
@@ -123,7 +126,7 @@ class ReportTest(Base):
         manifest = pr.export_contract(self.store, self.home / 'export', self.clock())
         self.assertEqual(manifest['transport'], 'none (local files only)')
         self.assertEqual(manifest['counts']['disclosure_document'], 3)
-        self.assertEqual(manifest['counts']['disclosure_analysis'], 2)
+        self.assertEqual(manifest['counts']['disclosure_analysis'], 3)
         data = (self.home / 'export' / 'records.jsonl').read_text(encoding='utf-8')
         self.assertNotIn('"dart:2026', data)
         self.assertEqual(manifest['files']['records.jsonl'],
