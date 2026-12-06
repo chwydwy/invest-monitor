@@ -22,8 +22,9 @@ from dataclasses import dataclass, field
 
 ENGINE_VERSION = 'dart008-engine-v1'
 POLICY_VERSION = 'dart008-policy-v1'
-# Accepted policy file versions; the rules do not depend on the version (DART-008B adds the provisional v2).
-POLICY_VERSIONS = (POLICY_VERSION, 'dart008-policy-v2-provisional')
+# Accepted policy file versions; the rules do not depend on the version (DART-008B adds the provisional v2,
+# DART-009C the provisional v3).
+POLICY_VERSIONS = (POLICY_VERSION, 'dart008-policy-v2-provisional', 'dart008-policy-v3-provisional')
 GRADES = ('exclude', 'normal', 'critical')
 FINAL_GRADES = GRADES + ('review',)
 SUMMARY_STATES = ('summarized', 'held', 'missing')
