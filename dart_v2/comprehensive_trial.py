@@ -54,7 +54,7 @@ SUMMARIES = FIXTURES / 'dart010_summaries.json'
 INPUTS_SHA256 = '2b5742aecc2c4357e139e6582c52de8252f44bbf46851717a52ac15ef644a437'
 SELECTION_SHA256 = '2f6944cc556937eeccf67fdf63bd03d9fc63a0541087a362c9bbd2db538165f9'
 EXPECTED_SHA256 = 'bcc7e78b004fa1848b42490125321238d77e5591307eae7cc1bed944303c7031'
-SUMMARIES_SHA256 = None       # pinned after stage 1
+SUMMARIES_SHA256 = '5b86704279b545a66ed30b2a67af2019bf095ddf424bdc9d2c876650305d7ddb'
 SUMMARY_REQUESTS_HASH = '571535acbba2d291f6b6be9c06fd13d788b71d6abdaa1eb0199fccc1efcc6b80'
 CASES = 58
 GRADES = ('exclude', 'normal', 'critical')
@@ -761,6 +761,68 @@ def token_totals(rows):
             if isinstance(use.get(key), int):
                 total[key] += use[key]
     return dict(total, per_call_input=round(total['input'] / len(rows)) if rows else None)
+
+
+def evaluation(flash_path, decision_path, summaries=None):
+    """Stages 4 and 5 from the stored rows (no calls)."""
+    summaries = load_summaries() if summaries is None else summaries
+    requests = decision_requests(summaries)
+    decision_rows = decision_report(decision_path)['rows']
+    return measure(summaries, decisions_of(decision_rows, requests), load_expected(), requests, gr.load_policy(),
+                   gr.engine_inputs(), summary_report(flash_path)['rows'], decision_rows)
+
+
+def export(flash_path, decision_path, folder):
+    """Evidence without key, headers or auth data: every attempt, Decision inputs and the measurement; LF."""
+    cases = load_cases()
+    summaries = load_summaries()
+    requests = decision_requests(summaries)
+    flash = summary_report(flash_path)
+    decide = decision_report(decision_path)
+    attempts = []
+    for row in flash['rows']:
+        case = cases[row['receipt']]
+        item = {k: row[k] for k in ('attempt', 'seq', 'receipt', 'kind', 'max_output_tokens', 'model',
+                                    'prompt_version', 'state', 'reason', 'http_status', 'finish_reason',
+                                    'service_tier', 'elapsed_ms', 'pacific_day', 'estimated_input',
+                                    'request_hash', 'output')}
+        item.update(company=case['company'], started_kst=kst(row['started']),
+                    usage=json.loads(row['usage']) if row['usage'] else None,
+                    output_sha256=digest(row['output']) if row['output'] else None,
+                    trace=trace(row['output'], case['input']) if row['output'] else None)
+        attempts.append(item)
+    inputs = [{'seq': v['seq'], 'receipt': r, 'company': v['case']['company'], 'types': v['types'],
+               'flags': v['flags'], 'request_sha256': hashlib.sha256(v['call'].body).hexdigest(),
+               'estimated_input': v['call'].estimated_input,
+               'input': decision_input(v['case'], v['summary'], v['numbers'])} for r, v in requests.items()]
+    calls = []
+    for row in decide['rows']:
+        item = {k: row[k] for k in ('id', 'seq', 'receipt', 'model', 'prompt_version', 'request_hash',
+                                    'pacific_day', 'estimated_input', 'state', 'reason', 'http_status',
+                                    'elapsed_ms', 'choice', 'confidence')}
+        item.update(started_kst=kst(row['started']), usage=json.loads(row['usage']) if row['usage'] else None,
+                    probabilities=json.loads(row['probabilities']) if row['probabilities'] else None,
+                    tier_fields=json.loads(row['tier_fields']) if row['tier_fields'] else [],
+                    response=json.loads(row['response']) if row['response'] else None)
+        calls.append(item)
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    meta = {'excluded': 'API key, request headers and authentication data are not stored in the DB and are not '
+                        'exported',
+            'flash_runs': [dict(r, started_kst=kst(r['started'])) for r in flash['runs']],
+            'decision_runs': [dict(r, started_kst=kst(r['started'])) for r in decide['runs']],
+            'inputs_sha256': INPUTS_SHA256, 'expected_sha256': EXPECTED_SHA256,
+            'summaries_sha256': file_hash(SUMMARIES), 'criteria_sha256': CRITERIA_SHA256,
+            'rules_sha256': RULES_SHA256, 'policy_file_sha256': gr.POLICY_FILE_SHA256,
+            'old_answers_sha256': gr.EVIDENCE_SHA256}
+    write_json(folder / 'summaries.json', {'meta': meta, 'attempts': attempts})
+    write_json(folder / 'decisions.json', {'meta': meta, 'inputs': inputs, 'calls': calls})
+    write_json(folder / 'measurement.json', {'meta': meta, 'measurement': evaluation(flash_path, decision_path,
+                                                                                    summaries)})
+    names = ('summaries.json', 'decisions.json', 'measurement.json')
+    (folder / 'SHA256SUMS.txt').write_bytes(''.join(f'{file_hash(folder / n)}  {n}\n' for n in names)
+                                            .encode('ascii'))
+    return names
 
 
 # --- CLI ---

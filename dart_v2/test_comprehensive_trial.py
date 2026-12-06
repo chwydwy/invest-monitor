@@ -44,6 +44,16 @@ class FixtureTest(unittest.TestCase):
             ct.write_expected(GRADING, target)
             self.assertEqual(target.read_bytes(), ct.EXPECTED.read_bytes())
 
+    def test_frozen_summaries_are_pinned_and_match_the_live_run(self):
+        raw = ct.SUMMARIES.read_bytes()
+        self.assertNotIn(b'\r\n', raw)
+        summaries = ct.load_summaries()
+        self.assertEqual(Counter(r['state'] for r in summaries.values()), {'summarized': 57, 'skipped': 1})
+        self.assertEqual([r['seq'] for r in summaries.values() if r['state'] == 'skipped'], [OVER_TPM])
+        self.assertEqual(len(ct.decision_requests(summaries)), 57)
+        with self.assertRaises(ValueError):
+            ct.load_summaries(pinned='0' * 64)
+
     def test_grading_parser_refuses_an_empty_confirmed_column(self):
         rows = '\n'.join(f'| {n} | a | b | 일반 | c | | {"" if n == 5 else "일반"} |' for n in range(1, 59))
         with self.assertRaises(ValueError):
