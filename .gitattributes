@@ -12,3 +12,5 @@ dart_v2/fixtures/dart008_007c_answers.json -text
 dart_v2/fixtures/dart009b_relations.json -text
 dart_v2/fixtures/dart010_sample_selection.json -text
 dart_v2/fixtures/dart010_inputs.json -text
+dart_v2/fixtures/dart010_expected.json -text
+dart_v2/fixtures/dart010_summaries.json -text

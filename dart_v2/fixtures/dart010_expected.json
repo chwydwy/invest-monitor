@@ -1,0 +1,476 @@
+{
+ "note": "DART-010 새 표본 58건 기대 등급. DART-010-GRADING.md 확정 열(사용자 \"참고안 그대로\", 2026-12-06 12:34 KST). Decision 요청에 넣지 않는다. 이후 바꾸지 않는다. change_kind는 DART-010-FACTS의 정정 변경 내용(모델 결과 전 기록).",
+ "labels": {
+  "exclude": "제외",
+  "normal": "일반",
+  "critical": "중요(매우 중요)"
+ },
+ "grading_sha256": "62987d1355c6831edbfa2b2438c7567371d38667cbbaaba47bb089cbbe5836a5",
+ "inputs_sha256": "2b5742aecc2c4357e139e6582c52de8252f44bbf46851717a52ac15ef644a437",
+ "expected": {
+  "20260825800591": {
+   "seq": 1,
+   "company": "SK아이이테크놀로지",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260723900157": {
+   "seq": 2,
+   "company": "티앤엘",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260928800166": {
+   "seq": 3,
+   "company": "SNT모티브",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260821800086": {
+   "seq": 4,
+   "company": "카카오",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260406801075": {
+   "seq": 5,
+   "company": "한온시스템",
+   "grade": "exclude",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "text"
+  },
+  "20261014800616": {
+   "seq": 6,
+   "company": "LG에너지솔루션",
+   "grade": "critical",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260602800778": {
+   "seq": 7,
+   "company": "BNK금융지주",
+   "grade": "critical",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260212801431": {
+   "seq": 8,
+   "company": "하이브",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "text"
+  },
+  "20260210900053": {
+   "seq": 9,
+   "company": "네오위즈",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260227801245": {
+   "seq": 10,
+   "company": "우리금융지주",
+   "grade": "exclude",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260427801018": {
+   "seq": 11,
+   "company": "SK텔레콤",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260710800969": {
+   "seq": 12,
+   "company": "신한지주",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260623800463": {
+   "seq": 13,
+   "company": "백산",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260922000457": {
+   "seq": 14,
+   "company": "KSS해운",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260527000237": {
+   "seq": 15,
+   "company": "아이패밀리에스씨",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260305001020": {
+   "seq": 16,
+   "company": "네오위즈",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260430001009": {
+   "seq": 17,
+   "company": "크래프톤",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260512800802": {
+   "seq": 18,
+   "company": "한온시스템",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20261028000329": {
+   "seq": 19,
+   "company": "SK아이이테크놀로지",
+   "grade": "exclude",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "text_date"
+  },
+  "20260408901368": {
+   "seq": 20,
+   "company": "컴투스",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20261001000311": {
+   "seq": 21,
+   "company": "NH농우바이오",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "attachment"
+  },
+  "20261112000210": {
+   "seq": 22,
+   "company": "알테오젠",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "date"
+  },
+  "20260420900844": {
+   "seq": 23,
+   "company": "서진시스템",
+   "grade": "exclude",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260211901235": {
+   "seq": 24,
+   "company": "서진시스템",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260804900910": {
+   "seq": 25,
+   "company": "하나머티리얼즈",
+   "grade": "exclude",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260403800602": {
+   "seq": 26,
+   "company": "SKC",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260526000307": {
+   "seq": 27,
+   "company": "한화솔루션",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260630000676": {
+   "seq": 28,
+   "company": "에코프로비엠",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260130000395": {
+   "seq": 29,
+   "company": "트리니티항공",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "text"
+  },
+  "20260901000041": {
+   "seq": 30,
+   "company": "퓨쳐켐",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260716000528": {
+   "seq": 31,
+   "company": "알테오젠",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260609000517": {
+   "seq": 32,
+   "company": "현대건설",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260223901373": {
+   "seq": 33,
+   "company": "씨앤씨인터내셔널",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260226900697": {
+   "seq": 34,
+   "company": "뷰노",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260417800636": {
+   "seq": 35,
+   "company": "효성중공업",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260803800622": {
+   "seq": 36,
+   "company": "한화에어로스페이스",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260413800975": {
+   "seq": 37,
+   "company": "DL",
+   "grade": "critical",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260429801234": {
+   "seq": 38,
+   "company": "DL",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "text"
+  },
+  "20261023801005": {
+   "seq": 39,
+   "company": "고려아연",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260820800167": {
+   "seq": 40,
+   "company": "고려아연",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "text"
+  },
+  "20260813801380": {
+   "seq": 41,
+   "company": "CJ CGV",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260623800560": {
+   "seq": 42,
+   "company": "효성",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260701800212": {
+   "seq": 43,
+   "company": "HD현대중공업",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20261002800597": {
+   "seq": 44,
+   "company": "DL이앤씨",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260623800501": {
+   "seq": 45,
+   "company": "SK바이오사이언스",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260824800100": {
+   "seq": 46,
+   "company": "LS",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20261130800747": {
+   "seq": 47,
+   "company": "해성디에스",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "number"
+  },
+  "20260807800697": {
+   "seq": 48,
+   "company": "SK스퀘어",
+   "grade": "critical",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260313800288": {
+   "seq": 49,
+   "company": "팬오션",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260825900407": {
+   "seq": 50,
+   "company": "심텍",
+   "grade": "critical",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260729801014": {
+   "seq": 51,
+   "company": "LG",
+   "grade": "critical",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260401801666": {
+   "seq": 52,
+   "company": "롯데웰푸드",
+   "grade": "exclude",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "date"
+  },
+  "20260213800001": {
+   "seq": 53,
+   "company": "SK하이닉스",
+   "grade": "exclude",
+   "borderline": false,
+   "is_correction": true,
+   "change_kind": "date"
+  },
+  "20260929800603": {
+   "seq": 54,
+   "company": "대한항공",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": true,
+   "change_kind": "date"
+  },
+  "20260406800653": {
+   "seq": 55,
+   "company": "넷마블",
+   "grade": "normal",
+   "borderline": false,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260506800483": {
+   "seq": 56,
+   "company": "LS",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260713800178": {
+   "seq": 57,
+   "company": "IPARK현대산업개발",
+   "grade": "critical",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  },
+  "20260309801449": {
+   "seq": 58,
+   "company": "CJ",
+   "grade": "normal",
+   "borderline": true,
+   "is_correction": false,
+   "change_kind": null
+  }
+ }
+}
