@@ -1,0 +1,1843 @@
+{
+  "note": "DART-007C 묶음 B(새 24건 v3)·C(구 30건 v3) Decision 응답. DART-008 재현 평가 입력. 다시 호출하지 않는다.",
+  "source": "docs/evidence/dart007c/outputs.json (main)",
+  "source_sha256": "1fe1e641fdf291bf9047558ee99de83eb1c21faa1bc5fc375c39c613162a4043",
+  "calls": [
+    {
+      "batch": "B",
+      "seq": 1,
+      "receipt": "20260929800185",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "a3143c4084c356a1c74280a0855e66a91932b04d68371e539e5c7d3d9eb97886",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:25:44.789+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.5470366219932846,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.40884499293386284,
+              "exclude": 0.044118385072852574,
+              "normal": 0.5470366219932846
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 861,
+          "total_input_tokens": 861,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 861
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 2,
+      "receipt": "20260512900980",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "ff60c99fd12bb18b6be1d2e87e35275d1b7fcec84097a9a1d38eacaceba0ba0e",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:25:56.022+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.7424843798295276,
+            "choice": "normal",
+            "probabilities": {
+              "normal": 0.7424843798295276,
+              "critical": 0.2159850287708642,
+              "exclude": 0.04153059139960819
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 790,
+          "total_input_tokens": 790,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 790
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 3,
+      "receipt": "20260508801104",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "ee6ef457c5dcec8099fbd4dbabebf5f525736f6f5e8e12cdea28efc640f1d011",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:26:07.095+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9456045042817206,
+            "choice": "critical",
+            "probabilities": {
+              "exclude": 0.016940043234535504,
+              "critical": 0.9456045042817206,
+              "normal": 0.03745545248374407
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1096,
+          "total_input_tokens": 1096,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1096
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 4,
+      "receipt": "20260729800512",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "9a13e16efcf896d6248777b7ce12c21d7d32a32f16f7821dc98af1bcd5123431",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:26:18.163+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9548043323655447,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.022595420108180445,
+              "normal": 0.9548043323655447,
+              "critical": 0.0226002475262749
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1065,
+          "total_input_tokens": 1065,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1065
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 5,
+      "receipt": "20260128800588",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "c96e6081ece0ed7eae1036a3414df1951c5de1555404ad41e89d35e0260a8ba7",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:26:29.362+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9486982853676417,
+            "choice": "normal",
+            "probabilities": {
+              "normal": 0.9486982853676417,
+              "critical": 0.024439833956973356,
+              "exclude": 0.0268618806753849
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1211,
+          "total_input_tokens": 1211,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1211
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 6,
+      "receipt": "20260420800615",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "24478d156d3d8ec25512a73ebd1f40a4682f244fbc4d766199fcb30427d35aa3",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:26:40.419+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9021588121974388,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.07623031899110146,
+              "exclude": 0.021610868811459644,
+              "normal": 0.9021588121974388
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1002,
+          "total_input_tokens": 1002,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1002
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 7,
+      "receipt": "20261112000083",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "f09211c4ab109d873c3c26d238915112206c56aff4a45703e78d3d4b8bf9a984",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:26:51.521+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.7394378816855347,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.1642536457408745,
+              "exclude": 0.09630847257359079,
+              "normal": 0.7394378816855347
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1262,
+          "total_input_tokens": 1262,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1262
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 8,
+      "receipt": "20261028000423",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "e9f83e640605e7d1f7d33089d604ce30466b186952c55386b7cf4b5ccd8dda1b",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:27:02.609+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.8188065587063165,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.11592896063595258,
+              "normal": 0.8188065587063165,
+              "critical": 0.06526448065773095
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1159,
+          "total_input_tokens": 1159,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1159
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 9,
+      "receipt": "20260602000363",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "a433e2dc27e6e5efb9e73952c491f21248d66da6b87d9f8579541382df07cac5",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:27:13.688+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.8012217733590428,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.04479408102462592,
+              "exclude": 0.15398414561633122,
+              "normal": 0.8012217733590428
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1264,
+          "total_input_tokens": 1264,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1264
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 10,
+      "receipt": "20260825000424",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "8e79e0c33a5826905c0076722b1587027038a4185db88f4dc9cf80af73c45d97",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:27:24.779+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.49672119488683886,
+            "choice": "critical",
+            "probabilities": {
+              "critical": 0.49672119488683886,
+              "normal": 0.42395341912931533,
+              "exclude": 0.07932538598384581
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1652,
+          "total_input_tokens": 1652,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1652
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 11,
+      "receipt": "20260901800102",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "fd1e9f8b289848deae1b5d47f44ea8843f69d0020220e93e0910d3eb258caa3b",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:27:35.985+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9885640721449862,
+            "choice": "critical",
+            "probabilities": {
+              "exclude": 0.0021341162954948987,
+              "normal": 0.009301811559518997,
+              "critical": 0.9885640721449862
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1253,
+          "total_input_tokens": 1253,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1253
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 12,
+      "receipt": "20260320801902",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "ef998e94750af82386b729bbe1d77cc81884ee6210e07d65c0b7e7c60686709a",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:27:47.060+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.4837169851637286,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.44342755204535556,
+              "normal": 0.4837169851637286,
+              "exclude": 0.07285546279091584
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1232,
+          "total_input_tokens": 1232,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1232
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 13,
+      "receipt": "20260202801571",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "1a6a42f34f58f1efafe8118f232b7978a3a1b7e091283e2474a3d4061646025f",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:27:58.326+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6364092176254644,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.11532298794849391,
+              "normal": 0.6364092176254644,
+              "exclude": 0.24826779442604166
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1776,
+          "total_input_tokens": 1776,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1776
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 14,
+      "receipt": "20260723000062",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "897f6ededd1b647a0f7c7b440000c8eabc8d1da9618e66a02597e3b8c70213bf",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:28:09.545+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9787251285372432,
+            "choice": "normal",
+            "probabilities": {
+              "normal": 0.9787251285372432,
+              "critical": 0.014161826313102385,
+              "exclude": 0.007113045149654283
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1197,
+          "total_input_tokens": 1197,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1197
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 15,
+      "receipt": "20261109000003",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "bc0e04a76931842c58b5312cecf059fbdebd7026bef3f49e2b00e5322ebdec8d",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:28:20.753+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.7541223994447924,
+            "choice": "exclude",
+            "probabilities": {
+              "exclude": 0.7541223994447924,
+              "critical": 0.013624886124732118,
+              "normal": 0.23225271443047546
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1091,
+          "total_input_tokens": 1091,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1091
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 16,
+      "receipt": "20260413800913",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "a5e69c8742b23d7629b6633d7e3f262bf8e9b78ccac31b2c17e39f48f9ab4ea5",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:28:31.831+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6585343888916341,
+            "choice": "critical",
+            "probabilities": {
+              "critical": 0.6585343888916341,
+              "normal": 0.3008602109444919,
+              "exclude": 0.04060540016387392
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 901,
+          "total_input_tokens": 901,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 901
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 17,
+      "receipt": "20260417800665",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "9c737299bfa1f9512692cd01de54f577b820189954ef32d26e15176358c188dc",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:28:43.088+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.4945849240636272,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.4461815188150831,
+              "normal": 0.4945849240636272,
+              "exclude": 0.05923355712128966
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 883,
+          "total_input_tokens": 883,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 883
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 18,
+      "receipt": "20260130800370",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "630a811a8fc7bdb508bde496d059682c4b2943d3d561dfc230361667ab9b3b5d",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:28:54.187+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.7030108603550536,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.21837200497127807,
+              "normal": 0.7030108603550536,
+              "exclude": 0.07861713467366829
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1003,
+          "total_input_tokens": 1003,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1003
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 19,
+      "receipt": "20260929800544",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "40e9679fd577af29f96e2419517b048649f7c583bbebf50553311791624c3109",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:29:05.449+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.5116072045078941,
+            "choice": "critical",
+            "probabilities": {
+              "exclude": 0.04087999269553796,
+              "normal": 0.44751280279656797,
+              "critical": 0.5116072045078941
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 986,
+          "total_input_tokens": 986,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 986
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 20,
+      "receipt": "20260116900548",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "b3da052f890560471061e3260726d8eba885e894417e47b2147f9c9768e973ec",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:29:16.610+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.5282369641231515,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.13076353746903444,
+              "critical": 0.3409994984078141,
+              "normal": 0.5282369641231515
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1267,
+          "total_input_tokens": 1267,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1267
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 21,
+      "receipt": "20260422800818",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "13f62b3d088fc338d5cd6559360d78687830e3cda24fe987daa4cc39325d91c5",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:29:27.908+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6680310223202868,
+            "choice": "critical",
+            "probabilities": {
+              "exclude": 0.026361763700357723,
+              "normal": 0.30560721397935553,
+              "critical": 0.6680310223202868
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 923,
+          "total_input_tokens": 923,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 923
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 22,
+      "receipt": "20261130800418",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "a474de4f592ed9c67ac9423c6bdac7941fc6e6b9a8b35c578c0d2fef99302179",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:29:38.992+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6182800168044809,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.07901299308781361,
+              "critical": 0.3027069901077055,
+              "normal": 0.6182800168044809
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1149,
+          "total_input_tokens": 1149,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1149
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 23,
+      "receipt": "20260910800627",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "07b4b7da01c4452305353a07477a0a80e9c5f3a8008c518433b1fe3d0bd9ad77",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:29:50.040+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.8849119308909054,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.062339727617977764,
+              "normal": 0.8849119308909054,
+              "exclude": 0.05274834149111701
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1291,
+          "total_input_tokens": 1291,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1291
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "B",
+      "seq": 24,
+      "receipt": "20260401801656",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "3d4c48817a67a9d5155b4dee90cca8d1d4139c3cdcf20c232eb984cb20756753",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:30:01.133+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.5018772765108708,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.4421615206049688,
+              "exclude": 0.05596120288416046,
+              "normal": 0.5018772765108708
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1134,
+          "total_input_tokens": 1134,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1134
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 1,
+      "receipt": "20260609900839",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "0fecf3dc2240c9c324fc357266ad356aef16746ef8c4c454af83c9cafe4003d6",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:30:12.229+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6465168162757949,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.28793881131888194,
+              "exclude": 0.06554437240532311,
+              "normal": 0.6465168162757949
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 927,
+          "total_input_tokens": 927,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 927
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 2,
+      "receipt": "20260807800602",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "b2ac4ddd45a93f4631913491d292b8f2b3b1ce5ecddd6f1bc8c92016854bf15e",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:30:23.328+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.8487886914317454,
+            "choice": "critical",
+            "probabilities": {
+              "critical": 0.8487886914317454,
+              "normal": 0.13187902824204903,
+              "exclude": 0.019332280326205573
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 822,
+          "total_input_tokens": 822,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 822
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 3,
+      "receipt": "20260617000461",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "f0ab2154da655d28260b715086357380606d66cf8591573a399bc1551499f17e",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:30:34.405+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6726822461968398,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.26541425746852804,
+              "exclude": 0.061903496334632185,
+              "normal": 0.6726822461968398
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 868,
+          "total_input_tokens": 868,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 868
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 4,
+      "receipt": "20260824800215",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "4548202c8e96b9aefdd8b345df92e8a099e6fba84d80a2b8eb09eca7fbe01fe5",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:30:45.585+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6050729148296491,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.18602956482862842,
+              "critical": 0.2088975203417225,
+              "normal": 0.6050729148296491
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 738,
+          "total_input_tokens": 738,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 738
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 5,
+      "receipt": "20260527800625",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "a81e8f571c7a150682798e1c377bb687f739574b8fab38aa45c8756c6b58aa81",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:30:56.774+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6112916693971333,
+            "choice": "critical",
+            "probabilities": {
+              "exclude": 0.044248557564125206,
+              "critical": 0.6112916693971333,
+              "normal": 0.3444597730387414
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 887,
+          "total_input_tokens": 887,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 887
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 6,
+      "receipt": "20260617000504",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "8ead6243da314873616f2171090890c808e26849e0f38e0431b05ba5d6813981",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:31:07.951+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.8267089836346666,
+            "choice": "exclude",
+            "probabilities": {
+              "exclude": 0.8267089836346666,
+              "critical": 0.006417064288406971,
+              "normal": 0.16687395207692635
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 979,
+          "total_input_tokens": 979,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 979
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 7,
+      "receipt": "20261130800288",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "a0f5b0c2ddf220deec2fd71db90bddb4551b97151d55d199a5099ac242931cb5",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:31:19.055+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.5722991446478077,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.3395588302304329,
+              "normal": 0.5722991446478077,
+              "exclude": 0.08814202512175938
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 778,
+          "total_input_tokens": 778,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 778
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 8,
+      "receipt": "20261123000383",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "fb82d3c6543d132bce7ee2e2d05139789a20210a3d6c8fa3831319b09601e555",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:31:30.254+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.4690043175115251,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.4417609553728877,
+              "critical": 0.0892347271155871,
+              "normal": 0.4690043175115251
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 960,
+          "total_input_tokens": 960,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 960
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 9,
+      "receipt": "20261204800252",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "e0f21741b1babcd1c7f1d0cc07c4fd2442e7c4d37acd9af2a1cda20c4add1f57",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:31:41.339+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.7978794625155959,
+            "choice": "critical",
+            "probabilities": {
+              "normal": 0.1793704852193786,
+              "exclude": 0.022750052265025494,
+              "critical": 0.7978794625155959
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 986,
+          "total_input_tokens": 986,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 986
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 10,
+      "receipt": "20261204800082",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "65c790ceebdfb67229c4f7790cb478cf404dabe20a8e7260b3babca642fd8474",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:31:52.416+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6511686112477387,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.25388072597003525,
+              "normal": 0.6511686112477387,
+              "exclude": 0.09495066278222607
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 983,
+          "total_input_tokens": 983,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 983
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 11,
+      "receipt": "20261102800892",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "4e80b4a0518b64b5f3ff1806fd0960ec3d322eaa0b029799f86817635a6dd656",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:32:03.603+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.5418470639470815,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.11081347885573074,
+              "critical": 0.34733945719718773,
+              "normal": 0.5418470639470815
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 971,
+          "total_input_tokens": 971,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 971
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 12,
+      "receipt": "20261203800147",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "793b16e89d564b688b35a272be13e6318a4c6f985a6bf481485fd15f4618907f",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:32:14.777+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9027508016652463,
+            "choice": "exclude",
+            "probabilities": {
+              "critical": 0.018009879985759175,
+              "exclude": 0.9027508016652463,
+              "normal": 0.07923931834899459
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1148,
+          "total_input_tokens": 1148,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1148
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 13,
+      "receipt": "20261201800658",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "af7dedefdf35fd41d34bf467fd844714a8563c96fb223d79576a1f28566bb852",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:32:25.834+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.5795657451738777,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.06065331151056343,
+              "critical": 0.35978094331555877,
+              "normal": 0.5795657451738777
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1043,
+          "total_input_tokens": 1043,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1043
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 14,
+      "receipt": "20261119800399",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "e63e8f94eb187c25805462fa90d75208037e7044b13316f9ace4f9f9e79623db",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:32:36.924+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.531012323942694,
+            "choice": "critical",
+            "probabilities": {
+              "critical": 0.531012323942694,
+              "normal": 0.4225000208987249,
+              "exclude": 0.04648765515858105
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1060,
+          "total_input_tokens": 1060,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1060
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 15,
+      "receipt": "20261130901213",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "c17dc4115d5fcc04fec5af5569022fdadf8592cba4b74f6b9241707fe4b4d1a8",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:32:48.015+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.7189185021509135,
+            "choice": "exclude",
+            "probabilities": {
+              "exclude": 0.7189185021509135,
+              "critical": 0.01323685143027524,
+              "normal": 0.2678446464188113
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1243,
+          "total_input_tokens": 1243,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1243
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 16,
+      "receipt": "20261006000329",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "97322f64fe87ca9a1394dfbffbc868da895dfdb72a731385cc35f49bbb0f434a",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:32:59.215+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.6225323937755542,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.0407758349097936,
+              "normal": 0.6225323937755542,
+              "critical": 0.336691771314652
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1162,
+          "total_input_tokens": 1162,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1162
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 17,
+      "receipt": "20261111000261",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "7898b2ab784eaf4634350a79fce6636171d5855f8127aacfa42757b456787a4c",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:33:10.477+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9205987278331975,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.02748554517654321,
+              "exclude": 0.05191572699025926,
+              "normal": 0.9205987278331975
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1977,
+          "total_input_tokens": 1977,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1977
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 18,
+      "receipt": "20261126000731",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "983e0bd459ebde9644c1a14056ad4da79f751ad7d21ff307ec46e4197e32a4a4",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:33:21.609+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9621948009082032,
+            "choice": "normal",
+            "probabilities": {
+              "normal": 0.9621948009082032,
+              "critical": 0.019792365645428696,
+              "exclude": 0.01801283344636816
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1331,
+          "total_input_tokens": 1331,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1331
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 19,
+      "receipt": "20260521000101",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "a610949c8209bb21d509ccb7a8c8710f8dfd4b054c3a7c53f2687f021b644cd4",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:33:32.882+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9549505877677824,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.02609817181953487,
+              "normal": 0.9549505877677824,
+              "exclude": 0.018951240412682733
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1033,
+          "total_input_tokens": 1033,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1033
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 20,
+      "receipt": "20261130800662",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "33f74a5fa5a9c1d9283c1576d6a44ebd0fd651f3c5d5c21871263c0dfd515b8c",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:33:43.990+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9538461146712833,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.02482959247928676,
+              "normal": 0.9538461146712833,
+              "exclude": 0.021324292849429972
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1027,
+          "total_input_tokens": 1027,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1027
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 21,
+      "receipt": "20261203800503",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "d8db727cfdca6c74090c7ee8d985d23eba00a3fd2f170811edec0911fcd4edec",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:33:55.254+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.7897469739411823,
+            "choice": "normal",
+            "probabilities": {
+              "normal": 0.7897469739411823,
+              "exclude": 0.14033044904558079,
+              "critical": 0.069922577013237
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1266,
+          "total_input_tokens": 1266,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1266
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 22,
+      "receipt": "20261204800711",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "0c686a727088312be098bc133cdc6f1a63bf637d88da8b85ad788d8507927008",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:34:06.399+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9293233379460616,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.0335517005485117,
+              "exclude": 0.03712496150542673,
+              "normal": 0.9293233379460616
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1198,
+          "total_input_tokens": 1198,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1198
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 23,
+      "receipt": "20261123000211",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "7459e2c420da2ddb7e24ec88b3fe782f1a681b3600363cfcf0cd05d5b29f138c",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:34:17.616+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.8212659531593334,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.11514167861525522,
+              "normal": 0.8212659531593334,
+              "critical": 0.0635923682254114
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1441,
+          "total_input_tokens": 1441,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1441
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 24,
+      "receipt": "20260326000976",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "bdfc960dcefec9f95f35f8a774d1d19b0ec85e1b7a47a8011ef1a9843a3773c1",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:34:28.812+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9068358826333422,
+            "choice": "critical",
+            "probabilities": {
+              "exclude": 0.025156226869368824,
+              "critical": 0.9068358826333422,
+              "normal": 0.06800789049728899
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1875,
+          "total_input_tokens": 1875,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1875
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 25,
+      "receipt": "20261030800708",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "8453621ec400113db59a54a1586ba619287c129053a089c71ba4536904155238",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:34:39.904+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9889144652218933,
+            "choice": "critical",
+            "probabilities": {
+              "exclude": 0.0015375884497975682,
+              "critical": 0.9889144652218933,
+              "normal": 0.009547946328309131
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1433,
+          "total_input_tokens": 1433,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1433
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 26,
+      "receipt": "20261021900399",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "3c5d8e458dad363c97ee0765c1805aff4daf0aa5aa7e7a4549178b0f9b5a06c6",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:34:51.119+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.7812598838283572,
+            "choice": "normal",
+            "probabilities": {
+              "critical": 0.16636680786242627,
+              "normal": 0.7812598838283572,
+              "exclude": 0.0523733083092164
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 836,
+          "total_input_tokens": 836,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 836
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 27,
+      "receipt": "20260724900555",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "3dfde5ced6fc9911e5ce460501650c48b9a6f3a6167cfba2814d72fffc34a159",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:35:02.355+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.8587995126193474,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.03551117656298469,
+              "normal": 0.8587995126193474,
+              "critical": 0.10568931081766801
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 792,
+          "total_input_tokens": 792,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 792
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 28,
+      "receipt": "20261014800643",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "7bfb6cf6214d7f0bfb18a47d24c057dd2a38e3936dbe077dee2957b779d26eb7",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:35:13.488+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9828614577125763,
+            "choice": "critical",
+            "probabilities": {
+              "critical": 0.9828614577125763,
+              "normal": 0.012963046785647893,
+              "exclude": 0.004175495501775945
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1065,
+          "total_input_tokens": 1065,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1065
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 29,
+      "receipt": "20261117800549",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "f68c0f5f4033243071a15720e31bd938c3e07865e64ec0ba32e9d0e3fee9757c",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:35:24.687+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9057518587171238,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.043014345247125635,
+              "normal": 0.9057518587171238,
+              "critical": 0.05123379603575055
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1313,
+          "total_input_tokens": 1313,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1313
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    },
+    {
+      "batch": "C",
+      "seq": 30,
+      "receipt": "20261203800636",
+      "prompt_version": "dart007-decision-v3",
+      "request_hash": "48db5820000a9b3c02323c47dd951af81153ab3c758ca855117c2a8a54745220",
+      "state": "answered",
+      "started_kst": "2026-12-06T08:35:35.762+09:00",
+      "response": {
+        "answers": {
+          "importance": {
+            "confidence": 0.9513631752752111,
+            "choice": "normal",
+            "probabilities": {
+              "exclude": 0.028229711569034182,
+              "critical": 0.020407113155754667,
+              "normal": 0.9513631752752111
+            },
+            "type": "choice"
+          }
+        },
+        "usage": {
+          "total_tokens": 1216,
+          "total_input_tokens": 1216,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1216
+            }
+          ],
+          "total_output_tokens": 0
+        }
+      }
+    }
+  ]
+}
