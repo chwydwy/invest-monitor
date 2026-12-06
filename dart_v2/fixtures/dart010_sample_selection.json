@@ -1,0 +1,1156 @@
+{
+ "note": "DART-010-0 표본 선정(held-out). 모델 결과 없이 규칙과 시드로 골랐다. 후보는 dart007_candidates.json, 유형은 DART-007A 분류기, 잠정실적은 DART-003 분류기(둘 다 변경 없음). 등급은 넣지 않는다.",
+ "seed": 20261207,
+ "company_limit": 2,
+ "min_corrections": 10,
+ "quotas": {
+  "trading_halt": 4,
+  "embezzlement_breach": 3,
+  "dividend": 4,
+  "treasury_retirement": 2,
+  "treasury_acquisition": 4,
+  "restructuring": 5,
+  "largest_shareholder_change": 3,
+  "rights_issue_paid": 4,
+  "bonus_issue": 2,
+  "convertible_bond": 3,
+  "contract_termination": 4,
+  "litigation": 3,
+  "supply_contract": 5,
+  "facility_investment": 6,
+  "acquisition_subsidiary": 3,
+  "other": 3,
+  "preliminary_earnings": 2
+ },
+ "other_keywords": [
+  "해명",
+  "투자판단관련주요경영사항"
+ ],
+ "candidates_sha256": "d13e9e876706114439ac8807d5a9aeb456132f9c22bb87205b7a6873db14e9b3",
+ "candidate_rows": 4491,
+ "order_rule": "유형별 후보 접수번호를 정렬한 뒤 random.Random(seed).shuffle. 유형마다 같은 시드로 새로 섞어 앞에서부터 뽑는다.",
+ "exclusion_rule": "분석한 54건, 009B 원공시 11건, 009B 판본 목록의 모든 접수번호(used), 그리고 그와 같은 회사·같은 기본 제목의 접수(007B0 규칙).",
+ "earnings_rule": "후보 행을 \"회사 - 제목\"과 제출인으로 DART-003 earnings.classify에 넣어 queued가 된 행. 대상 목록은 후보 풀의 회사 이름.",
+ "used_receipts": 69,
+ "unreadable": {},
+ "picks": [
+  {
+   "receipt": "20260825800591",
+   "company": "SK아이이테크놀로지",
+   "title": "매매거래정지및정지해제(중요내용공시)",
+   "date": "2026-08-25",
+   "quota_type": "trading_halt",
+   "lane": "general",
+   "types": [
+    "trading_halt"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260723900157",
+   "company": "티앤엘",
+   "title": "주권매매거래정지 (무상증자)",
+   "date": "2026-07-23",
+   "quota_type": "trading_halt",
+   "lane": "general",
+   "types": [
+    "trading_halt"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260928800166",
+   "company": "SNT모티브",
+   "title": "매매거래정지및정지해제(중요내용공시)",
+   "date": "2026-09-28",
+   "quota_type": "trading_halt",
+   "lane": "general",
+   "types": [
+    "trading_halt"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260821800086",
+   "company": "카카오",
+   "title": "매매거래정지및정지해제(중요내용공시)",
+   "date": "2026-08-21",
+   "quota_type": "trading_halt",
+   "lane": "general",
+   "types": [
+    "trading_halt"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260406801075",
+   "company": "한온시스템",
+   "title": "[기재정정] 횡령ㆍ배임사실확인",
+   "date": "2026-04-06",
+   "quota_type": "embezzlement_breach",
+   "lane": "general",
+   "types": [
+    "embezzlement_breach",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20261014800616",
+   "company": "LG에너지솔루션",
+   "title": "횡령ㆍ배임혐의발생",
+   "date": "2026-10-14",
+   "quota_type": "embezzlement_breach",
+   "lane": "general",
+   "types": [
+    "embezzlement_breach"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260602800778",
+   "company": "BNK금융지주",
+   "title": "횡령ㆍ배임사실확인 (자회사의 주요경영사항)",
+   "date": "2026-06-02",
+   "quota_type": "embezzlement_breach",
+   "lane": "general",
+   "types": [
+    "embezzlement_breach"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260212801431",
+   "company": "하이브",
+   "title": "[기재정정] 현금ㆍ현물배당결정",
+   "date": "2026-02-12",
+   "quota_type": "dividend",
+   "lane": "general",
+   "types": [
+    "dividend",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260210900053",
+   "company": "네오위즈",
+   "title": "현금ㆍ현물배당결정",
+   "date": "2026-02-10",
+   "quota_type": "dividend",
+   "lane": "general",
+   "types": [
+    "dividend"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260227801245",
+   "company": "우리금융지주",
+   "title": "[기재정정] 현금ㆍ현물배당결정 (자회사의 주요경영사항)",
+   "date": "2026-02-27",
+   "quota_type": "dividend",
+   "lane": "general",
+   "types": [
+    "dividend",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260427801018",
+   "company": "SK텔레콤",
+   "title": "현금ㆍ현물배당결정",
+   "date": "2026-04-27",
+   "quota_type": "dividend",
+   "lane": "general",
+   "types": [
+    "dividend"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260710800969",
+   "company": "신한지주",
+   "title": "[기재정정] 주식소각결정",
+   "date": "2026-07-10",
+   "quota_type": "treasury_retirement",
+   "lane": "general",
+   "types": [
+    "treasury_retirement",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260623800463",
+   "company": "백산",
+   "title": "주식소각결정",
+   "date": "2026-06-23",
+   "quota_type": "treasury_retirement",
+   "lane": "general",
+   "types": [
+    "treasury_retirement"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260922000457",
+   "company": "KSS해운",
+   "title": "주요사항보고서(자기주식취득결정)",
+   "date": "2026-09-22",
+   "quota_type": "treasury_acquisition",
+   "lane": "general",
+   "types": [
+    "treasury_acquisition"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260527000237",
+   "company": "아이패밀리에스씨",
+   "title": "자기주식처분결과보고서",
+   "date": "2026-05-27",
+   "quota_type": "treasury_acquisition",
+   "lane": "general",
+   "types": [
+    "treasury_acquisition"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260305001020",
+   "company": "네오위즈",
+   "title": "주요사항보고서(자기주식취득결정)",
+   "date": "2026-03-05",
+   "quota_type": "treasury_acquisition",
+   "lane": "general",
+   "types": [
+    "treasury_acquisition"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260430001009",
+   "company": "크래프톤",
+   "title": "주요사항보고서(자기주식취득결정)",
+   "date": "2026-04-30",
+   "quota_type": "treasury_acquisition",
+   "lane": "general",
+   "types": [
+    "treasury_acquisition"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260512800802",
+   "company": "한온시스템",
+   "title": "회사합병결정(종속회사의주요경영사항)",
+   "date": "2026-05-12",
+   "quota_type": "restructuring",
+   "lane": "general",
+   "types": [
+    "restructuring",
+    "merger_subsidiary_full"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20261028000329",
+   "company": "SK아이이테크놀로지",
+   "title": "[기재정정] 주요사항보고서(회사합병결정)",
+   "date": "2026-10-28",
+   "quota_type": "restructuring",
+   "lane": "general",
+   "types": [
+    "restructuring",
+    "merger_subsidiary_full",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260408901368",
+   "company": "컴투스",
+   "title": "회사합병결정(종속회사의주요경영사항)",
+   "date": "2026-04-08",
+   "quota_type": "restructuring",
+   "lane": "general",
+   "types": [
+    "restructuring",
+    "merger_subsidiary_full"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20261001000311",
+   "company": "NH농우바이오",
+   "title": "[첨부정정] 주요사항보고서(영업양수결정)",
+   "date": "2026-10-01",
+   "quota_type": "restructuring",
+   "lane": "general",
+   "types": [
+    "restructuring",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20261112000210",
+   "company": "알테오젠",
+   "title": "[기재정정] 주요사항보고서(회사합병결정)",
+   "date": "2026-11-12",
+   "quota_type": "restructuring",
+   "lane": "general",
+   "types": [
+    "restructuring",
+    "merger_subsidiary_full",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260420900844",
+   "company": "서진시스템",
+   "title": "[기재정정] 최대주주변경을수반하는주식담보제공계약체결",
+   "date": "2026-04-20",
+   "quota_type": "largest_shareholder_change",
+   "lane": "general",
+   "types": [
+    "largest_shareholder_change",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260211901235",
+   "company": "서진시스템",
+   "title": "[기재정정] 최대주주변경을수반하는주식담보제공계약체결",
+   "date": "2026-02-11",
+   "quota_type": "largest_shareholder_change",
+   "lane": "general",
+   "types": [
+    "largest_shareholder_change",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260804900910",
+   "company": "하나머티리얼즈",
+   "title": "[기재정정] 최대주주변경을수반하는주식담보제공계약체결",
+   "date": "2026-08-04",
+   "quota_type": "largest_shareholder_change",
+   "lane": "general",
+   "types": [
+    "largest_shareholder_change",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260403800602",
+   "company": "SKC",
+   "title": "유상증자신주발행가액(안내공시)",
+   "date": "2026-04-03",
+   "quota_type": "rights_issue_paid",
+   "lane": "general",
+   "types": [
+    "rights_issue_paid"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260526000307",
+   "company": "한화솔루션",
+   "title": "[기재정정] 주요사항보고서(유상증자결정)",
+   "date": "2026-05-26",
+   "quota_type": "rights_issue_paid",
+   "lane": "general",
+   "types": [
+    "rights_issue_paid",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260630000676",
+   "company": "에코프로비엠",
+   "title": "주요사항보고서(유상증자결정)",
+   "date": "2026-06-30",
+   "quota_type": "rights_issue_paid",
+   "lane": "general",
+   "types": [
+    "rights_issue_paid"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260130000395",
+   "company": "트리니티항공",
+   "title": "[기재정정] 주요사항보고서(유상증자결정)",
+   "date": "2026-01-30",
+   "quota_type": "rights_issue_paid",
+   "lane": "general",
+   "types": [
+    "rights_issue_paid",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260901000041",
+   "company": "퓨쳐켐",
+   "title": "[기재정정] 주요사항보고서(유무상증자결정)",
+   "date": "2026-09-01",
+   "quota_type": "bonus_issue",
+   "lane": "general",
+   "types": [
+    "rights_issue_paid",
+    "bonus_issue",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260716000528",
+   "company": "알테오젠",
+   "title": "주요사항보고서(무상증자결정)",
+   "date": "2026-07-16",
+   "quota_type": "bonus_issue",
+   "lane": "general",
+   "types": [
+    "bonus_issue"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260609000517",
+   "company": "현대건설",
+   "title": "주요사항보고서(전환사채권발행결정)",
+   "date": "2026-06-09",
+   "quota_type": "convertible_bond",
+   "lane": "general",
+   "types": [
+    "convertible_bond"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260223901373",
+   "company": "씨앤씨인터내셔널",
+   "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+   "date": "2026-02-23",
+   "quota_type": "convertible_bond",
+   "lane": "general",
+   "types": [
+    "convertible_bond"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260226900697",
+   "company": "뷰노",
+   "title": "전환사채(해외전환사채포함)발행후만기전사채취득",
+   "date": "2026-02-26",
+   "quota_type": "convertible_bond",
+   "lane": "general",
+   "types": [
+    "convertible_bond"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260417800636",
+   "company": "효성중공업",
+   "title": "단일판매ㆍ공급계약해지",
+   "date": "2026-04-17",
+   "quota_type": "contract_termination",
+   "lane": "general",
+   "types": [
+    "contract_termination"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260803800622",
+   "company": "한화에어로스페이스",
+   "title": "단일판매ㆍ공급계약해지",
+   "date": "2026-08-03",
+   "quota_type": "contract_termination",
+   "lane": "general",
+   "types": [
+    "contract_termination"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260413800975",
+   "company": "DL",
+   "title": "단일판매ㆍ공급계약해지 (자회사의 주요경영사항)",
+   "date": "2026-04-13",
+   "quota_type": "contract_termination",
+   "lane": "general",
+   "types": [
+    "contract_termination"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260429801234",
+   "company": "DL",
+   "title": "[기재정정] 단일판매ㆍ공급계약해지 (자회사의 주요경영사항)",
+   "date": "2026-04-29",
+   "quota_type": "contract_termination",
+   "lane": "general",
+   "types": [
+    "contract_termination",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20261023801005",
+   "company": "고려아연",
+   "title": "소송등의판결ㆍ결정",
+   "date": "2026-10-23",
+   "quota_type": "litigation",
+   "lane": "general",
+   "types": [
+    "litigation"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260820800167",
+   "company": "고려아연",
+   "title": "[기재정정] 소송등의제기ㆍ신청(경영권분쟁소송)",
+   "date": "2026-08-20",
+   "quota_type": "litigation",
+   "lane": "general",
+   "types": [
+    "litigation",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260813801380",
+   "company": "CJ CGV",
+   "title": "소송등의판결ㆍ결정(일정금액이상의청구)",
+   "date": "2026-08-13",
+   "quota_type": "litigation",
+   "lane": "general",
+   "types": [
+    "litigation"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260623800560",
+   "company": "효성",
+   "title": "단일판매ㆍ공급계약체결 (자회사의 주요경영사항)",
+   "date": "2026-06-23",
+   "quota_type": "supply_contract",
+   "lane": "general",
+   "types": [
+    "supply_contract"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260701800212",
+   "company": "HD현대중공업",
+   "title": "단일판매ㆍ공급계약체결",
+   "date": "2026-07-01",
+   "quota_type": "supply_contract",
+   "lane": "general",
+   "types": [
+    "supply_contract"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20261002800597",
+   "company": "DL이앤씨",
+   "title": "[기재정정] 단일판매ㆍ공급계약체결",
+   "date": "2026-10-02",
+   "quota_type": "supply_contract",
+   "lane": "general",
+   "types": [
+    "supply_contract",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260623800501",
+   "company": "SK바이오사이언스",
+   "title": "단일판매ㆍ공급계약체결",
+   "date": "2026-06-23",
+   "quota_type": "supply_contract",
+   "lane": "general",
+   "types": [
+    "supply_contract"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260824800100",
+   "company": "LS",
+   "title": "단일판매ㆍ공급계약체결 (자회사의 주요경영사항)",
+   "date": "2026-08-24",
+   "quota_type": "supply_contract",
+   "lane": "general",
+   "types": [
+    "supply_contract"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20261130800747",
+   "company": "해성디에스",
+   "title": "[기재정정] 신규시설투자등",
+   "date": "2026-11-30",
+   "quota_type": "facility_investment",
+   "lane": "general",
+   "types": [
+    "facility_investment",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260807800697",
+   "company": "SK스퀘어",
+   "title": "신규시설투자등 (자회사의 주요경영사항)",
+   "date": "2026-08-07",
+   "quota_type": "facility_investment",
+   "lane": "general",
+   "types": [
+    "facility_investment"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260313800288",
+   "company": "팬오션",
+   "title": "신규시설투자등(자율공시)",
+   "date": "2026-03-13",
+   "quota_type": "facility_investment",
+   "lane": "general",
+   "types": [
+    "facility_investment"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260825900407",
+   "company": "심텍",
+   "title": "신규시설투자등",
+   "date": "2026-08-25",
+   "quota_type": "facility_investment",
+   "lane": "general",
+   "types": [
+    "facility_investment"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260729801014",
+   "company": "LG",
+   "title": "신규시설투자등 (자회사의 주요경영사항)",
+   "date": "2026-07-29",
+   "quota_type": "facility_investment",
+   "lane": "general",
+   "types": [
+    "facility_investment"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260401801666",
+   "company": "롯데웰푸드",
+   "title": "[기재정정] 신규시설투자등",
+   "date": "2026-04-01",
+   "quota_type": "facility_investment",
+   "lane": "general",
+   "types": [
+    "facility_investment",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260213800001",
+   "company": "SK하이닉스",
+   "title": "[기재정정] 타법인주식및출자증권취득결정",
+   "date": "2026-02-13",
+   "quota_type": "acquisition_subsidiary",
+   "lane": "general",
+   "types": [
+    "acquisition_subsidiary",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260929800603",
+   "company": "대한항공",
+   "title": "[기재정정] 타법인주식및출자증권취득결정",
+   "date": "2026-09-29",
+   "quota_type": "acquisition_subsidiary",
+   "lane": "general",
+   "types": [
+    "acquisition_subsidiary",
+    "correction"
+   ],
+   "correction": true
+  },
+  {
+   "receipt": "20260406800653",
+   "company": "넷마블",
+   "title": "타법인주식및출자증권취득결정",
+   "date": "2026-04-06",
+   "quota_type": "acquisition_subsidiary",
+   "lane": "general",
+   "types": [
+    "acquisition_subsidiary"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260506800483",
+   "company": "LS",
+   "title": "풍문또는보도에대한해명(미확정) (자회사의 주요경영사항)",
+   "date": "2026-05-06",
+   "quota_type": "other",
+   "lane": "general",
+   "types": [
+    "other"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260713800178",
+   "company": "IPARK현대산업개발",
+   "title": "투자판단관련주요경영사항",
+   "date": "2026-07-13",
+   "quota_type": "other",
+   "lane": "general",
+   "types": [
+    "other"
+   ],
+   "correction": false
+  },
+  {
+   "receipt": "20260309801449",
+   "company": "CJ",
+   "title": "투자판단관련주요경영사항",
+   "date": "2026-03-09",
+   "quota_type": "other",
+   "lane": "general",
+   "types": [
+    "other"
+   ],
+   "correction": false
+  }
+ ],
+ "log": {
+  "types": {
+   "trading_halt": {
+    "quota": 4,
+    "candidates": 24,
+    "walk": [
+     [
+      "20260825800591",
+      "selected"
+     ],
+     [
+      "20260723900157",
+      "selected"
+     ],
+     [
+      "20261019900330",
+      "excluded_same_company_title"
+     ],
+     [
+      "20260724900555",
+      "excluded_used"
+     ],
+     [
+      "20260928800166",
+      "selected"
+     ],
+     [
+      "20260821800086",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "embezzlement_breach": {
+    "quota": 3,
+    "candidates": 13,
+    "walk": [
+     [
+      "20260406801075",
+      "selected"
+     ],
+     [
+      "20261014800616",
+      "selected"
+     ],
+     [
+      "20260508801104",
+      "excluded_used"
+     ],
+     [
+      "20260602800778",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "dividend": {
+    "quota": 4,
+    "candidates": 584,
+    "walk": [
+     [
+      "20260212801431",
+      "selected"
+     ],
+     [
+      "20260210900053",
+      "selected"
+     ],
+     [
+      "20260227801245",
+      "selected"
+     ],
+     [
+      "20260427801018",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "treasury_retirement": {
+    "quota": 2,
+    "candidates": 236,
+    "walk": [
+     [
+      "20260710800969",
+      "selected"
+     ],
+     [
+      "20260623800463",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "treasury_acquisition": {
+    "quota": 4,
+    "candidates": 600,
+    "walk": [
+     [
+      "20260922000457",
+      "selected"
+     ],
+     [
+      "20260527000237",
+      "selected"
+     ],
+     [
+      "20260305001020",
+      "selected"
+     ],
+     [
+      "20260430001009",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "restructuring": {
+    "quota": 5,
+    "candidates": 145,
+    "walk": [
+     [
+      "20260512800802",
+      "selected"
+     ],
+     [
+      "20261028000329",
+      "selected"
+     ],
+     [
+      "20260408901368",
+      "selected"
+     ],
+     [
+      "20261001000311",
+      "selected"
+     ],
+     [
+      "20261112000210",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "largest_shareholder_change": {
+    "quota": 3,
+    "candidates": 89,
+    "walk": [
+     [
+      "20260420900844",
+      "selected"
+     ],
+     [
+      "20260211901235",
+      "selected"
+     ],
+     [
+      "20261103900379",
+      "company_limit"
+     ],
+     [
+      "20260804900910",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "rights_issue_paid": {
+    "quota": 4,
+    "candidates": 224,
+    "walk": [
+     [
+      "20260403800602",
+      "selected"
+     ],
+     [
+      "20260526000307",
+      "selected"
+     ],
+     [
+      "20260630000676",
+      "selected"
+     ],
+     [
+      "20260130000395",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "bonus_issue": {
+    "quota": 2,
+    "candidates": 16,
+    "walk": [
+     [
+      "20260901000041",
+      "selected"
+     ],
+     [
+      "20260716000528",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "convertible_bond": {
+    "quota": 3,
+    "candidates": 111,
+    "walk": [
+     [
+      "20260609000517",
+      "selected"
+     ],
+     [
+      "20260223901373",
+      "selected"
+     ],
+     [
+      "20261106000482",
+      "excluded_used"
+     ],
+     [
+      "20260824000304",
+      "excluded_same_company_title"
+     ],
+     [
+      "20260226900697",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "contract_termination": {
+    "quota": 4,
+    "candidates": 22,
+    "walk": [
+     [
+      "20260417800636",
+      "selected"
+     ],
+     [
+      "20260413800913",
+      "excluded_used"
+     ],
+     [
+      "20260803800622",
+      "selected"
+     ],
+     [
+      "20260413800975",
+      "selected"
+     ],
+     [
+      "20260429801234",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "litigation": {
+    "quota": 3,
+    "candidates": 115,
+    "walk": [
+     [
+      "20261023801005",
+      "selected"
+     ],
+     [
+      "20260820800167",
+      "selected"
+     ],
+     [
+      "20260819800401",
+      "company_limit"
+     ],
+     [
+      "20261109800201",
+      "company_limit"
+     ],
+     [
+      "20260813801380",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "supply_contract": {
+    "quota": 5,
+    "candidates": 914,
+    "walk": [
+     [
+      "20260623800560",
+      "selected"
+     ],
+     [
+      "20260701800212",
+      "selected"
+     ],
+     [
+      "20261002800597",
+      "selected"
+     ],
+     [
+      "20260623800501",
+      "selected"
+     ],
+     [
+      "20260824800100",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "facility_investment": {
+    "quota": 6,
+    "candidates": 98,
+    "walk": [
+     [
+      "20261130800747",
+      "selected"
+     ],
+     [
+      "20260807800697",
+      "selected"
+     ],
+     [
+      "20260313800288",
+      "selected"
+     ],
+     [
+      "20260825900407",
+      "selected"
+     ],
+     [
+      "20260729801014",
+      "selected"
+     ],
+     [
+      "20260401801666",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "acquisition_subsidiary": {
+    "quota": 3,
+    "candidates": 266,
+    "walk": [
+     [
+      "20260213800001",
+      "selected"
+     ],
+     [
+      "20260929800603",
+      "selected"
+     ],
+     [
+      "20260406800653",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "other": {
+    "quota": 3,
+    "candidates": 613,
+    "walk": [
+     [
+      "20260506800483",
+      "selected"
+     ],
+     [
+      "20260713800178",
+      "selected"
+     ],
+     [
+      "20260309801449",
+      "selected"
+     ]
+    ],
+    "shortfall": 0
+   },
+   "preliminary_earnings": {
+    "quota": 2,
+    "candidates": 0,
+    "walk": [],
+    "shortfall": 2
+   }
+  },
+  "corrections": {
+   "pool": 1092,
+   "in_quota_picks": 20,
+   "walk": [],
+   "replacements": [],
+   "final": 20
+  }
+ }
+}
