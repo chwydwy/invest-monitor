@@ -1,0 +1,738 @@
+{
+ "note": "DART-009B expected disclosure_relation payloads for the 11 DART-009A corrections. Families are the select#family option lists read by the DART-009A GETs (receipt, label without &nbsp;, selected); the original-page lists come from the same GET run (html_sha256 equals investigation.json gets). Read times are UTC. No HTML is stored.",
+ "sources": {
+  "investigation_json_sha256": "247c5ad83e67829951c703ff770bf88a2d1e464cea8ee25d7945a7a60d5aaa1b",
+  "correction_diff_json_sha256": "4d534cd4223926046518ac3000e9ae05ae7547d3734dfdea416ec19ec55f9f82"
+ },
+ "cases": [
+  {
+   "group": "B",
+   "seq": 13,
+   "receipt": "20260202801571",
+   "company": "NAVER",
+   "correction_family": [
+    {
+     "receipt": "20260202801571",
+     "label": "2026.02.02 [정정] 유상증자결정(종속회사의주요경영사항)",
+     "selected": true
+    },
+    {
+     "receipt": "20251216801826",
+     "label": "2025.12.16 유상증자결정(종속회사의주요경영사항)",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20260202801571",
+     "label": "2026.02.02 [정정] 유상증자결정(종속회사의주요경영사항)",
+     "selected": false
+    },
+    {
+     "receipt": "20251216801826",
+     "label": "2025.12.16 유상증자결정(종속회사의주요경영사항)",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20260202801571",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20251216801826",
+    "prior_revisions": [],
+    "candidates": [],
+    "reason_text": "출자전환일 확정 및 출자금액 변경",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202801571",
+      "read_at_utc": "2026-12-06T00:43:37Z",
+      "html_sha256": "d53ae6ae1421e16c5cb5cd654156585993b38729b02f02f58b95ba7089ac463f",
+      "element": "select#family",
+      "line": 921
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251216801826",
+      "read_at_utc": "2026-12-06T00:44:10Z",
+      "html_sha256": "1e032ead17eda9f28c06ff0e09a55a4b4c182050e71a81b5389810615839be4b",
+      "element": "select#family",
+      "line": 921
+     }
+    ],
+    "checks": {
+     "body_original_date": "2025-12-16",
+     "body_date_matches_receipt": true
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "B",
+   "seq": 15,
+   "receipt": "20261109000003",
+   "company": "서진시스템",
+   "correction_family": [
+    {
+     "receipt": "20261109000003",
+     "label": "2026.11.09 [정정] 주요사항보고서(전환사채권발행결정)",
+     "selected": true
+    },
+    {
+     "receipt": "20261106000482",
+     "label": "2026.11.09 주요사항보고서(전환사채권발행결정)",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20261109000003",
+     "label": "2026.11.09 [정정] 주요사항보고서(전환사채권발행결정)",
+     "selected": false
+    },
+    {
+     "receipt": "20261106000482",
+     "label": "2026.11.09 주요사항보고서(전환사채권발행결정)",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20261109000003",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20261106000482",
+    "prior_revisions": [],
+    "candidates": [],
+    "reason_text": "단순 오기재",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000003",
+      "read_at_utc": "2026-12-06T00:43:40Z",
+      "html_sha256": "29920501b3d43ccb3a9b146f212a76ea6529b424568d4225daf56d4cae114fb5",
+      "element": "select#family",
+      "line": 982
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000482",
+      "read_at_utc": "2026-12-06T00:44:13Z",
+      "html_sha256": "325050d5572c46ca061d9c84cb4a9362d27a2a489aa0686994fc48468444849e",
+      "element": "select#family",
+      "line": 961
+     }
+    ],
+    "checks": {
+     "body_original_date": "2026-11-06",
+     "body_date_matches_receipt": true
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "B",
+   "seq": 20,
+   "receipt": "20260116900548",
+   "company": "에코프로",
+   "correction_family": [
+    {
+     "receipt": "20260116900548",
+     "label": "2026.01.16 [정정] 단일판매ㆍ공급계약체결",
+     "selected": true
+    },
+    {
+     "receipt": "20250602900183",
+     "label": "2025.06.02 [정정] 단일판매ㆍ공급계약체결",
+     "selected": false
+    },
+    {
+     "receipt": "20240401901120",
+     "label": "2024.04.01 단일판매ㆍ공급계약체결",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20260116900548",
+     "label": "2026.01.16 [정정] 단일판매ㆍ공급계약체결",
+     "selected": false
+    },
+    {
+     "receipt": "20250602900183",
+     "label": "2025.06.02 [정정] 단일판매ㆍ공급계약체결",
+     "selected": false
+    },
+    {
+     "receipt": "20240401901120",
+     "label": "2024.04.01 단일판매ㆍ공급계약체결",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20260116900548",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20240401901120",
+    "prior_revisions": [
+     "20250602900183"
+    ],
+    "candidates": [],
+    "reason_text": "기 체결한 단일판매 공급계약의 계약금액 및 기간 변동",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260116900548",
+      "read_at_utc": "2026-12-06T00:43:43Z",
+      "html_sha256": "a45e0321eb1ea914fd52a4b6da1c444d8a0127cb4c4b58ddbf224bfff0468457",
+      "element": "select#family",
+      "line": 927
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240401901120",
+      "read_at_utc": "2026-12-06T00:44:15Z",
+      "html_sha256": "efda114ab04b979793cc6e0104b730bd3fc46e3b9c4adc729f5485c6b737654f",
+      "element": "select#family",
+      "line": 927
+     }
+    ],
+    "checks": {
+     "body_original_date": "2024-04-01",
+     "body_date_matches_receipt": true
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "B",
+   "seq": 22,
+   "receipt": "20261130800418",
+   "company": "한미반도체",
+   "correction_family": [
+    {
+     "receipt": "20261130800418",
+     "label": "2026.11.30 [정정] 신규시설투자등(자율공시)",
+     "selected": true
+    },
+    {
+     "receipt": "20250620800077",
+     "label": "2025.06.20 신규시설투자등(자율공시)",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20261130800418",
+     "label": "2026.11.30 [정정] 신규시설투자등(자율공시)",
+     "selected": false
+    },
+    {
+     "receipt": "20250620800077",
+     "label": "2025.06.20 신규시설투자등(자율공시)",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20261130800418",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20250620800077",
+    "prior_revisions": [],
+    "candidates": [],
+    "reason_text": "첨단 클린룸 설비 도입에 따른 투자금액 증가와 투자기간 연장",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130800418",
+      "read_at_utc": "2026-12-06T00:43:45Z",
+      "html_sha256": "c2ac507225d4d645b9f7493c5c3910e289096d23b7ad96f6c64e1cc24aea8368",
+      "element": "select#family",
+      "line": 912
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620800077",
+      "read_at_utc": "2026-12-06T00:44:18Z",
+      "html_sha256": "ebb43a3930144f55cd2b680b89385ffc5dc02fb49c4de093e0c7147b605c4f17",
+      "element": "select#family",
+      "line": 912
+     }
+    ],
+    "checks": {
+     "body_original_date": "2025-06-20",
+     "body_date_matches_receipt": true
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "C",
+   "seq": 5,
+   "receipt": "20260527800625",
+   "company": "한화에어로스페이스",
+   "correction_family": [
+    {
+     "receipt": "20260527800625",
+     "label": "2026.05.27 [정정] 신규시설투자등",
+     "selected": true
+    },
+    {
+     "receipt": "20240925800384",
+     "label": "2024.09.25 신규시설투자등",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20260527800625",
+     "label": "2026.05.27 [정정] 신규시설투자등",
+     "selected": false
+    },
+    {
+     "receipt": "20240925800384",
+     "label": "2024.09.25 신규시설투자등",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20260527800625",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20240925800384",
+    "prior_revisions": [],
+    "candidates": [],
+    "reason_text": "투자금액 및 기간 변경",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260527800625",
+      "read_at_utc": "2026-12-06T00:43:48Z",
+      "html_sha256": "cba10739927e2ab53eea2aa11e98bc85d95626687448658ea0c84c845327378b",
+      "element": "select#family",
+      "line": 912
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240925800384",
+      "read_at_utc": "2026-12-06T00:44:20Z",
+      "html_sha256": "c0c503c7959f1d8d56b60df7222778570ed809fd0c38b14be96d1ffd304f8944",
+      "element": "select#family",
+      "line": 912
+     }
+    ],
+    "checks": {
+     "body_original_date": null,
+     "body_date_matches_receipt": null
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "C",
+   "seq": 6,
+   "receipt": "20260617000504",
+   "company": "미래에셋증권",
+   "correction_family": [
+    {
+     "receipt": "20260617000504",
+     "label": "2026.06.17 [정정] 주요사항보고서(자기주식취득결정)",
+     "selected": true
+    },
+    {
+     "receipt": "20260617000479",
+     "label": "2026.06.17 주요사항보고서(자기주식취득결정)",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20260617000504",
+     "label": "2026.06.17 [정정] 주요사항보고서(자기주식취득결정)",
+     "selected": false
+    },
+    {
+     "receipt": "20260617000479",
+     "label": "2026.06.17 주요사항보고서(자기주식취득결정)",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20260617000504",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20260617000479",
+    "prior_revisions": [],
+    "candidates": [],
+    "reason_text": "기재오류(1일 매수주문 수량한도 절사 처리)",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000504",
+      "read_at_utc": "2026-12-06T00:43:50Z",
+      "html_sha256": "d33446f25144a8c46ab0fc2c6409d70264d2a53795f3ec4445043da4e2aeabc6",
+      "element": "select#family",
+      "line": 991
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000479",
+      "read_at_utc": "2026-12-06T00:44:23Z",
+      "html_sha256": "d225b4894a04c03d06dc0f1fd0680a25eadea2ab2a81106f8f842641154aaca8",
+      "element": "select#family",
+      "line": 970
+     }
+    ],
+    "checks": {
+     "body_original_date": null,
+     "body_date_matches_receipt": null
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "C",
+   "seq": 8,
+   "receipt": "20261123000383",
+   "company": "케이티스카이라이프",
+   "correction_family": [
+    {
+     "receipt": "20261123000383",
+     "label": "2026.11.23 [정정] 주요사항보고서(회사합병결정)",
+     "selected": true
+    },
+    {
+     "receipt": "20261119000322",
+     "label": "2026.11.19 주요사항보고서(회사합병결정)",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20261123000383",
+     "label": "2026.11.23 [정정] 주요사항보고서(회사합병결정)",
+     "selected": false
+    },
+    {
+     "receipt": "20261119000322",
+     "label": "2026.11.19 주요사항보고서(회사합병결정)",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20261123000383",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20261119000322",
+    "prior_revisions": [],
+    "candidates": [],
+    "reason_text": "합병계약서 제6조에 소규모합병 공고일 및 기준일 추가, 합병계약 재체결",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123000383",
+      "read_at_utc": "2026-12-06T00:43:53Z",
+      "html_sha256": "edf1fced2fcea52b1fa8e885e69815968106a4cbfa51a3f2e5cb9091693c5413",
+      "element": "select#family",
+      "line": 982
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000322",
+      "read_at_utc": "2026-12-06T00:44:25Z",
+      "html_sha256": "2095c04743f58432d22ca473a045575f3c6f9df06ee0a4788878f936eee61f0a",
+      "element": "select#family",
+      "line": 961
+     }
+    ],
+    "checks": {
+     "body_original_date": null,
+     "body_date_matches_receipt": null
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "C",
+   "seq": 12,
+   "receipt": "20261203800147",
+   "company": "한화시스템",
+   "correction_family": [
+    {
+     "receipt": "20261203800147",
+     "label": "2026.12.03 [정정] 단일판매ㆍ공급계약체결",
+     "selected": true
+    },
+    {
+     "receipt": "20261203800125",
+     "label": "2026.12.03 단일판매ㆍ공급계약체결",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20261203800147",
+     "label": "2026.12.03 [정정] 단일판매ㆍ공급계약체결",
+     "selected": false
+    },
+    {
+     "receipt": "20261203800125",
+     "label": "2026.12.03 단일판매ㆍ공급계약체결",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20261203800147",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20261203800125",
+    "prior_revisions": [],
+    "candidates": [],
+    "reason_text": "단순기재 오류",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800147",
+      "read_at_utc": "2026-12-06T00:43:55Z",
+      "html_sha256": "720e2c20b160a314dc789da1d3f7c2f729bd81ffcb7fa65d50b50dbd4a58ee09",
+      "element": "select#family",
+      "line": 921
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800125",
+      "read_at_utc": "2026-12-06T00:44:28Z",
+      "html_sha256": "d6ccc181f3d1ef65344393aa7d99e973e2b9941b984bc18583ab32f14d091fc1",
+      "element": "select#family",
+      "line": 921
+     }
+    ],
+    "checks": {
+     "body_original_date": "2026-12-03",
+     "body_date_matches_receipt": true
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "C",
+   "seq": 15,
+   "receipt": "20261130901213",
+   "company": "리노공업",
+   "correction_family": [
+    {
+     "receipt": "20261130901213",
+     "label": "2026.11.30 [정정] 신규시설투자등",
+     "selected": true
+    },
+    {
+     "receipt": "20261110900420",
+     "label": "2026.11.10 [정정] 신규시설투자등",
+     "selected": false
+    },
+    {
+     "receipt": "20241108900264",
+     "label": "2024.11.08 신규시설투자등",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20261130901213",
+     "label": "2026.11.30 [정정] 신규시설투자등",
+     "selected": false
+    },
+    {
+     "receipt": "20261110900420",
+     "label": "2026.11.10 [정정] 신규시설투자등",
+     "selected": false
+    },
+    {
+     "receipt": "20241108900264",
+     "label": "2024.11.08 신규시설투자등",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20261130901213",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20241108900264",
+    "prior_revisions": [
+     "20261110900420"
+    ],
+    "candidates": [],
+    "reason_text": "신축공장 사용승인에 따른 정정",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130901213",
+      "read_at_utc": "2026-12-06T00:43:58Z",
+      "html_sha256": "a9582285604dbeeb22c45361475e3d218fad6a9d17293c2f5d27e58f2acf280d",
+      "element": "select#family",
+      "line": 918
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241108900264",
+      "read_at_utc": "2026-12-06T00:44:30Z",
+      "html_sha256": "611a506a5efb313b7499393dfa624db501d9919d62dc55e3cec9df21c6ac38b8",
+      "element": "select#family",
+      "line": 918
+     }
+    ],
+    "checks": {
+     "body_original_date": "2024-11-08",
+     "body_date_matches_receipt": true
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "C",
+   "seq": 17,
+   "receipt": "20261111000261",
+   "company": "뷰노",
+   "correction_family": [
+    {
+     "receipt": "20261111000261",
+     "label": "2026.11.11 [정정] 주요사항보고서(유상증자결정)",
+     "selected": true
+    },
+    {
+     "receipt": "20261015000277",
+     "label": "2026.10.15 [정정] 주요사항보고서(유상증자결정)",
+     "selected": false
+    },
+    {
+     "receipt": "20260929000430",
+     "label": "2026.09.29 [정정] 주요사항보고서(유상증자결정)",
+     "selected": false
+    },
+    {
+     "receipt": "20260828001315",
+     "label": "2026.08.28 주요사항보고서(유상증자결정)",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20261111000261",
+     "label": "2026.11.11 [정정] 주요사항보고서(유상증자결정)",
+     "selected": false
+    },
+    {
+     "receipt": "20261015000277",
+     "label": "2026.10.15 [정정] 주요사항보고서(유상증자결정)",
+     "selected": false
+    },
+    {
+     "receipt": "20260929000430",
+     "label": "2026.09.29 [정정] 주요사항보고서(유상증자결정)",
+     "selected": false
+    },
+    {
+     "receipt": "20260828001315",
+     "label": "2026.08.28 주요사항보고서(유상증자결정)",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20261111000261",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20260828001315",
+    "prior_revisions": [
+     "20260929000430",
+     "20261015000277"
+    ],
+    "candidates": [],
+    "reason_text": "관계기관의 정정신고서 제출 요구에 따른 정정",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000261",
+      "read_at_utc": "2026-12-06T00:44:00Z",
+      "html_sha256": "2b9d5f7ab844c56c16de7cada1d71b8fd3cf0f6abc3151aca63af899e44beccf",
+      "element": "select#family",
+      "line": 994
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260828001315",
+      "read_at_utc": "2026-12-06T00:44:33Z",
+      "html_sha256": "2509468aaa95b16e07505c3f47631fdadf9b3ed78a41e5334c1bf3aa2a65b19b",
+      "element": "select#family",
+      "line": 973
+     }
+    ],
+    "checks": {
+     "body_original_date": "2026-08-28",
+     "body_date_matches_receipt": true
+    },
+    "warnings": []
+   }
+  },
+  {
+   "group": "C",
+   "seq": 21,
+   "receipt": "20261203800503",
+   "company": "케이티앤지",
+   "correction_family": [
+    {
+     "receipt": "20261203800503",
+     "label": "2026.12.03 [정정] 주식소각결정",
+     "selected": true
+    },
+    {
+     "receipt": "20260922800292",
+     "label": "2026.09.22 주식소각결정",
+     "selected": false
+    }
+   ],
+   "original_family": [
+    {
+     "receipt": "20261203800503",
+     "label": "2026.12.03 [정정] 주식소각결정",
+     "selected": false
+    },
+    {
+     "receipt": "20260922800292",
+     "label": "2026.09.22 주식소각결정",
+     "selected": true
+    }
+   ],
+   "expected": {
+    "correction_document_id": "20261203800503",
+    "status": "confirmed",
+    "hold_reason": null,
+    "corrects_document_id": "20260922800292",
+    "prior_revisions": [],
+    "candidates": [],
+    "reason_text": "자기주식 취득 완료에 따른 정정",
+    "evidence": [
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800503",
+      "read_at_utc": "2026-12-06T00:44:03Z",
+      "html_sha256": "53f0ee57d81e2fa17d3982825a63babc8ac3ab3f5b95923a84a6b1cbc1288c14",
+      "element": "select#family",
+      "line": 912
+     },
+     {
+      "source": "dart_viewer_family",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260922800292",
+      "read_at_utc": "2026-12-06T00:44:35Z",
+      "html_sha256": "55b95d82d455d84ed550d6a67f7a5e23c70804df4f40f1e7a48fa769faa247ce",
+      "element": "select#family",
+      "line": 912
+     }
+    ],
+    "checks": {
+     "body_original_date": "2026-09-22",
+     "body_date_matches_receipt": true
+    },
+    "warnings": []
+   }
+  }
+ ]
+}

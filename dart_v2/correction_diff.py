@@ -8,6 +8,8 @@ Three layouts are read:
   first other line without a `|`.
 - 'arrow': the condensed DART-005 inputs, `<item> | <before> → <after>` (a leading `정정 전/후 ` is
   dropped from the item); the reason is the `정정사유 | ...` line.
+The 'arrow' layout is for the frozen fixtures only (DART-009A-REVIEW 3): the default `layouts` is
+OPERATIONAL_LAYOUTS (exchange, report); pass FIXTURE_LAYOUTS to read the DART-005 excerpts.
 Anything else is a parse failure: `changes` is None, never an empty (= no change) list.
 
 Each value cell becomes a sequence of tokens: dates, numbers (Decimal, with the unit seen in the cell or
@@ -20,6 +22,8 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 
 TEXT_LIMIT = 100
+OPERATIONAL_LAYOUTS = ('exchange', 'report')
+FIXTURE_LAYOUTS = ('exchange', 'report', 'arrow')
 UNKNOWN = ('(추후 확정)', '(추후확정)', '미정')
 _DATE = r'(\d{4})(?:-|년\s*)(\d{1,2})(?:-|월\s*)(\d{1,2})일?'
 _NUMBER = r'(?<![\w.])\d[\d,]*(?:\.\d+)?'
@@ -126,12 +130,15 @@ def _find_reason(lines):
     return None
 
 
-def parse(text):
+def parse(text, layouts=OPERATIONAL_LAYOUTS):
     """{'layout', 'reason', 'rows', 'notes', 'unparsed_lines'}; layout None when no table is found."""
+    unknown = set(layouts) - set(FIXTURE_LAYOUTS)
+    if unknown:
+        raise ValueError(f'unknown layouts: {sorted(unknown)}')
     lines = [l.strip() for l in text.splitlines()]
     result = {'layout': None, 'reason': None, 'rows': None, 'notes': 0, 'unparsed_lines': []}
     for i, line in enumerate(lines):
-        if EXCHANGE_HEADER.match(line):
+        if 'exchange' in layouts and EXCHANGE_HEADER.match(line):
             result.update(layout='exchange', reason=_find_reason(lines[:i]), rows=[])
             for body in lines[i + 1:]:
                 if body == '-' or not body:
@@ -142,7 +149,7 @@ def parse(text):
                 else:
                     result['unparsed_lines'].append(body)
             return result
-        if REPORT_HEADER.match(line):
+        if 'report' in layouts and REPORT_HEADER.match(line):
             result.update(layout='report', rows=[])
             reasons = []
             for body in lines[i + 1:]:
@@ -162,7 +169,7 @@ def parse(text):
             result['reason'] = ' / '.join(dict.fromkeys(reasons)) or None
             return result
     arrows = [l for l in lines if '|' in l and '→' in l]
-    if arrows:
+    if arrows and 'arrow' in layouts:
         result.update(layout='arrow', reason=_find_reason(lines), rows=[])
         for body in arrows:
             item, value = body.split('|', 1)
@@ -175,9 +182,9 @@ def parse(text):
     return result
 
 
-def summarize(text):
+def summarize(text, layouts=OPERATIONAL_LAYOUTS):
     """Per-case figures. Counts are None when the text has no correction table (not 0)."""
-    p = parse(text)
+    p = parse(text, layouts)
     if p['rows'] is None:
         return {'layout': None, 'reason': None, 'changed_rows': None, 'unchanged_rows': None,
                 'unparsed_rows': None, 'number_changes': None, 'date_changes': None, 'text_changes': None,
