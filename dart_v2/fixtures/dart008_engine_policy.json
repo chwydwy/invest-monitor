@@ -1,1 +1,1 @@
-{"version":"dart008-policy-v1","critical_guard":{"min_critical_probability":null},"low_confidence":{"min_confidence":null},"correction":{"unresolved_original":"pass_through"}}
+{"version":"dart008-policy-v2-provisional","critical_guard":{"min_critical_probability":0.30},"low_confidence":{"min_confidence":0.60},"correction":{"unresolved_original":"pass_through"}}

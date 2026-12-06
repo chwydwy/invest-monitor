@@ -109,16 +109,33 @@ class EngineRuleTest(unittest.TestCase):
         self.assertNotEqual(ge.policy_sha256(NULL), ge.policy_sha256(ge.candidate_policy(0.3)))
         self.assertEqual(ge.evaluate(item(), NULL).policy_sha256, ge.policy_sha256(NULL))
 
-    def test_policy_file_is_null_and_pinned(self):
+    def test_policy_file_is_provisional_v2_and_pinned(self):
         raw = gr.POLICY.read_bytes()
         self.assertNotIn(b'\r\n', raw)
         self.assertEqual(hashlib.sha256(raw).hexdigest(), gr.POLICY_FILE_SHA256)
-        self.assertEqual(gr.load_policy(), NULL)
+        self.assertNotEqual(gr.POLICY_FILE_SHA256, gr.POLICY_V1_SHA256)
+        policy = gr.load_policy()
+        self.assertEqual(policy, {'version': 'dart008-policy-v2-provisional',
+                                  'critical_guard': {'min_critical_probability': 0.30},
+                                  'low_confidence': {'min_confidence': 0.60},
+                                  'correction': {'unresolved_original': 'pass_through'}})
         with tempfile.TemporaryDirectory() as temp:
             other = Path(temp, 'p.json')
             other.write_bytes(json.dumps(ge.candidate_policy(0.3)).encode('utf-8'))
             with self.assertRaises(ValueError):
                 gr.load_policy(other)
+
+    def test_file_policy_boundaries(self):
+        policy = gr.load_policy()
+        self.assertEqual(ge.evaluate(item(confidence=0.60, critical=0.2999), policy).reasons, ())
+        self.assertEqual(ge.evaluate(item(confidence=0.60, critical=0.30), policy).reasons, ('critical_guard',))
+        self.assertEqual(ge.evaluate(item(confidence=0.5999, critical=0.1), policy).reasons, ('low_confidence',))
+        self.assertEqual(ge.evaluate(item(confidence=0.55, critical=0.35), policy).reasons,
+                         ('critical_guard', 'low_confidence'))
+        self.assertEqual(ge.evaluate(item('critical', 0.7), policy).final_grade, 'critical')
+        corr = ge.evaluate(item('exclude', 0.7, 0.1, correction=True), policy)
+        self.assertEqual((corr.final_grade, corr.annotations), ('exclude', {'correction_unlinked': True}))
+        self.assertEqual(ge.evaluate(item(state='error'), policy).final_grade, 'review')
 
     def test_engine_is_pure(self):
         with patch.object(builtins, 'open', side_effect=AssertionError('file')), \
@@ -148,7 +165,19 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual((base['B']['agree_final'], base['B']['cases'], base['B']['review']), (20, 24, 0))
         self.assertEqual((base['C']['agree_final'], base['C']['cases'], base['C']['review']), (28, 30, 0))
         self.assertTrue(base['B']['final_equals_model'] and base['C']['final_equals_model'])
-        self.assertEqual(self.report['policy_sha256'], ge.policy_sha256(NULL))
+        self.assertEqual(self.report['baseline_policy_sha256'], ge.policy_sha256(NULL))
+        self.assertEqual(self.report['policy_sha256'], ge.policy_sha256(gr.load_policy()))
+
+    def test_file_policy_matches_work_recount(self):
+        keys = ('review', 'review_of_correct', 'review_of_wrong', 'wrong_remaining', 'critical_misses_remaining',
+                'false_alarms_remaining')
+        result = self.report['policy_result']
+        self.assertEqual(tuple(result['B'][k] for k in keys), (8, 5, 3, 1, 0, 0))
+        self.assertEqual(tuple(result['C'][k] for k in keys), (6, 5, 1, 1, 0, 0))
+        self.assertEqual(result['B'], self.report['grid']['B']['0.30|0.60'])
+        only = gr.replay(self.items, candidates=False)
+        self.assertNotIn('grid', only)
+        self.assertEqual(only['policy_result'], result)
 
     def test_candidate_cells_match_hand_counts(self):
         # B wrong answers (from 007C): #10 conf .497 (model critical), #13 conf .636 crit .115,

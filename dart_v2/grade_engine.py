@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 
 ENGINE_VERSION = 'dart008-engine-v1'
 POLICY_VERSION = 'dart008-policy-v1'
+# Accepted policy file versions; the rules do not depend on the version (DART-008B adds the provisional v2).
+POLICY_VERSIONS = (POLICY_VERSION, 'dart008-policy-v2-provisional')
 GRADES = ('exclude', 'normal', 'critical')
 FINAL_GRADES = GRADES + ('review',)
 SUMMARY_STATES = ('summarized', 'held', 'missing')
@@ -67,7 +69,7 @@ def _threshold(value, name):
 def validate_policy(policy):
     """Check the policy shape; return it unchanged."""
     try:
-        ok = (policy['version'] == POLICY_VERSION and
+        ok = (policy['version'] in POLICY_VERSIONS and
               set(policy) == {'version', 'critical_guard', 'low_confidence', 'correction'} and
               set(policy['critical_guard']) == {'min_critical_probability'} and
               set(policy['low_confidence']) == {'min_confidence'} and
@@ -76,7 +78,7 @@ def validate_policy(policy):
     except (KeyError, TypeError):
         ok = False
     if not ok:
-        raise ValueError('policy does not match dart008-policy-v1')
+        raise ValueError('policy does not match a dart008 policy version')
     _threshold(policy['critical_guard']['min_critical_probability'], 'min_critical_probability')
     _threshold(policy['low_confidence']['min_confidence'], 'min_confidence')
     return policy

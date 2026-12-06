@@ -19,7 +19,9 @@ from .importance_eval import CRITERIA_SHA256, load_expected as load_old_expected
 
 FIXTURES = Path(__file__).with_name('fixtures')
 POLICY = FIXTURES / 'dart008_engine_policy.json'
-POLICY_FILE_SHA256 = '44ac2cc038de065dd2e568cec6e01fc83c5ccf1dfa9a4ef27ba98e4f3ddb072c'
+POLICY_FILE_SHA256 = '1b9c368f59727eadfa279982adb59b8c20f2c54d69d91bf61c52fa52008bed4d'
+# DART-008 v1 file (all thresholds null), replaced by the provisional v2 values in DART-008B.
+POLICY_V1_SHA256 = '44ac2cc038de065dd2e568cec6e01fc83c5ccf1dfa9a4ef27ba98e4f3ddb072c'
 ANSWERS = FIXTURES / 'dart008_007c_answers.json'
 EVIDENCE_SHA256 = '1fe1e641fdf291bf9047558ee99de83eb1c21faa1bc5fc375c39c613162a4043'
 R3_VALUES = (0.20, 0.25, 0.30, 0.35, 0.40)
@@ -120,42 +122,55 @@ def run_policy(items, batch, policy):
     return [(ge.evaluate(item, policy), expected) for (b, _), (item, expected, _) in items.items() if b == batch]
 
 
-def replay(items=None, policy=None):
+def replay(items=None, policy=None, candidates=True):
+    """Baseline (explicit null policy), the given policy (default: the policy file) and, if asked, candidates."""
     items = engine_inputs() if items is None else items
     policy = load_policy() if policy is None else policy
+    null = ge.candidate_policy()
     report = {'engine_version': ge.ENGINE_VERSION, 'policy': policy, 'policy_sha256': ge.policy_sha256(policy),
-              'baseline': {}, 'r3': {}, 'r4': {}, 'grid': {}, 'cases': {}, 'corrections': {}}
+              'baseline_policy_sha256': ge.policy_sha256(null), 'baseline': {}, 'policy_result': {},
+              'cases': {}, 'corrections': {}}
+    if candidates:
+        report.update(r3={}, r4={}, grid={})
     for batch in ('B', 'C'):
-        base = run_policy(items, batch, policy)
+        base = run_policy(items, batch, null)
         report['baseline'][batch] = cell(base) | {
             'final_equals_model': all(r.final_grade == r.model_grade for r, _ in base)}
-        report['r3'][batch] = {f'{v:.2f}': cell(run_policy(items, batch, ge.candidate_policy(v, None)))
-                               for v in R3_VALUES}
-        report['r4'][batch] = {f'{v:.2f}': cell(run_policy(items, batch, ge.candidate_policy(None, v)))
-                               for v in R4_VALUES}
-        report['grid'][batch] = {f'{a:.2f}|{b:.2f}': cell(run_policy(items, batch, ge.candidate_policy(a, b)))
-                                 for a in R3_VALUES for b in R4_VALUES}
+        report['policy_result'][batch] = cell(run_policy(items, batch, policy))
+        if candidates:
+            report['r3'][batch] = {f'{v:.2f}': cell(run_policy(items, batch, ge.candidate_policy(v, None)))
+                                   for v in R3_VALUES}
+            report['r4'][batch] = {f'{v:.2f}': cell(run_policy(items, batch, ge.candidate_policy(None, v)))
+                                   for v in R4_VALUES}
+            report['grid'][batch] = {f'{a:.2f}|{b:.2f}': cell(run_policy(items, batch, ge.candidate_policy(a, b)))
+                                     for a in R3_VALUES for b in R4_VALUES}
         rows = []
         for (b, receipt), (item, expected, seq) in items.items():
             if b != batch:
                 continue
-            base_result = ge.evaluate(item, policy)
+            base_result = ge.evaluate(item, null)
+            applied = ge.evaluate(item, policy)
             row = {'seq': seq, 'receipt': receipt, 'company': item.company, 'expected': expected,
                    'model_grade': base_result.model_grade, 'confidence': ge.decimal(base_result.confidence),
                    'critical_probability': ge.decimal(base_result.probabilities and
                                                       base_result.probabilities['critical']),
                    'is_correction': item.is_correction, 'number_flags': item.number_flags,
-                   'decided_at_utc': item.meta['decided_at_utc']}
-            for label, (a, c) in REPRESENTATIVE.items():
-                r = ge.evaluate(item, ge.candidate_policy(a, c))
-                row[label] = {'final_grade': r.final_grade, 'reasons': list(r.reasons)}
+                   'decided_at_utc': item.meta['decided_at_utc'],
+                   'policy': {'final_grade': applied.final_grade, 'reasons': list(applied.reasons),
+                              'annotations': applied.annotations}}
+            if candidates:
+                for label, (a, c) in REPRESENTATIVE.items():
+                    r = ge.evaluate(item, ge.candidate_policy(a, c))
+                    row[label] = {'final_grade': r.final_grade, 'reasons': list(r.reasons)}
             rows.append(row)
         report['cases'][batch] = rows
-        report['corrections'][batch] = [
-            {'seq': seq, 'receipt': receipt, 'company': item.company, 'expected': expected,
-             **{mode: {'final_grade': (r := ge.evaluate(item, ge.candidate_policy(correction=mode))).final_grade,
-                       'reasons': list(r.reasons), 'annotations': r.annotations} for mode in ge.CORRECTION_MODES}}
-            for (b, receipt), (item, expected, seq) in items.items() if b == batch and item.is_correction]
+        if candidates:
+            report['corrections'][batch] = [
+                {'seq': seq, 'receipt': receipt, 'company': item.company, 'expected': expected,
+                 **{mode: {'final_grade': (r := ge.evaluate(item, ge.candidate_policy(correction=mode))).final_grade,
+                           'reasons': list(r.reasons), 'annotations': r.annotations}
+                    for mode in ge.CORRECTION_MODES}}
+                for (b, receipt), (item, expected, seq) in items.items() if b == batch and item.is_correction]
     return report
 
 
@@ -176,8 +191,9 @@ def export(folder, report=None):
 def main():
     parser = argparse.ArgumentParser(description='DART-008 grade engine replay (no calls)')
     parser.add_argument('--folder', type=Path, required=True)
+    parser.add_argument('--policy-only', action='store_true', help='Policy file and null baseline only (no candidate tables)')
     args = parser.parse_args()
-    export(args.folder)
+    export(args.folder, replay(candidates=not args.policy_only))
     print('exported')
     return 0
 
