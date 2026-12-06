@@ -110,7 +110,8 @@ def read_v1(path, days):
 def read_v2(store):
     items = {r['receipt']: r for r in store.rows('SELECT * FROM items')}
     grades = {r['receipt']: r for r in store.rows('SELECT * FROM grades')}
-    summaries = {r['receipt']: r for r in store.rows('SELECT receipt, state, output FROM summaries')}
+    summaries = {r['receipt']: r for r in store.rows(
+        'SELECT receipt, state, output, input_chars, sent_chars, cut FROM summaries')}
     relations = {r['receipt']: r for r in store.rows('SELECT receipt, status, diff_available FROM relations')}
     out = {}
     for receipt, item in items.items():
@@ -122,7 +123,9 @@ def read_v2(store):
                                                                                                      'pending')
         summary = summaries.get(receipt)
         out[receipt] = {'label': label, 'item': item, 'grade': grade, 'relation': relations.get(receipt),
-                        'summary': (summary['output'] or '')[:EXCERPT] if summary and summary['output'] else None}
+                        'summary': (summary['output'] or '')[:EXCERPT] if summary and summary['output'] else None,
+                        'input_chars': summary and summary['input_chars'],
+                        'truncated': bool(summary and summary['cut'])}
     return out
 
 
@@ -144,8 +147,12 @@ def compare(v1, v2, store, seed):
                      'correction': bool(item and item['is_correction']),
                      'diff_available': None if not (right and right['relation']) else bool(right['relation']['diff_available']),
                      'risk': risk(left[0], label) if left[0] in GRADES and label in GRADES else None,
-                     'v1_summary': left[2], 'v2_summary': right and right['summary']})
-    both = [r for r in rows if r['v1'] in GRADES and r['v2'] in GRADES]
+                     'v1_summary': left[2], 'v2_summary': right and right['summary'],
+                     'input_truncated': bool(right and right['truncated']), 'input_chars': right and right['input_chars']})
+    graded_both = [r for r in rows if r['v1'] in GRADES and r['v2'] in GRADES]
+    # DART-011C: bodies summarized from their front part are counted in their own column, not in the agreement.
+    both = [r for r in graded_both if not r['input_truncated']]
+    truncated_both = [r for r in graded_both if r['input_truncated']]
     confusion = {a: {b: 0 for b in GRADES} for a in GRADES}
     for r in both:
         confusion[r['v1']][r['v2']] += 1
@@ -154,7 +161,8 @@ def compare(v1, v2, store, seed):
     review_rule = [r for r in graded if r['v2_with_rule'] == 'review']
     rule_cases = [r for r in rows if r['correction'] and r['v2_model'] == 'critical']
     candidates = [r for r in rows if r['v1'] == 'critical' or r['v2_model'] == 'critical']
-    disagreements = sorted([r for r in both if r['risk']], key=lambda r: (r['risk'], r['receipt']))
+    disagreements = sorted([r for r in graded_both if r['risk']], key=lambda r: (r['risk'], r['receipt']))
+    truncated = [r for r in rows if r['input_truncated']]
     usage = store.rows('SELECT pacific_day, model, COUNT(*) AS n FROM calls GROUP BY pacific_day, model ORDER BY 1, 2')
     stats = {
         'compared': len(rows), 'both_graded': len(both),
@@ -168,6 +176,12 @@ def compare(v1, v2, store, seed):
         'ai_unavailable_rate': round(sum('ai_unavailable' in r['v2_reasons'] for r in graded) / len(graded), 4)
         if graded else None,
         'long_input': sum(r['v2_detail'] == 'input_over_tpm' for r in graded),
+        'input_truncated': {
+            'count': len(truncated), 'rate': round(len(truncated) / len(graded), 4) if graded else None,
+            'input_chars': length_summary([r['input_chars'] for r in truncated]),
+            'both_graded': len(truncated_both), 'agreement': sum(r['v1'] == r['v2'] for r in truncated_both),
+            'agreement_rate': (round(sum(r['v1'] == r['v2'] for r in truncated_both) / len(truncated_both), 4)
+                               if truncated_both else None)},
         'corrections': sum(r['correction'] for r in rows if r['v2'] not in ('v2_absent', 'not_target')),
         'diff_unavailable': sum(r['diff_available'] is False for r in rows),
         'disagreements_by_risk': dict(Counter(r['risk'] for r in disagreements)),
@@ -186,6 +200,16 @@ def compare(v1, v2, store, seed):
     }
     judging = select_judging(disagreements, rule_cases, seed)
     return rows, stats, disagreements, judging
+
+
+def length_summary(values):
+    """Count, min, median, max and buckets of original body lengths (characters)."""
+    values = sorted(v for v in values if v is not None)
+    if not values:
+        return {'count': 0}
+    buckets = Counter('40k-80k' if v < 80_000 else '80k-160k' if v < 160_000 else '160k+' for v in values)
+    return {'count': len(values), 'min': values[0], 'median': values[len(values) // 2], 'max': values[-1],
+            'buckets': dict(buckets)}
 
 
 def select_judging(disagreements, rule_cases, seed, limit=MAX_JUDGING):
@@ -239,6 +263,10 @@ def markdown(stats, judging, meta):
              f"- v2 review {stats['v2_review']}건 (비율 {stats['v2_review_rate']}), ai_unavailable "
              f"{stats['ai_unavailable']}건, 긴 본문 {stats['long_input']}건",
              f"- 정정 {stats['corrections']}건, 차이 표 읽기 불가 {stats['diff_unavailable']}건",
+             f"- 앞부분 입력(긴 본문) {stats['input_truncated']['count']}건 (비율 {stats['input_truncated']['rate']}),"
+             f" 원래 길이 {stats['input_truncated']['input_chars']}, 이 건들의 일치 "
+             f"{stats['input_truncated']['agreement']}/{stats['input_truncated']['both_graded']}"
+             f" (일치율 {stats['input_truncated']['agreement_rate']}, 위 일치율에는 넣지 않음)",
              f"- critical 후보 {stats['critical_candidates']}건 (20건 이상: {stats['critical_candidates_enough']})",
              f"- 정정+critical→review 규칙 적용 시 review {stats['correction_rule']['review_with_rule']}건"
              f" (비율 {stats['correction_rule']['review_rate_with_rule']}, 대상 {stats['correction_rule']['cases']}건)",
