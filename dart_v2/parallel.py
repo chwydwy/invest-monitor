@@ -15,6 +15,7 @@ a second, after-the-fact column. AI failures, budget exhaustion after 24 hours, 
 half the Flash-Lite TPM end as `review`; nothing is turned into `exclude` by a failure.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -73,6 +74,10 @@ DAILY_CAP = {FLASH: 450, DECISION: 450}
 INTERVAL = {FLASH: 15.0, DECISION: 10.0}
 SUMMARY_TOKENS = 2048
 LONG_INPUT = FLASH_LIMITS.tpm // 2           # estimated input over half the TPM -> review (input_over_tpm)
+# DART-011C: a body longer than this is cut at a line boundary and only the front part is summarized.
+# A setting (CLI --input-chars or DART_V2_INPUT_CHARS), not a pinned value; every run records the value it used.
+DEFAULT_INPUT_CHARS = 40_000
+INPUT_CHARS_ENV = 'DART_V2_INPUT_CHARS'
 CARRY_SECONDS = 24 * 3600
 STAGE_ATTEMPTS = 2                            # transient provider failures per stage before review
 BODY_ATTEMPTS = 3
@@ -99,7 +104,7 @@ CREATE TABLE IF NOT EXISTS relations (
 CREATE TABLE IF NOT EXISTS summaries (
     receipt TEXT PRIMARY KEY REFERENCES items(receipt), state TEXT NOT NULL, reason TEXT, output TEXT,
     output_sha256 TEXT, request_sha256 TEXT, finish_reason TEXT, service_tier TEXT, usage TEXT, trace_counts TEXT,
-    flags TEXT, numbers TEXT);
+    flags TEXT, numbers TEXT, input_chars INTEGER, sent_chars INTEGER, input_limit INTEGER, cut TEXT);
 CREATE TABLE IF NOT EXISTS decisions (
     receipt TEXT PRIMARY KEY REFERENCES items(receipt), state TEXT NOT NULL, reason TEXT, choice TEXT,
     confidence REAL, probabilities TEXT, request_sha256 TEXT, usage TEXT, response TEXT, decided_at REAL);
@@ -308,6 +313,11 @@ class Store:
             os.chmod(self.path.parent, 0o700)
         with self.db() as db:
             db.executescript(SCHEMA)
+            columns = {r[1] for r in db.execute('PRAGMA table_info(summaries)')}
+            for name, kind in (('input_chars', 'INTEGER'), ('sent_chars', 'INTEGER'), ('input_limit', 'INTEGER'),
+                               ('cut', 'TEXT')):
+                if name not in columns:   # databases made by DART-011B
+                    db.execute(f'ALTER TABLE summaries ADD COLUMN {name} {kind}')
 
     @contextmanager
     def db(self):
@@ -360,10 +370,36 @@ def _read_list(path):
     return [x.strip() for x in Path(path).read_text(encoding='utf-8').splitlines() if x.strip()]
 
 
+V1_ROOT_ENV = 'DART_V2_V1_ROOT'
+V1_MODULES = ('dart_monitor/disclosure_filters.py', 'dart_monitor/disclosure_targets.py')
+V1_LISTS = ('dart_monitor/companies_BAMK_BL.txt', 'dart_monitor/companies_JM.txt',
+            'dart_monitor/companies_ChemHold.txt', 'dart_monitor/exclude_keywords.txt',
+            'DASHBOARD_COMPANIES.json', 'DASHBOARD_COMPANY_ALIASES.json')
+
+
+def v1_root(value=None, environ=None):
+    """Where the v1 list files are read: explicit value, else DART_V2_V1_ROOT, else this checkout.
+
+    On the Pi this is the deployed v1 checkout, so v2 keeps exactly the target set v1 runs with even when the
+    v2 checkout is on another branch. Only list files are read there; nothing is imported from it.
+    """
+    environ = os.environ if environ is None else environ
+    return Path(value or environ.get(V1_ROOT_ENV) or ROOT)
+
+
+def v1_module_differences(root):
+    """V1 filter modules whose bytes differ between this checkout (imported) and `root` (v1, deployed)."""
+    return [name for name in V1_MODULES if Path(root) != ROOT and
+            (ROOT / name).read_bytes() != (Path(root) / name).read_bytes()]
+
+
 class V1Rules:
     """The v1 collection filter (pipeline_runtime.dart_step) and pre-AI exclusions, using v1's own pure functions."""
 
     def __init__(self, root=ROOT):
+        if v1_module_differences(root):
+            raise ValueError('v1 filter modules differ between the v2 checkout and the v1 root')
+        self.root = Path(root)
         from dart_monitor.disclosure_filters import excluded_title_reason, reporting_company, subsidiary_decision
         from dart_monitor.disclosure_targets import matches_group
         self._excluded_title, self._reporting, self._subsidiary = excluded_title_reason, reporting_company, subsidiary_decision
@@ -781,14 +817,52 @@ def _transient(store, item, model, now, pinned):
     return 'retry'
 
 
-def summarize_item(store, transport, item, env, pinned):
+def input_limit(value=None, environ=None):
+    """The front-part limit in characters: explicit value, else the environment, else 40,000."""
+    environ = os.environ if environ is None else environ
+    raw = value if value is not None else environ.get(INPUT_CHARS_ENV) or DEFAULT_INPUT_CHARS
+    limit = int(raw)
+    if not 1_000 <= limit <= 400_000:
+        raise ValueError('input limit must be 1,000-400,000 characters')
+    return limit
+
+
+def cut_input(text, limit):
+    """(front part, how it was cut). Unchanged up to `limit`; longer text ends at the last line break within
+    `limit` ('line'), or at `limit` itself ('char') when that line break would keep less than half of `limit`
+    (one very long line would otherwise throw most of the front part away)."""
+    if len(text) <= limit:
+        return text, None
+    front = text[:limit]
+    end = front.rfind('\n')
+    if end >= limit // 2:
+        return front[:end].rstrip('\n'), 'line'
+    return front, 'char'
+
+
+def sent_case(store, item):
+    """The case as summarized: the stored body cut to the length that was sent (the whole body if not cut)."""
     case = case_of(store, item)
+    row = store.rows('SELECT sent_chars FROM summaries WHERE receipt=?', (item['receipt'],))
+    if row and row[0]['sent_chars'] is not None and row[0]['sent_chars'] < len(case['input']):
+        case = dict(case, input=case['input'][:row[0]['sent_chars']])
+    return case
+
+
+def summarize_item(store, transport, item, env, pinned):
+    full = case_of(store, item)
+    limit = env.get('input_chars') or DEFAULT_INPUT_CHARS
+    sent, cut = cut_input(full['input'], limit)
+    case = dict(full, input=sent)
+    sizes = {'input_chars': len(full['input']), 'sent_chars': len(sent), 'input_limit': limit, 'cut': cut}
     call = flash_call(prompt_for(case), max_output_tokens=SUMMARY_TOKENS)
     now = env['clock']()
     if call.estimated_input > LONG_INPUT:
         with store.db() as db:
-            db.execute('''INSERT OR REPLACE INTO summaries (receipt, state, reason, request_sha256)
-                VALUES (?,?,?,?)''', (item['receipt'], 'skipped', 'input_over_tpm', hashlib.sha256(call.body).hexdigest()))
+            db.execute('''INSERT OR REPLACE INTO summaries (receipt, state, reason, request_sha256, input_chars,
+                sent_chars, input_limit, cut) VALUES (:receipt, 'skipped', 'input_over_tpm', :request, :input_chars,
+                :sent_chars, :input_limit, :cut)''', dict(sizes, receipt=item['receipt'],
+                                                          request=hashlib.sha256(call.body).hexdigest()))
         grade_review(store, item['receipt'], 'input_over_tpm', now, pinned)
         return 'input_over_tpm'
     kind, reason, payload, tier, actual = _call(store, transport, FLASH, item, call, env)
@@ -808,10 +882,11 @@ def summarize_item(store, transport, item, env, pinned):
         counts, flags = traced['counts'], candidate_flags(case, output)
         numbers = candidate_numbers(case, output)
     with store.db() as db:
-        db.execute('INSERT OR REPLACE INTO summaries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+        db.execute('INSERT OR REPLACE INTO summaries VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                    (item['receipt'], state, reason, output, digest(output) if output else None,
                     hashlib.sha256(call.body).hexdigest(), result.finish_reason, tier, json.dumps(actual),
-                    json.dumps(counts), json.dumps(flags), json.dumps(numbers, ensure_ascii=False)))
+                    json.dumps(counts), json.dumps(flags), json.dumps(numbers, ensure_ascii=False),
+                    sizes['input_chars'], sizes['sent_chars'], sizes['input_limit'], sizes['cut']))
         if state == 'summarized':
             db.execute("UPDATE items SET state='decision', updated=? WHERE receipt=?", (now, item['receipt']))
     if state != 'summarized':
@@ -885,13 +960,16 @@ def carry_over(store, now, pinned):
 # --- one run ---
 
 def run_once(store, *, rules, pinned, clock=time.time, sleep=time.sleep, rss=None, live=False, reader=None,
-             family_reader=None, list_reader=None, transport=None, max_items=15, run_caps=None, mode='replay'):
+             family_reader=None, list_reader=None, transport=None, max_items=15, run_caps=None, mode='replay',
+             input_chars=DEFAULT_INPUT_CHARS):
     """Collect, filter, read bodies, then summaries and decisions oldest first. Returns a result dict."""
     started = clock()
-    result = {'mode': mode, 'started_kst': kst_text(started)}
+    result = {'mode': mode, 'started_kst': kst_text(started), 'input_chars': input_chars}
     with store.db() as db:
         run_id = db.execute('INSERT INTO runs (started, mode, key_source, project, pins) VALUES (?,?,?,?,?)',
-                            (started, mode, None, PROJECT, json.dumps(pinned['record']))).lastrowid
+                            (started, mode, None, PROJECT,
+                             json.dumps(dict(pinned['record'], input_chars=input_chars,
+                                             v1_root=str(rules.root))))).lastrowid
     with run_lock(store, started):
         result['recovered_reservations'] = recover_reservations(store, started)
         if rss is not None:
@@ -913,7 +991,7 @@ def run_once(store, *, rules, pinned, clock=time.time, sleep=time.sleep, rss=Non
         result['bodies'] = bodies
         steps = {}
         if transport is not None:
-            env = {'clock': clock, 'sleep': sleep, 'run_caps': run_caps}
+            env = {'clock': clock, 'sleep': sleep, 'run_caps': run_caps, 'input_chars': input_chars}
             try:
                 for item in store.rows("""SELECT * FROM items WHERE state IN ('summary','decision')
                                           ORDER BY collected_at, receipt LIMIT ?""", (max_items,)):
@@ -1017,7 +1095,27 @@ def status(store, now=None):
             'calls_today': {r['model']: r['n'] for r in calls}, 'daily_cap': DAILY_CAP,
             'stop': store.get('stop'), 'pause_until_kst': kst_text(store.get('pause_until')),
             'open_gaps': store.rows('SELECT COUNT(*) AS n FROM gaps WHERE recovered_at IS NULL')[0]['n'],
+            'last_24h': last_day(store, now),
             'last_run': (store.rows('SELECT started, finished, mode, result FROM runs ORDER BY id DESC LIMIT 1') or [None])[0]}
+
+
+def last_day(store, now):
+    """First-day checks over the last 24 hours: requests and failures, RSS items without a receipt, provider
+    pauses and call outcomes, runs that ended with a halt."""
+    since = now - 24 * 3600
+    gets = store.rows('SELECT purpose, status FROM gets WHERE at>=?', (since,))
+    runs = [json.loads(r['result']) for r in store.rows('SELECT result FROM runs WHERE started>=? AND result IS NOT NULL',
+                                                        (since,))]
+    calls = store.rows('SELECT model, state, reason, http_status FROM calls WHERE started>=?', (since,))
+    return {'runs': len(runs), 'halts': dict(Counter(r['halt'] for r in runs if r.get('halt'))),
+            'rss_items_read': sum((r.get('collect') or {}).get('read', 0) for r in runs),
+            'skipped_no_receipt': sum((r.get('collect') or {}).get('skipped_no_receipt', 0) for r in runs),
+            'collect_errors': dict(Counter((r.get('collect') or {}).get('error') for r in runs
+                                           if (r.get('collect') or {}).get('error'))),
+            'gets': len(gets), 'gets_failed': sum(g['status'] != 200 for g in gets),
+            'gets_by_purpose': dict(Counter(g['purpose'] for g in gets)),
+            'calls': dict(Counter(f"{c['model']}:{c['state']}:{c['reason']}" for c in calls)),
+            'http_429': sum(c['http_status'] == 429 for c in calls)}
 
 
 def set_stop(store, reason, now, clear=False):
@@ -1074,6 +1172,8 @@ def main(argv=None):
     run.add_argument('--key-file')
     run.add_argument('--max-items', type=int, default=15)
     run.add_argument('--max-gets', type=int, default=60)
+    run.add_argument('--input-chars', type=int, help=f'front part limit (default {DEFAULT_INPUT_CHARS:,} or '
+                                                    f'{INPUT_CHARS_ENV})')
     report = commands.add_parser('report', help='comparison report against a v1 database copy (read only)')
     report.add_argument('--v1-copy', required=True)
     report.add_argument('--out', required=True)
@@ -1088,6 +1188,8 @@ def main(argv=None):
     smoke.add_argument('--cases', type=int, default=SMOKE_MAX)
     smoke.add_argument('--key-source', choices=KEY_SOURCES, required=True)
     smoke.add_argument('--key-file')
+    smoke.add_argument('--input-chars', type=int)
+    parser.add_argument('--v1-root', help=f'checkout whose v1 list files are read (default {V1_ROOT_ENV} or this one)')
     args = parser.parse_args(argv)
     key = None
     try:
@@ -1109,7 +1211,8 @@ def main(argv=None):
             print(json.dumps(export_contract(store, Path(args.out), time.time()), ensure_ascii=False, indent=1))
             return 0
         pinned = pins()
-        rules = V1Rules()
+        rules = V1Rules(v1_root(args.v1_root))
+        chars = input_limit(args.input_chars)
         if args.command == 'smoke':
             if not 1 <= args.cases <= SMOKE_MAX:
                 raise ValueError('smoke is limited to 5 cases')
@@ -1117,7 +1220,7 @@ def main(argv=None):
             smoke_items(store, args.cases, time.time(), rules)
             caps = {FLASH: args.cases, DECISION: args.cases}
             out = run_once(store, rules=rules, pinned=pinned, transport=_transport_for(key), max_items=args.cases,
-                           run_caps=caps, mode='smoke')
+                           run_caps=caps, mode='smoke', input_chars=chars)
         else:
             if args.dry_run and args.live:
                 raise ValueError('--dry-run excludes --live')
@@ -1137,7 +1240,7 @@ def main(argv=None):
             out = run_once(store, rules=rules, pinned=pinned, rss=readers.get('rss'), live=args.live,
                            reader=readers.get('reader'), family_reader=readers.get('family_reader'),
                            list_reader=readers.get('list_reader'), transport=transport, max_items=args.max_items,
-                           mode='live' if args.live else 'dry-run' if args.dry_run else 'replay')
+                           mode='live' if args.live else 'dry-run' if args.dry_run else 'replay', input_chars=chars)
         text = json.dumps(out, ensure_ascii=False, indent=1)
         print(text.replace(key, '[REDACTED]') if key else text)
         return 0 if 'halt' not in out or out['halt'] in ('run_cap', 'daily_cap', 'paused') else 3
