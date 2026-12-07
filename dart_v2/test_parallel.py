@@ -390,6 +390,51 @@ class CollectionTest(Base):
         saturday = datetime(2026, 12, 5, 10, 40, tzinfo=timezone.utc).timestamp()
         self.assertEqual(pl.days_to_recover(self.store, saturday), [])
 
+    LISTING = {'day': '2026-12-04', 'total': 1, 'pages': 1, 'requests': 1, 'rows': [
+        {'receipt': '20261204000199', 'time': '11:00', 'market': '유', 'company': 'BNK금융지주',
+         'title': '단일판매ㆍ공급계약체결', 'filer': 'BNK금융지주', 'date': '2026.12.04'}]}
+
+    def open_gap(self, at):
+        self.store.rows("INSERT INTO gaps (detected_at, day, reason) VALUES (?, '2026-12-04', 'test')", (at,))
+
+    def test_a_new_gap_on_a_day_already_recovered_is_recovered_again(self):
+        afternoon = datetime(2026, 12, 4, 7, 40, tzinfo=timezone.utc).timestamp()   # 16:40 KST
+        self.open_gap(afternoon)
+        self.assertEqual(pl.recover_day(self.store, '2026-12-04', lambda d: self.LISTING, afternoon)['state'], 'done')
+        later = afternoon + 70 * 60   # 17:50 KST, second gap on the same day
+        self.assertEqual(pl.days_to_recover(self.store, later), [])
+        self.open_gap(later)
+        self.assertEqual(pl.days_to_recover(self.store, later), ['2026-12-04'])
+        pl.recover_day(self.store, '2026-12-04', lambda d: self.LISTING, later)
+        self.assertEqual(self.store.rows('SELECT COUNT(*) AS n FROM gaps WHERE recovered_at IS NULL')[0]['n'], 0)
+        self.assertEqual(pl.days_to_recover(self.store, later), [])
+
+    def test_whole_day_check_still_runs_after_an_earlier_gap_recovery(self):
+        afternoon = datetime(2026, 12, 4, 7, 40, tzinfo=timezone.utc).timestamp()
+        self.open_gap(afternoon)
+        pl.recover_day(self.store, '2026-12-04', lambda d: self.LISTING, afternoon)
+        self.assertEqual(self.store.rows('SELECT COUNT(*) AS n FROM day_checks')[0]['n'], 0)
+        evening = datetime(2026, 12, 4, 10, 30, tzinfo=timezone.utc).timestamp()   # 19:30 KST
+        self.assertEqual(pl.days_to_recover(self.store, evening), ['2026-12-04'])
+
+    def test_whole_day_check_runs_once_per_day(self):
+        evening = datetime(2026, 12, 4, 10, 30, tzinfo=timezone.utc).timestamp()
+        pl.recover_day(self.store, '2026-12-04', lambda d: self.LISTING, evening)
+        self.assertEqual(self.store.rows('SELECT day FROM day_checks'), [{'day': '2026-12-04'}])
+        for minutes in (10, 20):
+            self.assertEqual(pl.days_to_recover(self.store, evening + minutes * 60), [])
+        next_evening = evening + 24 * 3600   # Saturday: no check
+        self.assertEqual(pl.days_to_recover(self.store, next_evening), [])
+
+    def test_a_late_recovery_of_a_past_day_counts_as_its_whole_day_check(self):
+        afternoon = datetime(2026, 12, 4, 8, 50, tzinfo=timezone.utc).timestamp()   # 17:50 KST, left open
+        self.open_gap(afternoon)
+        night = datetime(2026, 12, 4, 15, 0, tzinfo=timezone.utc).timestamp()   # 00:00 KST next day
+        self.assertEqual(pl.days_to_recover(self.store, night), ['2026-12-04'])
+        pl.recover_day(self.store, '2026-12-04', lambda d: self.LISTING, night)
+        self.assertEqual(self.store.rows('SELECT day FROM day_checks'), [{'day': '2026-12-04'}])
+        self.assertEqual(pl.days_to_recover(self.store, night), [])
+
     def test_failed_recovery_is_recorded_and_retried_later(self):
         def broken(day):
             raise vt.ReadError('http_500')
