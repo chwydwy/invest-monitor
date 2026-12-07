@@ -68,6 +68,59 @@ class ViewerTest(unittest.TestCase):
         self.assertEqual(len(doc['family_evidence']['html_sha256']), 64)
         self.assertNotIn('html', doc)
 
+    @staticmethod
+    def long_document(parts=12, lines=120):
+        """A cover plus `parts` parts of about 6,000 characters each, with a long clause and a contact line."""
+        nodes = [('주요사항보고서 / 거래소 신고의무 사항', COVER)]
+        for k in range(1, parts + 1):
+            body = [f'<p>{k}. 구역 제목</p>']
+            body += [f'<p>{k}-{n} 문장 {"가나다라" * 10} 금액 {k * 1000 + n:,}원</p>' for n in range(lines)]
+            body += [f'<p>{"긴조항" * 400}</p>', '<p>담당자 (전 화) 02-000-0000</p>']
+            nodes.append((f'{k}. 구역 제목', ''.join(body)))
+        script = ''.join(
+            f'var node{i} = {{}}; node{i}[\'text\'] = "{t}"; node{i}[\'rcpNo\'] = "{R}"; node{i}[\'dcmNo\'] = "1";'
+            f' node{i}[\'eleId\'] = "{i}"; node{i}[\'offset\'] = "{i}"; node{i}[\'length\'] = "1";'
+            f' node{i}[\'dtd\'] = "dart4.xsd";\n' for i, (t, _) in enumerate(nodes))
+        pages = {vt.main_url(R): f'<script>{script}</script>'}
+        for (_, url), (_, html) in zip(vt.document_parts(pages[vt.main_url(R)], R), nodes):
+            pages[url] = html
+        return pages
+
+    def test_front_part_read_alone_cuts_to_the_same_text_as_the_whole_document(self):
+        from .parallel import cut_input
+        pages = self.long_document()
+        for limit in (30_000, 20_000, 7_000, 1_000):
+            whole_gets, part_gets = [], []
+            whole = vt.read_document(R, lambda u: (whole_gets.append(u), (200, pages[u].encode(), 'utf-8'))[1])
+            front = vt.read_document(R, lambda u: (part_gets.append(u), (200, pages[u].encode(), 'utf-8'))[1],
+                                     stop_after=limit)
+            self.assertTrue(whole['complete'])
+            self.assertFalse(front['complete'])
+            self.assertLess(len(part_gets), len(whole_gets))
+            self.assertTrue(whole['input'].startswith(front['input'][:limit + 1]))
+            self.assertEqual(cut_input(front['input'], limit), cut_input(whole['input'], limit))
+            self.assertGreater(len(front['input']), limit)
+            self.assertEqual((front['parts_total'], whole['parts_read']), (13, 13))
+        # A body shorter than the limit is read whole and comes out the same as before.
+        short = vt.read_document(R, lambda u: (200, pages[u].encode(), 'utf-8'), stop_after=400_000)
+        self.assertTrue(short['complete'])
+        self.assertEqual(short['input'], vt.read_document(R, lambda u: (200, pages[u].encode(), 'utf-8'))['input'])
+
+    def test_a_document_needing_more_than_its_request_limit_is_too_large(self):
+        pages = self.long_document()
+        gets = []
+
+        def get(url):
+            gets.append(url)
+            return 200, pages[url].encode(), 'utf-8'
+        with self.assertRaises(vt.ReadError) as raised:
+            vt.read_document(R, get, stop_after=400_000, max_gets=5)
+        self.assertEqual((raised.exception.reason, len(gets)), ('body_too_large', 5))
+        gets.clear()
+        doc = vt.read_document(R, get, stop_after=7_000, max_gets=5)   # the front part fits within the limit
+        self.assertFalse(doc['complete'])
+        self.assertLessEqual(len(gets), 5)
+
     def test_errors(self):
         with self.assertRaises(vt.ReadError) as raised:
             vt.read_document(R, lambda url: (404, b'', None))
