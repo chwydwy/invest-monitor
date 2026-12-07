@@ -30,7 +30,7 @@ from http.client import HTTPException
 from pathlib import Path
 from tempfile import gettempdir
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfoNotFoundError
@@ -76,11 +76,12 @@ SUMMARY_TOKENS = 2048
 LONG_INPUT = FLASH_LIMITS.tpm // 2           # estimated input over half the TPM -> review (input_over_tpm)
 # DART-011C: a body longer than this is cut at a line boundary and only the front part is summarized.
 # A setting (CLI --input-chars or DART_V2_INPUT_CHARS), not a pinned value; every run records the value it used.
-DEFAULT_INPUT_CHARS = 40_000
+DEFAULT_INPUT_CHARS = 30_000   # DART-011H: was 40,000
 INPUT_CHARS_ENV = 'DART_V2_INPUT_CHARS'
 CARRY_SECONDS = 24 * 3600
 STAGE_ATTEMPTS = 2                            # transient provider failures per stage before review
 BODY_ATTEMPTS = 3
+DOC_GETS = 20   # requests one document may use in one run (main page included); more is body_too_large
 GET_INTERVAL = 2.5
 STOP_REASONS = {'authentication', 'permission', 'model_or_endpoint_unavailable', 'request_or_configuration',
                 'unexpected_service_tier', 'output_tokens', 'invalid_transport_response'}
@@ -314,11 +315,16 @@ class Store:
             os.chmod(self.path.parent, 0o700)
         with self.db() as db:
             db.executescript(SCHEMA)
-            columns = {r[1] for r in db.execute('PRAGMA table_info(summaries)')}
-            for name, kind in (('input_chars', 'INTEGER'), ('sent_chars', 'INTEGER'), ('input_limit', 'INTEGER'),
-                               ('cut', 'TEXT')):
-                if name not in columns:   # databases made by DART-011B
-                    db.execute(f'ALTER TABLE summaries ADD COLUMN {name} {kind}')
+            added = {'summaries': (('input_chars', 'INTEGER'), ('sent_chars', 'INTEGER'),   # DART-011C
+                                   ('input_limit', 'INTEGER'), ('cut', 'TEXT'),
+                                   ('input_complete', 'INTEGER')),                          # DART-011H
+                     'bodies': (('complete', 'INTEGER'),),                                  # DART-011H
+                     'gets': (('location', 'TEXT'),)}                                       # DART-011H
+            for table, wanted in added.items():
+                columns = {r[1] for r in db.execute(f'PRAGMA table_info({table})')}
+                for name, kind in wanted:
+                    if name not in columns:   # databases made before the column existed
+                        db.execute(f'ALTER TABLE {table} ADD COLUMN {name} {kind}')
 
     @contextmanager
     def db(self):
@@ -630,6 +636,13 @@ def read_body(store, rules, reader, family_reader, item, now, pinned):
     try:
         doc = reader(receipt)
     except vt.ReadError as exc:
+        if exc.reason == 'request_cap':   # this run's request cap: nothing was tried for it, so no attempt is used
+            with store.db() as db:
+                db.execute('UPDATE items SET reason=?, updated=? WHERE receipt=?', (exc.reason, now, receipt))
+            return 'body_deferred'
+        if exc.reason == 'body_too_large':   # needs more requests than one document may use: review, not exclude
+            grade_review(store, receipt, 'body_too_large', now, pinned)
+            return 'body_too_large'
         with store.db() as db:
             db.execute('UPDATE items SET body_attempts=body_attempts+1, reason=?, updated=? WHERE receipt=?',
                        (exc.reason, now, receipt))
@@ -639,9 +652,10 @@ def read_body(store, rules, reader, family_reader, item, now, pinned):
         return 'body_retry'
     text = doc['input']
     with store.db() as db:
-        db.execute('INSERT OR REPLACE INTO bodies VALUES (?,?,?,?,?,?,?,?)',
+        db.execute('''INSERT OR REPLACE INTO bodies (receipt, input, input_sha256, chars, sources, omitted, scope,
+            read_at, complete) VALUES (?,?,?,?,?,?,?,?,?)''',
                    (receipt, text, digest(text), len(text), json.dumps(doc['sources']),
-                    json.dumps(doc['omitted']), doc['scope'], now))
+                    json.dumps(doc['omitted']), doc['scope'], now, int(doc.get('complete', True))))
     title = rules.judge(item['title'], item['creator'])['title']
     decision = rules.subsidiary(title, text, item['company'] or '')
     if decision['exclude']:
@@ -677,7 +691,7 @@ def case_of(store, item):
     parts = re.split(r'\s+[-–—]\s+', title, maxsplit=1)
     return {'receipt': item['receipt'], 'company': item['company'] or parts[0],
             'title': parts[1] if len(parts) == 2 else title, 'input': body['input'],
-            'input_sha256': body['input_sha256']}
+            'input_sha256': body['input_sha256'], 'complete': body['complete'] != 0}
 
 
 # --- calls ---
@@ -831,7 +845,7 @@ def _transient(store, item, model, now, pinned):
 
 
 def input_limit(value=None, environ=None):
-    """The front-part limit in characters: explicit value, else the environment, else 40,000."""
+    """The front-part limit in characters: explicit value, else the environment, else 30,000."""
     environ = os.environ if environ is None else environ
     raw = value if value is not None else environ.get(INPUT_CHARS_ENV) or DEFAULT_INPUT_CHARS
     limit = int(raw)
@@ -867,14 +881,16 @@ def summarize_item(store, transport, item, env, pinned):
     limit = env.get('input_chars') or DEFAULT_INPUT_CHARS
     sent, cut = cut_input(full['input'], limit)
     case = dict(full, input=sent)
-    sizes = {'input_chars': len(full['input']), 'sent_chars': len(sent), 'input_limit': limit, 'cut': cut}
+    # input_chars: characters read; input_complete 0 means the rest of the document was not read (length unknown)
+    sizes = {'input_chars': len(full['input']), 'sent_chars': len(sent), 'input_limit': limit, 'cut': cut,
+             'input_complete': int(full.get('complete', True))}
     call = flash_call(prompt_for(case), max_output_tokens=SUMMARY_TOKENS)
     now = env['clock']()
     if call.estimated_input > LONG_INPUT:
         with store.db() as db:
             db.execute('''INSERT OR REPLACE INTO summaries (receipt, state, reason, request_sha256, input_chars,
-                sent_chars, input_limit, cut) VALUES (:receipt, 'skipped', 'input_over_tpm', :request, :input_chars,
-                :sent_chars, :input_limit, :cut)''', dict(sizes, receipt=item['receipt'],
+                sent_chars, input_limit, cut, input_complete) VALUES (:receipt, 'skipped', 'input_over_tpm', :request,
+                :input_chars, :sent_chars, :input_limit, :cut, :input_complete)''', dict(sizes, receipt=item['receipt'],
                                                           request=hashlib.sha256(call.body).hexdigest()))
         grade_review(store, item['receipt'], 'input_over_tpm', now, pinned)
         return 'input_over_tpm'
@@ -895,11 +911,12 @@ def summarize_item(store, transport, item, env, pinned):
         counts, flags = traced['counts'], candidate_flags(case, output)
         numbers = candidate_numbers(case, output)
     with store.db() as db:
-        db.execute('INSERT OR REPLACE INTO summaries VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+        db.execute('INSERT OR REPLACE INTO summaries VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                    (item['receipt'], state, reason, output, digest(output) if output else None,
                     hashlib.sha256(call.body).hexdigest(), result.finish_reason, tier, json.dumps(actual),
                     json.dumps(counts), json.dumps(flags), json.dumps(numbers, ensure_ascii=False),
-                    sizes['input_chars'], sizes['sent_chars'], sizes['input_limit'], sizes['cut']))
+                    sizes['input_chars'], sizes['sent_chars'], sizes['input_limit'], sizes['cut'],
+                    sizes['input_complete']))
         if state == 'summarized':
             db.execute("UPDATE items SET state='decision', updated=? WHERE receipt=?", (now, item['receipt']))
     if state != 'summarized':
@@ -1032,6 +1049,14 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def redirect_path(location):
+    """Where a redirect pointed: host and path only (no query or fragment), or None."""
+    if not location:
+        return None
+    parts = urlsplit(location)
+    return (parts.netloc + parts.path) or None
+
+
 class Http:
     """Read-only GET/POST to the public DART site with an interval and a per-run request cap; every request logged."""
 
@@ -1051,17 +1076,19 @@ class Http:
         self.last = self.clock()
         request = Request(url, data=None if data is None else urlencode(data).encode('utf-8'),
                           headers={'User-Agent': USER_AGENT})
-        status, raw, charset = None, b'', None
+        status, raw, charset, location = None, b'', None, None
         try:
             with self.opener.open(request, timeout=30) as reply:
                 status, raw, charset = reply.status, reply.read(), reply.headers.get_content_charset()
         except HTTPError as exc:
             status = exc.code
+            if 300 <= status < 400:
+                location = redirect_path(exc.headers.get('Location') if exc.headers else None)
         except (URLError, OSError, HTTPException):
             status = None
         with self.store.db() as db:
-            db.execute('INSERT INTO gets (at, method, url, status, bytes, purpose) VALUES (?,?,?,?,?,?)',
-                       (self.last, 'POST' if data else 'GET', url, status, len(raw), purpose))
+            db.execute('INSERT INTO gets (at, method, url, status, bytes, purpose, location) VALUES (?,?,?,?,?,?,?)',
+                       (self.last, 'POST' if data else 'GET', url, status, len(raw), purpose, location))
         if status is None:
             raise vt.ReadError('network_error')
         return status, raw, charset
@@ -1073,8 +1100,10 @@ class Http:
         return self._open(url, form, purpose)
 
 
-def live_readers(http):
-    return {'rss': lambda: _rss(http), 'reader': lambda r: vt.read_document(r, http.get),
+def live_readers(http, input_chars=DEFAULT_INPUT_CHARS):
+    """Live readers; a body stops after the front part it needs and may use at most DOC_GETS requests."""
+    return {'rss': lambda: _rss(http),
+            'reader': lambda r: vt.read_document(r, http.get, stop_after=input_chars, max_gets=DOC_GETS),
             'family_reader': lambda r: vt.read_family(r, http.get),
             'list_reader': lambda day: vt.read_daily_list(day, lambda u: http.get(u, 'list'), http.post)}
 
@@ -1160,7 +1189,8 @@ def smoke_items(store, count, now, rules):
                      pub=c['date'], now=now)
             db.execute('''UPDATE items SET state='summary', company=?, types=?, is_correction=0, groups='[]', market=0
                 WHERE receipt=? AND state='new' ''', (c['company'], json.dumps(classify_type(title)), c['receipt']))
-            db.execute('INSERT OR IGNORE INTO bodies VALUES (?,?,?,?,?,?,?,?)',
+            db.execute('''INSERT OR IGNORE INTO bodies (receipt, input, input_sha256, chars, sources, omitted,
+                scope, read_at, complete) VALUES (?,?,?,?,?,?,?,?,1)''',
                        (c['receipt'], c['input'], c['input_sha256'], len(c['input']), json.dumps(c['sources']), '[]',
                         c.get('scope'), now))
     return [c['receipt'] for c in picked]
@@ -1239,7 +1269,7 @@ def main(argv=None):
                 raise ValueError('--dry-run excludes --live')
             readers = {}
             if args.live:
-                readers = live_readers(Http(store, max_requests=args.max_gets))
+                readers = live_readers(Http(store, max_requests=args.max_gets), chars)
             elif args.rss:
                 readers = {'rss': Path(args.rss).read_bytes()}
                 if args.bodies:
