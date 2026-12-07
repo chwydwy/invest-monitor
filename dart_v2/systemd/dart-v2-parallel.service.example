@@ -5,8 +5,9 @@
 Description=invest-monitor v2 DART parallel run (stores results only, sends nothing)
 After=network-online.target
 Wants=network-online.target
-StartLimitIntervalSec=3600
-StartLimitBurst=3
+# No start limit: systemd counts timer starts too, so a burst limit refused most 10-minute runs (DART-011E).
+# Failed runs are still spaced by RestartSec=300 and exits 2/3 are never retried.
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
