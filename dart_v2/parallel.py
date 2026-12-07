@@ -126,6 +126,7 @@ CREATE TABLE IF NOT EXISTS gaps (
 CREATE TABLE IF NOT EXISTS recoveries (
     day TEXT PRIMARY KEY, at REAL NOT NULL, total INTEGER, pages INTEGER, requests INTEGER, added INTEGER,
     state TEXT NOT NULL, reason TEXT);
+CREATE TABLE IF NOT EXISTS day_checks (day TEXT PRIMARY KEY, at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS earnings_queue (receipt TEXT PRIMARY KEY REFERENCES items(receipt), info TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS runs (
@@ -547,17 +548,29 @@ def recover_day(store, day, read_list, now):
                    (day, now, listing['total'], listing['pages'], listing['requests'], added, 'done', None))
         db.execute('UPDATE gaps SET recovered_at=?, recovered_count=?, list_total=? WHERE day=? AND recovered_at IS NULL',
                    (now, added, listing['total'], day))
+        if now >= day_check_due(day):   # read late enough to stand for the whole-day check of that day
+            db.execute('INSERT OR IGNORE INTO day_checks VALUES (?,?)', (day, now))
     return {'day': day, 'state': 'done', 'total': listing['total'], 'requests': listing['requests'], 'added': added}
 
 
+def day_check_due(day, after_hour=19.5):
+    """Epoch time of 19:30 KST on `day`: a daily-list read from then on counts as that day's whole-day check."""
+    start = datetime.fromisoformat(day).replace(tzinfo=KST)
+    return (start + timedelta(hours=after_hour)).timestamp()
+
+
 def days_to_recover(store, now, after_hour=19.5):
-    """Days with an open gap, plus today once after 19:30 KST (a whole-day check covers downtime too)."""
-    done = {r['day'] for r in store.rows("SELECT day FROM recoveries WHERE state='done'")}
+    """Days with an open gap (even if already recovered once that day), plus today once after 19:30 KST.
+
+    The whole-day check is recorded on its own (`day_checks`), so an earlier gap recovery on the same day does
+    not stand in for it, and it runs at most once per day."""
     days = {r['day'] for r in store.rows('SELECT day FROM gaps WHERE recovered_at IS NULL')}
+    checked = {r['day'] for r in store.rows('SELECT day FROM day_checks')}
     local = datetime.fromtimestamp(now, KST)
-    if local.weekday() < 5 and local.hour + local.minute / 60 >= after_hour:
-        days.add(local.date().isoformat())
-    return sorted(d for d in days if d not in done)
+    today = local.date().isoformat()
+    if local.weekday() < 5 and local.hour + local.minute / 60 >= after_hour and today not in checked:
+        days.add(today)
+    return sorted(days)
 
 
 # --- per-item steps ---
