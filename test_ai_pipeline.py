@@ -120,17 +120,17 @@ class PipelineTest(unittest.TestCase):
 
     def test_full_universe_restart_inactive_and_cycle(self):
         companies = universe()
-        self.assertEqual(len(companies), 349)
+        self.assertEqual(len(companies), 372)   # BL 363 + JM 9 (2026-12-08 list replacement)
         scanner = Scanner(self.q, companies, '2026-11-23T00:00:00+00:00')
         fetch = lambda code, page: ([], True)
         self.assertEqual(scanner.step(fetch, active=False), 'inactive')
-        for _ in range(349):
+        for _ in range(len(companies)):
             self.assertEqual(scanner.step(fetch), 'success')
             self.now += 45
             scanner = Scanner(Queue(self.path, lambda: self.now), companies,
                               '2026-11-23T00:00:00+00:00')
         self.assertEqual(self.q.get('cursor'), 0)
-        self.assertGreaterEqual(self.q.get('cycle_seconds'), 348 * 45)
+        self.assertGreaterEqual(self.q.get('cycle_seconds'), (len(companies) - 1) * 45)
 
     def test_pagination_failure_gap_and_checkpoint(self):
         scanner = Scanner(self.q, universe()[:2], '2026-11-23T00:00:00+00:00', pages=2)

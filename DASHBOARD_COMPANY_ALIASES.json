@@ -10,7 +10,6 @@
     {"name": "케이씨씨", "stock_code": "002380", "legal_name": "주식회사 케이씨씨", "aliases": ["KCC"], "source": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13"},
     {"name": "케이티앤지", "stock_code": "033780", "legal_name": "주식회사 케이티앤지", "aliases": ["KT&G"], "source": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13"},
     {"name": "티케이지휴켐스", "stock_code": "069260", "legal_name": "티케이지휴켐스 주식회사", "aliases": ["TKG휴켐스"], "source": "https://kind.krx.co.kr/external/2026/04/02/000633/20260402001442/11011.htm"},
-    {"name": "KG모빌리티플랫폼", "stock_code": "381970", "legal_name": "케이지모빌리티플랫폼 주식회사", "aliases": ["케이카", "KG Mobility Platform", "케이지모빌리티플랫폼"], "source": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13"},
     {"name": "트리니티항공", "stock_code": "091810", "legal_name": "주식회사 트리니티항공", "aliases": ["티웨이항공"], "source": "https://kind.krx.co.kr/external/2026/04/13/000292/20260413000856/68155.htm"}
   ]
 }

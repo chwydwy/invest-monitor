@@ -19,3 +19,14 @@
 - 레인보우로보틱스, 삼성에피스홀딩스, 현대그린푸드를 JM에서 BL로 이동했다. 기존 섹터와 뉴스 여부는 유지했다. 과거 JM 소속은 대시보드 행의 `former_source_groups`에 남겼다.
 - 이수화학(005950)을 JM에 추가하고 섹터를 화학으로 확정했다. [KRX 공시](https://kind.krx.co.kr/external/2026/06/02/000665/20260602001556/00636.htm)로 이름·상장 종목코드를 확인했다.
 - 변경 전 BL 340/JM 8/합집합 348, 변경 후 BL 343/JM 6/합집합 349. ChemHold·뉴스는 각 35개로 유지한다.
+
+## 2026-12-08 BL 교체 (BuyingListReport_20261207 기준)
+
+- 기준: 사용자 제공 `BuyingListReport_20261207.xlsx`(371개, 섹터 = should-be). 변경 전 BL 343 / JM 6 / 합계 349, 변경 후 BL 363 / JM 9 / 합계 372. 섹터 29개.
+- BL 제외 7개(완전 삭제): 헥토파이낸셜, 씨에스베어링, 스카이라이프, KG모빌리티플랫폼, 대한제당, 화신, 바디텍메드.
+- BL → JM 이동 3개: 와이지엔터테인먼트, 가온칩스, 펄어비스(`former_source_groups`에 BAMK_BL 기록).
+- BL 신규 30개: 우선주 8개(삼성전자우, 삼성화재우, 현대차우, 현대차2우B, 아모레퍼시픽우, LG생활건강우, LG화학우, S-Oil우)는 사용자 지시로 제외했다. 신규 행은 `dart_corp_code` null, 뉴스·ChemHold 아님.
+- 섹터: 엑셀 값을 따른다. 엑셀의 `통신서비스`는 사용자 지시로 `통신`으로 쓴다. 섹터 어휘에 `2차전지`, `디스플레이`를 추가했다(27 → 29). 엑셀 기준으로 섹터가 바뀐 BL 기업은 73개(통신서비스 표기 3개 제외), `review_required`는 해소 처리했다.
+- 수정 파일: `dart_monitor/companies_BAMK_BL.txt`, `dart_monitor/companies_JM.txt`, `DASHBOARD_COMPANIES.json`, `DASHBOARD_SECTOR_DRAFT.json`. 별칭 파일·ChemHold·뉴스 목록·종목 가격 매핑은 바꾸지 않았다. 신규 30개의 `mapping_price.json` 등록은 별도 확인이 필요하다.
+- 대시보드(MarketResearchHub)의 `scripts/import-monitor-catalog.py`는 349/343/6/27 고정 검사가 있어 다시 가져오기 전에 값을 고쳐야 한다. 커밋·push·Pi 적용·전송은 하지 않았다.
+- 후속 정리: 삭제한 KG모빌리티플랫폼(381970)의 별칭 항목(케이카 등)을 `DASHBOARD_COMPANY_ALIASES.json`에서 제거하고 `test_disclosure_targets.py`의 케이카 별칭 검사를 뺐다. 이 변경을 검증하는 `test_bl_replacement_20261208`을 추가했다. 두 JSON의 기업 순서는 txt 목록(BL 다음 JM)과 같다.

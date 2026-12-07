@@ -163,7 +163,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "음식료",
+      "sector": "기타소비재",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -317,7 +317,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "기타소비재",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -395,7 +395,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "유통",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -414,7 +414,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "건설건자재",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -551,7 +551,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "조선",
+      "sector": "기계",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -832,45 +832,6 @@
       ]
     },
     {
-      "name": "KG모빌리티플랫폼",
-      "stock_code": "381970",
-      "stock_code_sources": [
-        "KRX KIND official filing/list",
-        "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "유통",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ],
-      "legal_name": "케이지모빌리티플랫폼 주식회사",
-      "search_aliases": [
-        "케이카",
-        "KG Mobility Platform",
-        "케이지모빌리티플랫폼"
-      ],
-      "identity_source": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-      "source_names": [
-        "케이카"
-      ],
-      "former_source_groups": [
-        "BAMK_BL"
-      ],
-      "historical_source_names": [
-        "케이카"
-      ],
-      "listing_status": "listed_as_of_2026-11-22",
-      "former_listed_names": [
-        "케이카"
-      ]
-    },
-    {
       "name": "KPX케미칼",
       "stock_code": "025000",
       "stock_code_sources": [
@@ -1000,7 +961,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "IT하드웨어",
+      "sector": "디스플레이",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1057,7 +1018,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "IT하드웨어",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1173,7 +1134,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "항공우주방산",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1192,7 +1153,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "반도체",
+      "sector": "디스플레이",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1384,7 +1345,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "sector": "지주",
+      "sector": "화학",
       "universe_list": "BL",
       "chemhold_member": true,
       "telegram_disclosure_targets": [
@@ -1404,7 +1365,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "IT하드웨어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1443,7 +1404,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "통신",
+      "sector": "IT하드웨어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1463,7 +1424,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "sector": "에너지",
+      "sector": "화학",
       "universe_list": "BL",
       "chemhold_member": true,
       "telegram_disclosure_targets": [
@@ -1523,7 +1484,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1543,7 +1504,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "sector": "에너지",
+      "sector": "화학",
       "universe_list": "BL",
       "chemhold_member": true,
       "telegram_disclosure_targets": [
@@ -1622,7 +1583,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1641,7 +1602,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "에너지",
+      "sector": "기계",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1660,7 +1621,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "에너지",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1775,7 +1736,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "미디어",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1795,25 +1756,6 @@
       ],
       "news_monitored": false,
       "sector": "은행",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "가온칩스",
-      "stock_code": "399720",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "반도체",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1950,7 +1892,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "반도체",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -1969,7 +1911,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2007,7 +1949,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2026,7 +1968,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2045,7 +1987,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "건설건자재",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2064,7 +2006,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "음식료",
+      "sector": "헬스케어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2102,7 +2044,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "헬스케어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2201,7 +2143,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "IT하드웨어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2315,7 +2257,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "디스플레이",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2356,25 +2298,6 @@
       ],
       "news_monitored": false,
       "sector": "철강금속",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "대한제당",
-      "stock_code": "001790",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "음식료",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2431,7 +2354,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2450,7 +2373,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2469,7 +2392,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "디스플레이",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2507,7 +2430,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "조선",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2526,7 +2449,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "헬스케어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2566,7 +2489,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "음식료",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2663,7 +2586,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "반도체",
+      "sector": "IT하드웨어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2682,7 +2605,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "에너지",
+      "sector": "기계",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2761,7 +2684,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "자동차",
+      "sector": "서비스엔터",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -2799,7 +2722,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3023,25 +2946,6 @@
       ]
     },
     {
-      "name": "바디텍메드",
-      "stock_code": "206640",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "헬스케어",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "바텍",
       "stock_code": "043150",
       "stock_code_sources": [
@@ -3110,7 +3014,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "헬스케어",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3148,7 +3052,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "IT하드웨어",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3262,7 +3166,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "IT하드웨어",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3553,7 +3457,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "조선",
+      "sector": "기계",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3591,7 +3495,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "철강금속",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3629,26 +3533,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "스카이라이프",
-      "stock_code": "053210",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "미디어",
+      "sector": "반도체",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3686,7 +3571,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3724,7 +3609,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "유통",
+      "sector": "기타소비재",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -3808,25 +3693,6 @@
       ]
     },
     {
-      "name": "씨에스베어링",
-      "stock_code": "297090",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "기계",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "씨에스윈드",
       "stock_code": "112610",
       "stock_code_sources": [
@@ -3838,7 +3704,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "에너지",
+      "sector": "기계",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4030,7 +3896,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "기계",
+      "sector": "디스플레이",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4163,7 +4029,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4182,7 +4048,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4201,7 +4067,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4220,7 +4086,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4337,7 +4203,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "음식료",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4402,25 +4268,6 @@
       ]
     },
     {
-      "name": "와이지엔터테인먼트",
-      "stock_code": "122870",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "미디어",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "우리금융지주",
       "stock_code": "316140",
       "stock_code_sources": [
@@ -4470,7 +4317,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "반도체",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4586,7 +4433,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "IT하드웨어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4776,7 +4623,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "헬스케어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4852,7 +4699,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4890,7 +4737,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -4943,7 +4790,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "기타소비재",
+      "sector": "음식료",
       "display_name": "케이티앤지",
       "search_aliases": [
         "KT&G"
@@ -5053,7 +4900,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -5132,7 +4979,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "음식료",
+      "sector": "헬스케어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -5151,7 +4998,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "기타소비재",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -5208,7 +5055,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "서비스엔터",
+      "sector": "IT서비스",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -5265,7 +5112,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "철강금속",
+      "sector": "기계",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -5481,7 +5328,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "기계",
+      "sector": "IT하드웨어",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -5501,25 +5348,6 @@
       ],
       "news_monitored": false,
       "sector": "운송",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "펄어비스",
-      "stock_code": "263750",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "서비스엔터",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -5576,7 +5404,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "2차전지",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -5824,7 +5652,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "sector": "에너지",
+      "sector": "화학",
       "universe_list": "BL",
       "chemhold_member": true,
       "telegram_disclosure_targets": [
@@ -5844,7 +5672,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "자동차",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -6072,7 +5900,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "화학",
+      "sector": "반도체",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -6167,7 +5995,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "지주",
+      "sector": "건설건자재",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -6369,25 +6197,6 @@
       ]
     },
     {
-      "name": "헥토파이낸셜",
-      "stock_code": "234340",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "IT서비스",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "현대건설",
       "stock_code": "000720",
       "stock_code_sources": [
@@ -6418,7 +6227,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "음식료",
+      "sector": "기타소비재",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -6593,7 +6402,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "sector": "지주",
+      "sector": "기타소비재",
       "universe_list": "BL",
       "chemhold_member": true,
       "telegram_disclosure_targets": [
@@ -6659,25 +6468,6 @@
       ]
     },
     {
-      "name": "화신",
-      "stock_code": "010690",
-      "stock_code_sources": [
-        "news_monitor/mapping_news.json",
-        "stock_monitor/mapping_price.json"
-      ],
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "sector": "자동차",
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "효성",
       "stock_code": "004800",
       "stock_code_sources": [
@@ -6710,7 +6500,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "sector": "IT서비스",
+      "sector": "유통",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -6770,6 +6560,546 @@
       ],
       "news_monitored": false,
       "sector": "헬스케어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "감성코퍼레이션",
+      "stock_code": "036620",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "IT서비스",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "LS머트리얼즈",
+      "stock_code": "417200",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "IT하드웨어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "쏠리드",
+      "stock_code": "050890",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "IT하드웨어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "RF머트리얼즈",
+      "stock_code": "327260",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "IT하드웨어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "동부건설",
+      "stock_code": "005960",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "건설건자재",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "대한전선",
+      "stock_code": "001440",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "기계",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "태광산업",
+      "stock_code": "003240",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "기타소비재",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "롯데관광개발",
+      "stock_code": "032350",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "미디어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "로보티즈",
+      "stock_code": "108490",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "브이엠",
+      "stock_code": "089970",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "기가비스",
+      "stock_code": "420770",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "샘씨엔에스",
+      "stock_code": "252990",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "세미파이브",
+      "stock_code": "490470",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "네패스",
+      "stock_code": "033640",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "씨엠티엑스",
+      "stock_code": "388210",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "넥스틴",
+      "stock_code": "348210",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "삼양엔씨켐",
+      "stock_code": "482630",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "케이뱅크",
+      "stock_code": "279570",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "은행",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "동서",
+      "stock_code": "026960",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "음식료",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "SNT홀딩스",
+      "stock_code": "036530",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "자동차",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "한화머시너리앤서비스홀딩스",
+      "stock_code": "0220W0",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "지주",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "풍산",
+      "stock_code": "103140",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "철강금속",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "에이치브이엠",
+      "stock_code": "295310",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "철강금속",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "제이에스링크",
+      "stock_code": "127120",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "철강금속",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "보로노이",
+      "stock_code": "310210",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "헬스케어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "알지노믹스",
+      "stock_code": "476830",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "헬스케어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "씨어스",
+      "stock_code": "458870",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "헬스케어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "덴티움",
+      "stock_code": "145720",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "헬스케어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "한스바이오메드",
+      "stock_code": "042520",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "헬스케어",
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "네오팜",
+      "stock_code": "092730",
+      "stock_code_sources": [
+        "사용자 제공 BuyingListReport_20261207.xlsx"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "sector": "화장품",
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -6892,6 +7222,72 @@
         "BL"
       ],
       "sector_confirmed_by_user": true
+    },
+    {
+      "name": "와이지엔터테인먼트",
+      "stock_code": "122870",
+      "stock_code_sources": [
+        "news_monitor/mapping_news.json",
+        "stock_monitor/mapping_price.json"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "JM"
+      ],
+      "news_monitored": false,
+      "sector": "미디어",
+      "universe_list": "JM",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ],
+      "former_source_groups": [
+        "BAMK_BL"
+      ]
+    },
+    {
+      "name": "가온칩스",
+      "stock_code": "399720",
+      "stock_code_sources": [
+        "news_monitor/mapping_news.json",
+        "stock_monitor/mapping_price.json"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "JM"
+      ],
+      "news_monitored": false,
+      "sector": "반도체",
+      "universe_list": "JM",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ],
+      "former_source_groups": [
+        "BAMK_BL"
+      ]
+    },
+    {
+      "name": "펄어비스",
+      "stock_code": "263750",
+      "stock_code_sources": [
+        "news_monitor/mapping_news.json",
+        "stock_monitor/mapping_price.json"
+      ],
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "JM"
+      ],
+      "news_monitored": false,
+      "sector": "서비스엔터",
+      "universe_list": "JM",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ],
+      "former_source_groups": [
+        "BAMK_BL"
+      ]
     }
   ],
   "news_only": [
@@ -6931,6 +7327,8 @@
     "기계",
     "항공우주방산",
     "종합상사",
-    "기타금융"
+    "기타금융",
+    "2차전지",
+    "디스플레이"
   ]
 }

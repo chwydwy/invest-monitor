@@ -75,7 +75,6 @@ class DisclosureTargetsTest(unittest.TestCase):
             ("KCC", "케이씨씨"),
             ("KT&G", "케이티앤지"),
             ("TKG휴켐스", "티케이지휴켐스"),
-            ("케이카", "KG모빌리티플랫폼"),
             ("티웨이항공", "트리니티항공"),
         ]
         for alias, representative in pairs:
@@ -112,6 +111,24 @@ class DisclosureTargetsTest(unittest.TestCase):
         catalog = json.loads((ROOT / "DASHBOARD_COMPANIES.json").read_text(encoding="utf-8"))
         row = next(row for row in catalog["companies"] if row["name"] == "이수화학")
         self.assertEqual((row["stock_code"], row["sector"], row["universe_list"], row["news_monitored"]), ("005950", "화학", "JM", False))
+
+    def test_bl_replacement_20261208(self):
+        catalog = json.loads((ROOT / "DASHBOARD_COMPANIES.json").read_text(encoding="utf-8"))
+        by_name = {row["name"]: row for row in catalog["companies"]}
+        self.assertEqual((len(self.bl), len(self.jm)), (363, 9))
+        for name in ("와이지엔터테인먼트", "가온칩스", "펄어비스"):
+            self.assertIn(name, self.jm)
+            self.assertNotIn(name, self.bl)
+        for name in ("헥토파이낸셜", "씨에스베어링", "스카이라이프", "KG모빌리티플랫폼", "대한제당", "화신", "바디텍메드"):
+            self.assertNotIn(name, self.bl + self.jm)
+        for name in ("삼성전자우", "삼성화재우", "현대차우", "현대차2우B", "아모레퍼시픽우", "LG생활건강우", "LG화학우", "S-Oil우"):
+            self.assertNotIn(name, self.bl + self.jm)
+        for name in ("풍산", "대한전선", "케이뱅크", "세미파이브"):
+            self.assertIn(name, self.bl)
+        self.assertEqual(by_name["LG에너지솔루션"]["sector"], "2차전지")
+        self.assertEqual(by_name["LG디스플레이"]["sector"], "디스플레이")
+        self.assertEqual(by_name["KT"]["sector"], "통신")
+        self.assertEqual(len(catalog["sector_vocabulary"]), 29)
 
 
 if __name__ == "__main__":

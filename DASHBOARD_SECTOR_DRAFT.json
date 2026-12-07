@@ -28,7 +28,9 @@
     "기계",
     "항공우주방산",
     "종합상사",
-    "기타금융"
+    "기타금융",
+    "2차전지",
+    "디스플레이"
   ],
   "basis_file": "DASHBOARD_COMPANIES.json",
   "industry_evidence_source": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -230,7 +232,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "음식료",
+      "proposed_sector": "기타소비재",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -456,12 +458,10 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: F&F 홀딩스"
-      ],
+      "proposed_sector": "기타소비재",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -572,7 +572,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "유통",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -600,7 +600,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "건설건자재",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -658,11 +658,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "건설건자재",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: IPARK현대산업개발"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -802,7 +800,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "조선",
+      "proposed_sector": "기계",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -1190,11 +1188,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "건설건자재",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 케이씨씨글라스"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -1208,51 +1204,6 @@
       "chemhold_member": false,
       "telegram_disclosure_targets": [
         "BL"
-      ]
-    },
-    {
-      "name": "KG모빌리티플랫폼",
-      "original_stock_code": "381970",
-      "verified_current_stock_code": "381970",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "유통",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND official filing/list",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "KG모빌리티플랫폼",
-        "stock_code": "381970"
-      },
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ],
-      "legal_name": "케이지모빌리티플랫폼 주식회사",
-      "search_aliases": [
-        "케이카",
-        "KG Mobility Platform",
-        "케이지모빌리티플랫폼"
-      ],
-      "identity_source": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-      "source_names": [
-        "케이카"
-      ],
-      "former_source_groups": [
-        "BAMK_BL"
-      ],
-      "historical_source_names": [
-        "케이카"
-      ],
-      "listing_status": "listed_as_of_2026-11-22",
-      "former_listed_names": [
-        "케이카"
       ]
     },
     {
@@ -1323,11 +1274,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "통신",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 케이티"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -1438,7 +1387,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "IT하드웨어",
+      "proposed_sector": "디스플레이",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -1522,7 +1471,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "IT하드웨어",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -1665,11 +1614,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "항공우주방산",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: LIG디펜스앤에어로스페이스"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -1694,7 +1641,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "항공우주방산",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -1722,7 +1669,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "반도체",
+      "proposed_sector": "디스플레이",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -1992,7 +1939,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "proposed_sector": "지주",
+      "proposed_sector": "화학",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2021,7 +1968,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "IT하드웨어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2078,7 +2025,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "통신",
+      "proposed_sector": "IT하드웨어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2107,7 +2054,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "proposed_sector": "에너지",
+      "proposed_sector": "화학",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2194,7 +2141,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2223,7 +2170,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "proposed_sector": "에너지",
+      "proposed_sector": "화학",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2281,11 +2228,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "헬스케어",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 에스케이바이오팜"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -2340,7 +2285,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2368,7 +2313,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "에너지",
+      "proposed_sector": "기계",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2396,7 +2341,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "에너지",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2565,7 +2510,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "미디어",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2604,34 +2549,6 @@
         "stock_code": "139130",
         "industry": "기타 금융업",
         "main_products": "지주회사"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "가온칩스",
-      "original_stock_code": "399720",
-      "verified_current_stock_code": "399720",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "반도체",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "가온칩스",
-        "stock_code": "399720",
-        "industry": "반도체 제조업",
-        "main_products": "설계 솔루션 및 주문형 반도체"
       },
       "alias_candidate": null,
       "universe_list": "BL",
@@ -2821,7 +2738,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "반도체",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2849,7 +2766,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2905,7 +2822,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2933,7 +2850,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2961,7 +2878,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "건설건자재",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -2989,7 +2906,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "음식료",
+      "proposed_sector": "헬스케어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3045,7 +2962,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "헬스케어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3189,7 +3106,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "IT하드웨어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3357,7 +3274,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "디스플레이",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3435,34 +3352,6 @@
       ]
     },
     {
-      "name": "대한제당",
-      "original_stock_code": "001790",
-      "verified_current_stock_code": "001790",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "음식료",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "대한제당",
-        "stock_code": "001790",
-        "industry": "곡물가공품, 전분 및 전분제품 제조업",
-        "main_products": "제당,가축용 배합사료,설탕,기능성감미료(자일로올리고당),외식산 제조,도소매/부동산 임대"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "대한조선",
       "original_stock_code": "439260",
       "verified_current_stock_code": "439260",
@@ -3527,7 +3416,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3555,7 +3444,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3583,7 +3472,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "디스플레이",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3639,7 +3528,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "조선",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3667,13 +3556,10 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "기존 종목코드의 KIND 현재 회사명이 동아제약으로 달라 실체 확인 필요",
-        "현재 KIND 회사명 표기가 다름: 동아제약"
-      ],
+      "proposed_sector": "헬스케어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -3728,7 +3614,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "음식료",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3787,11 +3673,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "기계",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "로봇 제조는 기계로 제안; 항공우주방산과 구분 필요"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -3872,7 +3756,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "반도체",
+      "proposed_sector": "IT하드웨어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -3900,7 +3784,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "에너지",
+      "proposed_sector": "기계",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -4010,7 +3894,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "자동차",
+      "proposed_sector": "서비스엔터",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -4066,7 +3950,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -4183,11 +4067,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "음식료",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 롯데칠성음료"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -4403,34 +4285,6 @@
       ]
     },
     {
-      "name": "바디텍메드",
-      "original_stock_code": "206640",
-      "verified_current_stock_code": "206640",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "헬스케어",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "바디텍메드",
-        "stock_code": "206640",
-        "industry": "의료용품 및 기타 의약 관련제품 제조업",
-        "main_products": "면역진단기기 및 카트리지"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "바텍",
       "original_stock_code": "043150",
       "verified_current_stock_code": "043150",
@@ -4523,12 +4377,10 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "헬스케어",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "의료 AI와 IT서비스 사이 선택 필요"
-      ],
+      "proposed_sector": "IT서비스",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -4581,7 +4433,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "IT하드웨어",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -4749,7 +4601,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "IT하드웨어",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -4945,11 +4797,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "반도체",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "반도체와 IT하드웨어 사업이 모두 커 대표 섹터 선택 확인"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -5059,11 +4909,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "보험",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 삼성화재해상보험"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -5172,7 +5020,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "조선",
+      "proposed_sector": "기계",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -5201,11 +5049,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "철강금속",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "철강 사업 중심이지만 지주회사 구조"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -5230,7 +5076,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "철강금속",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -5286,7 +5132,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "반도체",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -5297,36 +5143,6 @@
         "stock_code": "357780",
         "industry": "기타 화학제품 제조업",
         "main_products": "반도체 및 디스플레이 관련 화학재료 제조ㆍ판매 등"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "스카이라이프",
-      "original_stock_code": "053210",
-      "verified_current_stock_code": "053210",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "미디어",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 케이티스카이라이프"
-      ],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "케이티스카이라이프",
-        "stock_code": "053210",
-        "industry": "텔레비전 방송업",
-        "main_products": "위성방송서비스"
       },
       "alias_candidate": null,
       "universe_list": "BL",
@@ -5372,7 +5188,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -5428,7 +5244,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "유통",
+      "proposed_sector": "기타소비재",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -5560,34 +5376,6 @@
       ]
     },
     {
-      "name": "씨에스베어링",
-      "original_stock_code": "297090",
-      "verified_current_stock_code": "297090",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "기계",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "씨에스베어링",
-        "stock_code": "297090",
-        "industry": "일반 목적용 기계 제조업",
-        "main_products": "풍력용 선회베어링, 산업용 선회베어링"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "씨에스윈드",
       "original_stock_code": "112610",
       "verified_current_stock_code": "112610",
@@ -5596,7 +5384,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "에너지",
+      "proposed_sector": "기계",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -5878,12 +5666,10 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "기계",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: SFA"
-      ],
+      "proposed_sector": "디스플레이",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -6076,7 +5862,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -6104,7 +5890,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -6132,12 +5918,10 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: NC"
-      ],
+      "proposed_sector": "IT서비스",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -6162,7 +5946,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -6321,7 +6105,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "음식료",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -6425,34 +6209,6 @@
       ]
     },
     {
-      "name": "와이지엔터테인먼트",
-      "original_stock_code": "122870",
-      "verified_current_stock_code": "122870",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "미디어",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "와이지엔터테인먼트",
-        "stock_code": "122870",
-        "industry": "오디오물 출판 및 원판 녹음업",
-        "main_products": "음악 및 기타 오디오물 출판, 신인 아티스트 육성 및 매니지먼트"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
       "name": "우리금융지주",
       "original_stock_code": "316140",
       "verified_current_stock_code": "316140",
@@ -6517,7 +6273,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "반도체",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -6687,7 +6443,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "IT하드웨어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -6967,7 +6723,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "헬스케어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7079,7 +6835,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7135,7 +6891,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7203,7 +6959,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "기타소비재",
+      "proposed_sector": "음식료",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7355,7 +7111,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7470,7 +7226,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "음식료",
+      "proposed_sector": "헬스케어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7498,7 +7254,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "기타소비재",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7582,7 +7338,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "서비스엔터",
+      "proposed_sector": "IT서비스",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7666,7 +7422,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "철강금속",
+      "proposed_sector": "기계",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -7879,11 +7635,9 @@
       ],
       "news_monitored": true,
       "proposed_sector": "화학",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "별칭/중복 의심 항목과 원본 행 병합 전 사용자 확인 필요"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND official filing/list",
         "url": "https://kind.krx.co.kr/external/2026/04/02/000633/20260402001442/11011.htm",
@@ -7968,7 +7722,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "기계",
+      "proposed_sector": "IT하드웨어",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -8007,34 +7761,6 @@
         "stock_code": "028670",
         "industry": "해상 운송업",
         "main_products": "해상화물운송(외항,운수보관)"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "펄어비스",
-      "original_stock_code": "263750",
-      "verified_current_stock_code": "263750",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "서비스엔터",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "펄어비스",
-        "stock_code": "263750",
-        "industry": "소프트웨어 개발 및 공급업",
-        "main_products": "게임 개발 서비스(검은사막 및 붉은사막)"
       },
       "alias_candidate": null,
       "universe_list": "BL",
@@ -8108,7 +7834,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "2차전지",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -8417,11 +8143,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "증권",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "증권 사업 중심이지만 지주회사 구조"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -8447,11 +8171,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "자동차",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 한국단자공업"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -8477,7 +8199,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "proposed_sector": "에너지",
+      "proposed_sector": "화학",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -8506,7 +8228,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "자동차",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -8563,11 +8285,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "유틸리티",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 한국전력공사"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -8844,7 +8564,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "화학",
+      "proposed_sector": "반도체",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -8984,7 +8704,7 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "지주",
+      "proposed_sector": "건설건자재",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -9099,11 +8819,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "IT하드웨어",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 주요제품은 비금융지주회사로 표기, 사업 변동 확인 필요"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -9130,11 +8848,9 @@
       ],
       "news_monitored": true,
       "proposed_sector": "화학",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "화학과 태양광 에너지 사업이 혼재"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -9283,34 +8999,6 @@
         "stock_code": "195870",
         "industry": "전자부품 제조업",
         "main_products": "반도체 패키지용 Substrate"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "헥토파이낸셜",
-      "original_stock_code": "234340",
-      "verified_current_stock_code": "234340",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "IT서비스",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "헥토파이낸셜",
-        "stock_code": "234340",
-        "industry": "금융 지원 서비스업",
-        "main_products": "가상계좌중계, 간편현금결제"
       },
       "alias_candidate": null,
       "universe_list": "BL",
@@ -9605,7 +9293,7 @@
         "ChemHold"
       ],
       "news_monitored": true,
-      "proposed_sector": "지주",
+      "proposed_sector": "기타소비재",
       "classification_basis": "회사별 주요 사업 검토",
       "review_required": false,
       "review_reasons": [],
@@ -9635,11 +9323,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "자동차",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 현대자동차"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -9693,11 +9379,9 @@
       ],
       "news_monitored": false,
       "proposed_sector": "유통",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "면세 유통과 호텔 서비스 사이 선택 필요"
-      ],
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -9705,34 +9389,6 @@
         "stock_code": "008770",
         "industry": "기타 상품 전문 소매업",
         "main_products": "면세판매,관광숙박,외식사업,예식업"
-      },
-      "alias_candidate": null,
-      "universe_list": "BL",
-      "chemhold_member": false,
-      "telegram_disclosure_targets": [
-        "BL"
-      ]
-    },
-    {
-      "name": "화신",
-      "original_stock_code": "010690",
-      "verified_current_stock_code": "010690",
-      "dart_corp_code": null,
-      "disclosure_groups": [
-        "BAMK_BL"
-      ],
-      "news_monitored": false,
-      "proposed_sector": "자동차",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": false,
-      "review_reasons": [],
-      "official_listing_evidence": {
-        "source": "KRX KIND 상장법인목록",
-        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
-        "name": "화신",
-        "stock_code": "010690",
-        "industry": "자동차 신품 부품 제조업",
-        "main_products": "자동차엔진부품(ARM류,C/MBR류),자동차부품 제조"
       },
       "alias_candidate": null,
       "universe_list": "BL",
@@ -9780,12 +9436,10 @@
         "BAMK_BL"
       ],
       "news_monitored": false,
-      "proposed_sector": "IT서비스",
-      "classification_basis": "회사별 주요 사업 검토",
-      "review_required": true,
-      "review_reasons": [
-        "현재 KIND 회사명 표기가 다름: 효성 ITX"
-      ],
+      "proposed_sector": "유통",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)로 확정",
+      "review_required": false,
+      "review_reasons": [],
       "official_listing_evidence": {
         "source": "KRX KIND 상장법인목록",
         "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
@@ -9881,6 +9535,726 @@
         "main_products": "보툴리눔톡신, 필러"
       },
       "alias_candidate": null,
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "감성코퍼레이션",
+      "original_stock_code": "036620",
+      "verified_current_stock_code": "036620",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "IT서비스",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "감성코퍼레이션",
+        "stock_code": "036620"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "LS머트리얼즈",
+      "original_stock_code": "417200",
+      "verified_current_stock_code": "417200",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "IT하드웨어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "LS머트리얼즈",
+        "stock_code": "417200"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "쏠리드",
+      "original_stock_code": "050890",
+      "verified_current_stock_code": "050890",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "IT하드웨어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "쏠리드",
+        "stock_code": "050890"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "RF머트리얼즈",
+      "original_stock_code": "327260",
+      "verified_current_stock_code": "327260",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "IT하드웨어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "RF머트리얼즈",
+        "stock_code": "327260"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "동부건설",
+      "original_stock_code": "005960",
+      "verified_current_stock_code": "005960",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "건설건자재",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "동부건설",
+        "stock_code": "005960"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "대한전선",
+      "original_stock_code": "001440",
+      "verified_current_stock_code": "001440",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "기계",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "대한전선",
+        "stock_code": "001440"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "태광산업",
+      "original_stock_code": "003240",
+      "verified_current_stock_code": "003240",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "기타소비재",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "태광산업",
+        "stock_code": "003240"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "롯데관광개발",
+      "original_stock_code": "032350",
+      "verified_current_stock_code": "032350",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "미디어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "롯데관광개발",
+        "stock_code": "032350"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "로보티즈",
+      "original_stock_code": "108490",
+      "verified_current_stock_code": "108490",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "로보티즈",
+        "stock_code": "108490"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "브이엠",
+      "original_stock_code": "089970",
+      "verified_current_stock_code": "089970",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "브이엠",
+        "stock_code": "089970"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "기가비스",
+      "original_stock_code": "420770",
+      "verified_current_stock_code": "420770",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "기가비스",
+        "stock_code": "420770"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "샘씨엔에스",
+      "original_stock_code": "252990",
+      "verified_current_stock_code": "252990",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "샘씨엔에스",
+        "stock_code": "252990"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "세미파이브",
+      "original_stock_code": "490470",
+      "verified_current_stock_code": "490470",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "세미파이브",
+        "stock_code": "490470"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "네패스",
+      "original_stock_code": "033640",
+      "verified_current_stock_code": "033640",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "네패스",
+        "stock_code": "033640"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "씨엠티엑스",
+      "original_stock_code": "388210",
+      "verified_current_stock_code": "388210",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "씨엠티엑스",
+        "stock_code": "388210"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "넥스틴",
+      "original_stock_code": "348210",
+      "verified_current_stock_code": "348210",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "넥스틴",
+        "stock_code": "348210"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "삼양엔씨켐",
+      "original_stock_code": "482630",
+      "verified_current_stock_code": "482630",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "삼양엔씨켐",
+        "stock_code": "482630"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "케이뱅크",
+      "original_stock_code": "279570",
+      "verified_current_stock_code": "279570",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "은행",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "케이뱅크",
+        "stock_code": "279570"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "동서",
+      "original_stock_code": "026960",
+      "verified_current_stock_code": "026960",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "음식료",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "동서",
+        "stock_code": "026960"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "SNT홀딩스",
+      "original_stock_code": "036530",
+      "verified_current_stock_code": "036530",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "자동차",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "SNT홀딩스",
+        "stock_code": "036530"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "한화머시너리앤서비스홀딩스",
+      "original_stock_code": "0220W0",
+      "verified_current_stock_code": "0220W0",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "지주",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "한화머시너리앤서비스홀딩스",
+        "stock_code": "0220W0"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "풍산",
+      "original_stock_code": "103140",
+      "verified_current_stock_code": "103140",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "철강금속",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "풍산",
+        "stock_code": "103140"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "에이치브이엠",
+      "original_stock_code": "295310",
+      "verified_current_stock_code": "295310",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "철강금속",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "에이치브이엠",
+        "stock_code": "295310"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "제이에스링크",
+      "original_stock_code": "127120",
+      "verified_current_stock_code": "127120",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "철강금속",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "제이에스링크",
+        "stock_code": "127120"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "보로노이",
+      "original_stock_code": "310210",
+      "verified_current_stock_code": "310210",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "헬스케어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "보로노이",
+        "stock_code": "310210"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "알지노믹스",
+      "original_stock_code": "476830",
+      "verified_current_stock_code": "476830",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "헬스케어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "알지노믹스",
+        "stock_code": "476830"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "씨어스",
+      "original_stock_code": "458870",
+      "verified_current_stock_code": "458870",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "헬스케어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "씨어스",
+        "stock_code": "458870"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "덴티움",
+      "original_stock_code": "145720",
+      "verified_current_stock_code": "145720",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "헬스케어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "덴티움",
+        "stock_code": "145720"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "한스바이오메드",
+      "original_stock_code": "042520",
+      "verified_current_stock_code": "042520",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "헬스케어",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "한스바이오메드",
+        "stock_code": "042520"
+      },
+      "universe_list": "BL",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ]
+    },
+    {
+      "name": "네오팜",
+      "original_stock_code": "092730",
+      "verified_current_stock_code": "092730",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "BAMK_BL"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "화장품",
+      "classification_basis": "사용자 제공 BL 파일의 섹터(should be)",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "사용자 제공 BuyingListReport_20261207.xlsx",
+        "name": "네오팜",
+        "stock_code": "092730"
+      },
       "universe_list": "BL",
       "chemhold_member": false,
       "telegram_disclosure_targets": [
@@ -10029,6 +10403,99 @@
         "BL"
       ],
       "sector_confirmed_by_user": true
+    },
+    {
+      "name": "와이지엔터테인먼트",
+      "original_stock_code": "122870",
+      "verified_current_stock_code": "122870",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "JM"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "미디어",
+      "classification_basis": "회사별 주요 사업 검토",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "KRX KIND 상장법인목록",
+        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
+        "name": "와이지엔터테인먼트",
+        "stock_code": "122870",
+        "industry": "오디오물 출판 및 원판 녹음업",
+        "main_products": "음악 및 기타 오디오물 출판, 신인 아티스트 육성 및 매니지먼트"
+      },
+      "alias_candidate": null,
+      "universe_list": "JM",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ],
+      "former_source_groups": [
+        "BAMK_BL"
+      ]
+    },
+    {
+      "name": "가온칩스",
+      "original_stock_code": "399720",
+      "verified_current_stock_code": "399720",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "JM"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "반도체",
+      "classification_basis": "회사별 주요 사업 검토",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "KRX KIND 상장법인목록",
+        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
+        "name": "가온칩스",
+        "stock_code": "399720",
+        "industry": "반도체 제조업",
+        "main_products": "설계 솔루션 및 주문형 반도체"
+      },
+      "alias_candidate": null,
+      "universe_list": "JM",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ],
+      "former_source_groups": [
+        "BAMK_BL"
+      ]
+    },
+    {
+      "name": "펄어비스",
+      "original_stock_code": "263750",
+      "verified_current_stock_code": "263750",
+      "dart_corp_code": null,
+      "disclosure_groups": [
+        "JM"
+      ],
+      "news_monitored": false,
+      "proposed_sector": "서비스엔터",
+      "classification_basis": "회사별 주요 사업 검토",
+      "review_required": false,
+      "review_reasons": [],
+      "official_listing_evidence": {
+        "source": "KRX KIND 상장법인목록",
+        "url": "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
+        "name": "펄어비스",
+        "stock_code": "263750",
+        "industry": "소프트웨어 개발 및 공급업",
+        "main_products": "게임 개발 서비스(검은사막 및 붉은사막)"
+      },
+      "alias_candidate": null,
+      "universe_list": "JM",
+      "chemhold_member": false,
+      "telegram_disclosure_targets": [
+        "BL"
+      ],
+      "former_source_groups": [
+        "BAMK_BL"
+      ]
     }
   ],
   "news_only": [
