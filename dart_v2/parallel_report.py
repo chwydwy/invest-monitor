@@ -111,7 +111,7 @@ def read_v2(store):
     items = {r['receipt']: r for r in store.rows('SELECT * FROM items')}
     grades = {r['receipt']: r for r in store.rows('SELECT * FROM grades')}
     summaries = {r['receipt']: r for r in store.rows(
-        'SELECT receipt, state, output, input_chars, sent_chars, cut FROM summaries')}
+        'SELECT receipt, state, output, input_chars, sent_chars, cut, input_complete FROM summaries')}
     relations = {r['receipt']: r for r in store.rows('SELECT receipt, status, diff_available FROM relations')}
     out = {}
     for receipt, item in items.items():
@@ -125,7 +125,10 @@ def read_v2(store):
         out[receipt] = {'label': label, 'item': item, 'grade': grade, 'relation': relations.get(receipt),
                         'summary': (summary['output'] or '')[:EXCERPT] if summary and summary['output'] else None,
                         'input_chars': summary and summary['input_chars'],
-                        'truncated': bool(summary and summary['cut'])}
+                        'truncated': bool(summary and summary['cut']),
+                        'sent_chars': summary and summary['sent_chars'],
+                        # DART-011H: the rest of the document was not read, so its whole length is unknown
+                        'read_partially': bool(summary and summary['input_complete'] == 0)}
     return out
 
 
@@ -148,7 +151,8 @@ def compare(v1, v2, store, seed):
                      'diff_available': None if not (right and right['relation']) else bool(right['relation']['diff_available']),
                      'risk': risk(left[0], label) if left[0] in GRADES and label in GRADES else None,
                      'v1_summary': left[2], 'v2_summary': right and right['summary'],
-                     'input_truncated': bool(right and right['truncated']), 'input_chars': right and right['input_chars']})
+                     'input_truncated': bool(right and right['truncated']), 'input_chars': right and right['input_chars'],
+                     'sent_chars': right and right['sent_chars'], 'read_partially': bool(right and right['read_partially'])})
     graded_both = [r for r in rows if r['v1'] in GRADES and r['v2'] in GRADES]
     # DART-011C: bodies summarized from their front part are counted in their own column, not in the agreement.
     both = [r for r in graded_both if not r['input_truncated']]
@@ -176,9 +180,12 @@ def compare(v1, v2, store, seed):
         'ai_unavailable_rate': round(sum('ai_unavailable' in r['v2_reasons'] for r in graded) / len(graded), 4)
         if graded else None,
         'long_input': sum(r['v2_detail'] == 'input_over_tpm' for r in graded),
+        'body_too_large': sum(r['v2_detail'] == 'body_too_large' for r in graded),
         'input_truncated': {
             'count': len(truncated), 'rate': round(len(truncated) / len(graded), 4) if graded else None,
-            'input_chars': length_summary([r['input_chars'] for r in truncated]),
+            'input_chars': length_summary([r['input_chars'] for r in truncated if not r['read_partially']]),
+            'read_partially': sum(r['read_partially'] for r in truncated),   # whole length unknown (DART-011H)
+            'sent_chars': length_summary([r['sent_chars'] for r in truncated]),
             'both_graded': len(truncated_both), 'agreement': sum(r['v1'] == r['v2'] for r in truncated_both),
             'agreement_rate': (round(sum(r['v1'] == r['v2'] for r in truncated_both) / len(truncated_both), 4)
                                if truncated_both else None)},
@@ -207,7 +214,7 @@ def length_summary(values):
     values = sorted(v for v in values if v is not None)
     if not values:
         return {'count': 0}
-    buckets = Counter('40k-80k' if v < 80_000 else '80k-160k' if v < 160_000 else '160k+' for v in values)
+    buckets = Counter('under 80k' if v < 80_000 else '80k-160k' if v < 160_000 else '160k+' for v in values)
     return {'count': len(values), 'min': values[0], 'median': values[len(values) // 2], 'max': values[-1],
             'buckets': dict(buckets)}
 
@@ -261,10 +268,13 @@ def markdown(stats, judging, meta):
              f"- 비교 {stats['compared']}건, 양쪽 등급 있음 {stats['both_graded']}건, 일치 {stats['agreement']}건"
              f" (일치율 {stats['agreement_rate']})",
              f"- v2 review {stats['v2_review']}건 (비율 {stats['v2_review_rate']}), ai_unavailable "
-             f"{stats['ai_unavailable']}건, 긴 본문 {stats['long_input']}건",
+             f"{stats['ai_unavailable']}건, 긴 본문 {stats['long_input']}건, 본문 과대(body_too_large) "
+             f"{stats['body_too_large']}건",
              f"- 정정 {stats['corrections']}건, 차이 표 읽기 불가 {stats['diff_unavailable']}건",
              f"- 앞부분 입력(긴 본문) {stats['input_truncated']['count']}건 (비율 {stats['input_truncated']['rate']}),"
-             f" 원래 길이 {stats['input_truncated']['input_chars']}, 이 건들의 일치 "
+             f" 원래 길이 {stats['input_truncated']['input_chars']} (앞부분만 읽어 전체 길이 모름 "
+             f"{stats['input_truncated']['read_partially']}건), 보낸 길이 {stats['input_truncated']['sent_chars']},"
+             f" 이 건들의 일치 "
              f"{stats['input_truncated']['agreement']}/{stats['input_truncated']['both_graded']}"
              f" (일치율 {stats['input_truncated']['agreement_rate']}, 위 일치율에는 넣지 않음)",
              f"- critical 후보 {stats['critical_candidates']}건 (20건 이상: {stats['critical_candidates_enough']})",
