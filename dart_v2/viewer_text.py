@@ -120,10 +120,13 @@ def viewer_url(receipt, dcm, ele, offset, length, dtd):
             urlencode({'rcpNo': receipt, 'dcmNo': dcm, 'eleId': ele, 'offset': offset, 'length': length, 'dtd': dtd}))
 
 
-def convert(parts):
-    """parts: [{'part', 'toc', 'lines'}] -> (input text, used part numbers, omitted, scope)."""
+def convert(parts, many=None):
+    """parts: [{'part', 'toc', 'lines'}] -> (input text, used part numbers, omitted, scope).
+
+    `many` is whether the document has more than one part; it defaults to the parts given, and is passed
+    explicitly when only the first parts of a longer document were read (the rules depend on it)."""
     used, blocks, omitted, skipped = [], [], [], []
-    many = len(parts) > 1
+    many = len(parts) > 1 if many is None else many
     for p in parts:
         i, lines = p['part'], list(p['lines'])
         if many and lines and (lines[0] == COVER or any('작 성 책 임 자' in line for line in lines)):
@@ -152,27 +155,42 @@ def convert(parts):
     return '\n'.join(blocks).strip(), used, omitted, scope
 
 
-def read_document(receipt, get):
+def read_document(receipt, get, *, stop_after=None, max_gets=None):
     """Body text through an injected `get(url) -> (status, bytes, charset)`. Returns a dict or raises ReadError.
 
     Reads main.do once, then each part. The main page is also returned (as its version list only) so a
     correction can be linked without another GET.
+
+    `stop_after` (DART-011H): once the text of the parts read so far is longer than this many characters, the
+    remaining parts are not read (`complete` is then False). Later parts only append after earlier ones, so the
+    first `stop_after` characters are the same as with the whole document, and so is the front part cut from it.
+    `max_gets`: requests allowed for this document (main page included); more raises ReadError('body_too_large').
     """
     from .correction_link import parse_family
     page, evidence = _page(get, main_url(receipt))
     targets = document_parts(page, receipt)
     if not targets:
         raise ReadError('no_document_node')
+    many, gets, complete = len(targets) > 1, 1, True
     parts, sources = [], []
     for i, (toc, url) in enumerate(targets):
+        if max_gets is not None and gets >= max_gets:
+            raise ReadError('body_too_large')
         body, ev = _page(get, url)
+        gets += 1
         parts.append({'part': i, 'toc': toc, 'lines': text_lines(body)})
         sources.append(dict(ev, part=i, toc=toc))
-    text, used, omitted, scope = convert(parts)
+        if stop_after is not None and i + 1 < len(targets) and len(convert(parts, many)[0]) > stop_after:
+            complete = False
+            break
+    text, used, omitted, scope = convert(parts, many)
     if not text:
         raise ReadError('empty_body')
+    if not complete:
+        scope += f'. 앞 {stop_after:,}자를 넘은 뒤 남은 구역은 읽지 않음 ({len(parts)}/{len(targets)}개 구역)'
     return {'input': text, 'sources': sources, 'used_parts': used, 'omitted': omitted, 'scope': scope,
-            'family': parse_family(page), 'family_evidence': evidence}
+            'family': parse_family(page), 'family_evidence': evidence, 'complete': complete,
+            'parts_total': len(targets), 'parts_read': len(parts)}
 
 
 def read_family(receipt, get):
