@@ -95,6 +95,23 @@ class ReportTest(Base):
         sums = dict(reversed(line.split('  ')) for line in (report / 'SHA256SUMS.txt').read_text().splitlines())
         self.assertEqual(sums['report.md'], hashlib.sha256((report / 'report.md').read_bytes()).hexdigest())
 
+    def test_front_part_reads_and_too_large_bodies_are_shown(self):
+        with self.store.db() as db:   # DART-011H: the long body's rest was not read; one body was too large
+            db.execute("UPDATE summaries SET input_complete=0 WHERE receipt='20261204000105'")
+        pl.grade_review(self.store, '20261204000101', 'body_too_large', self.clock(), self.pinned)
+        out = pr.build_report(self.store, self.copy, self.home / 'report', seed=7, now=self.clock())
+        stats = out['stats']
+        self.assertEqual((stats['body_too_large'], stats['v2_review_by_reason']), (1, {'body_too_large': 1}))
+        self.assertEqual(stats['input_truncated']['read_partially'], 1)
+        self.assertEqual(stats['input_truncated']['input_chars'], {'count': 0})   # whole length unknown
+        self.assertEqual(stats['input_truncated']['sent_chars']['count'], 1)
+        rows = json.loads((self.home / 'report' / 'report.json').read_text(encoding='utf-8'))['rows']
+        row = next(r for r in rows if r['receipt'] == '20261204000105')
+        self.assertTrue(row['read_partially'] and row['input_truncated'])
+        md = (self.home / 'report' / 'report.md').read_text(encoding='utf-8')
+        self.assertIn('본문 과대(body_too_large) 1건', md)
+        self.assertIn('전체 길이 모름 1건', md)
+
     def test_judging_selection_is_reproducible_and_capped(self):
         rows = [{'receipt': f'2026120400{i:04d}', 'risk': 3} for i in range(40)]
         rows += [{'receipt': '20261204009991', 'risk': 1}, {'receipt': '20261204009992', 'risk': 2}]
