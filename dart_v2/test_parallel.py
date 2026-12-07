@@ -116,8 +116,8 @@ class PipelineTest(Base):
         self.assertEqual(self.grade('20261204000105')['final_grade'], 'normal')
         long = self.store.rows("SELECT * FROM summaries WHERE receipt='20261204000105'")[0]
         self.assertEqual((long['input_chars'], long['input_limit'], long['cut']),
-                         (len(BODIES['20261204000105']), 40_000, 'line'))
-        self.assertLessEqual(long['sent_chars'], 40_000)
+                         (len(BODIES['20261204000105']), 30_000, 'line'))
+        self.assertLessEqual(long['sent_chars'], 30_000)
         correction = self.grade('20261204000104')
         self.assertEqual(correction['model_grade'], 'critical')
         self.assertEqual((correction['rule_applied'], correction['final_with_rule']), (1, 'review'))
@@ -137,7 +137,7 @@ class PipelineTest(Base):
         self.assertEqual(len(self.calls), 6)
         self.assertEqual(self.store.rows('SELECT * FROM grades ORDER BY receipt'), before)
         self.assertEqual(json.loads(self.store.rows('SELECT pins FROM runs ORDER BY id LIMIT 1')[0]['pins'])
-                         ['input_chars'], 40_000)
+                         ['input_chars'], 30_000)
 
     def test_both_finals_match_the_engine(self):
         self.run_once()
@@ -189,7 +189,7 @@ class PipelineTest(Base):
         self.assertEqual((front, cut), ('\n'.join(['가' * 9] * 4), 'line'))
         self.assertTrue(text.startswith(front))
         self.assertEqual(pl.cut_input('짧은 머리\n' + '가' * 100, 50), ('짧은 머리\n' + '가' * 44, 'char'))
-        self.assertEqual(pl.input_limit(environ={}), 40_000)
+        self.assertEqual(pl.input_limit(environ={}), 30_000)
         self.assertEqual(pl.input_limit(environ={pl.INPUT_CHARS_ENV: '50000'}), 50_000)
         self.assertEqual(pl.input_limit(30_000, environ={pl.INPUT_CHARS_ENV: '50000'}), 30_000)
         for bad in (999, 400_001):
@@ -222,6 +222,55 @@ class PipelineTest(Base):
             self.clock.now += 60
         self.assertEqual(self.grade('20261204000101')['detail'], 'body_unavailable')
         self.assertEqual(self.grade('20261204000101')['final_grade'], 'review')
+
+    def test_the_run_request_cap_does_not_use_up_body_attempts(self):
+        def capped(receipt):
+            raise vt.ReadError('request_cap')
+        for _ in range(pl.BODY_ATTEMPTS + 2):
+            out = self.run_once([ITEMS[0]], reader=capped, transport=False)
+            self.assertEqual(out['bodies'], {'body_deferred': 1})
+            self.clock.now += 60
+        row = self.store.rows("SELECT state, reason, body_attempts FROM items WHERE receipt='20261204000101'")[0]
+        self.assertEqual(row, {'state': 'body', 'reason': 'request_cap', 'body_attempts': 0})
+        self.assertIsNone(self.grade('20261204000101'))
+        self.run_once(None, transport=False)   # the next run with requests left reads it as usual
+        self.assertEqual(self.state('20261204000101')['state'], 'summary')
+        # Other read errors still count.
+        def broken(receipt):
+            raise vt.ReadError('http_500')
+        self.run_once([ITEMS[3]], reader=broken, transport=False)
+        self.assertEqual(self.store.rows("SELECT body_attempts FROM items WHERE receipt='20261204000104'")[0]
+                         ['body_attempts'], 1)
+
+    def test_a_body_too_large_for_one_run_is_review_at_once(self):
+        def too_large(receipt):
+            raise vt.ReadError('body_too_large')
+        out = self.run_once([ITEMS[0]], reader=too_large, transport=False)
+        self.assertEqual(out['bodies'], {'body_too_large': 1})
+        grade = self.grade('20261204000101')
+        self.assertEqual((grade['detail'], grade['final_grade']), ('body_too_large', 'review'))
+        self.assertEqual(self.state('20261204000101'), {'state': 'graded', 'reason': 'body_too_large'})
+
+    def test_a_front_part_read_is_recorded_as_incomplete(self):
+        whole = pl.fixed_reader(BODIES)
+
+        def front(receipt):
+            return dict(whole(receipt), complete=receipt != '20261204000105')
+        self.run_once(reader=front)
+        long = self.store.rows("SELECT * FROM summaries WHERE receipt='20261204000105'")[0]
+        self.assertEqual((long['input_complete'], long['cut'], long['input_chars']),
+                         (0, 'line', len(BODIES['20261204000105'])))
+        self.assertEqual(self.store.rows("SELECT complete FROM bodies WHERE receipt='20261204000105'")[0]
+                         ['complete'], 0)
+        short = self.store.rows("SELECT input_complete FROM summaries WHERE receipt='20261204000101'")[0]
+        self.assertEqual(short['input_complete'], 1)
+
+    def test_live_readers_stop_after_the_front_part_and_limit_each_document(self):
+        seen = {}
+        with patch.object(vt, 'read_document', lambda r, get, **kw: seen.update(kw) or {}):
+            pl.live_readers(pl.Http(self.store, max_requests=60), 30_000)['reader']('20261204000101')
+        self.assertEqual(seen, {'stop_after': 30_000, 'max_gets': pl.DOC_GETS})
+        self.assertEqual(pl.DOC_GETS, 20)
 
 
 class FailureTest(Base):
@@ -452,6 +501,18 @@ class CollectionTest(Base):
         with self.assertRaises(vt.ReadError) as raised:
             http.get(pl.RSS_URL)
         self.assertEqual(raised.exception.reason, 'request_cap')
+
+    def test_a_redirect_target_is_logged_without_its_query(self):
+        from urllib.error import HTTPError
+        http = pl.Http(self.store, max_requests=5, clock=Clock(), sleep=lambda s: None)
+        moved = HTTPError(pl.RSS_URL, 302, 'Found',
+                          {'Location': 'https://dart.fss.or.kr/error/notice.do?rcpNo=1&key=x#frag'}, None)
+        with patch.object(http.opener, 'open', side_effect=moved):
+            self.assertEqual(http.get('https://dart.fss.or.kr/report/viewer.do?rcpNo=20261204000101')[0], 302)
+        row = self.store.rows('SELECT status, location FROM gets')[0]
+        self.assertEqual(row, {'status': 302, 'location': 'dart.fss.or.kr/error/notice.do'})
+        self.assertIsNone(pl.redirect_path(None))
+        self.assertEqual(pl.redirect_path('/dsaf001/main.do?rcpNo=1'), '/dsaf001/main.do')
 
 
 class TimeTest(unittest.TestCase):
