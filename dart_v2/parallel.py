@@ -6,7 +6,8 @@ Separation from v1 (checked by tests):
   so v2 keeps exactly the v1 target set;
 - its own database (never analysis.sqlite3 / dashboard_outbox.sqlite3, never in the temp folder);
 - its own Gemini key (DPAPI on Windows, a 600 file or an environment variable on Linux), never v1 settings;
-- nothing is sent anywhere: results stay in the database, local reports and local contract JSONL files.
+- nothing is sent anywhere unless delivery is switched on (DART-012B, `delivery.py`): then a final grade is
+  offered once to the v1 dashboard outbox table (INSERT OR IGNORE); there is no Telegram.
 
 Flow per disclosure (DESIGN 2): v1 target filter -> earnings branch (queue, no AI) -> body from the public viewer
 -> types -> correction link and diff (recorded only) -> Flash-Lite summary -> number trace -> Decision v3 ->
@@ -35,6 +36,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfoNotFoundError
 
+from . import delivery as dl
 from . import grade_engine as ge
 from . import viewer_text as vt
 from .correction_diff import summarize as diff_summarize, to_record as diff_record
@@ -314,7 +316,7 @@ class Store:
         if os.name != 'nt':
             os.chmod(self.path.parent, 0o700)
         with self.db() as db:
-            db.executescript(SCHEMA)
+            db.executescript(SCHEMA + dl.SCHEMA)
             added = {'summaries': (('input_chars', 'INTEGER'), ('sent_chars', 'INTEGER'),   # DART-011C
                                    ('input_limit', 'INTEGER'), ('cut', 'TEXT'),
                                    ('input_complete', 'INTEGER')),                          # DART-011H
@@ -991,8 +993,11 @@ def carry_over(store, now, pinned):
 
 def run_once(store, *, rules, pinned, clock=time.time, sleep=time.sleep, rss=None, live=False, reader=None,
              family_reader=None, list_reader=None, transport=None, max_items=15, run_caps=None, mode='replay',
-             input_chars=DEFAULT_INPUT_CHARS):
-    """Collect, filter, read bodies, then summaries and decisions oldest first. Returns a result dict."""
+             input_chars=DEFAULT_INPUT_CHARS, outbox=None, environ=None):
+    """Collect, filter, read bodies, then summaries and decisions oldest first. Returns a result dict.
+
+    In live mode with delivery switched on, retryable failures are sent back once and new final grades are
+    offered to the dashboard outbox at the end of the run."""
     started = clock()
     result = {'mode': mode, 'started_kst': kst_text(started), 'input_chars': input_chars}
     with store.db() as db:
@@ -1002,6 +1007,9 @@ def run_once(store, *, rules, pinned, clock=time.time, sleep=time.sleep, rss=Non
                                              v1_root=str(rules.root))))).lastrowid
     with run_lock(store, started):
         result['recovered_reservations'] = recover_reservations(store, started)
+        on, since = dl.active(store, environ) if mode == 'live' else (False, None)
+        if on:
+            result['retries'] = dl.schedule_retries(store, since, clock())
         if rss is not None:
             try:
                 content = rss() if callable(rss) else rss
@@ -1036,6 +1044,8 @@ def run_once(store, *, rules, pinned, clock=time.time, sleep=time.sleep, rss=Non
             except Halt as halt:
                 result['halt'] = str(halt)
         result['ai'] = steps
+        if on:
+            result['delivery'] = dl.deliver(store, outbox, since, clock())
         result['states'] = {r['state']: r['n'] for r in store.rows('SELECT state, COUNT(*) AS n FROM items GROUP BY state')}
     with store.db() as db:
         db.execute('UPDATE runs SET finished=?, result=? WHERE id=?', (clock(), json.dumps(result), run_id))
@@ -1137,7 +1147,7 @@ def status(store, now=None):
             'calls_today': {r['model']: r['n'] for r in calls}, 'daily_cap': DAILY_CAP,
             'stop': store.get('stop'), 'pause_until_kst': kst_text(store.get('pause_until')),
             'open_gaps': store.rows('SELECT COUNT(*) AS n FROM gaps WHERE recovered_at IS NULL')[0]['n'],
-            'last_24h': last_day(store, now),
+            'last_24h': last_day(store, now), 'delivery': dl.summary(store),
             'last_run': (store.rows('SELECT started, finished, mode, result FROM runs ORDER BY id DESC LIMIT 1') or [None])[0]}
 
 
@@ -1222,6 +1232,10 @@ def main(argv=None):
     report.add_argument('--out', required=True)
     report.add_argument('--seed', type=int, default=20261208)
     commands.add_parser('status')
+    deliver = commands.add_parser('delivery', help='dashboard delivery switch (DART-012B); no option shows it')
+    switch = deliver.add_mutually_exclusive_group()
+    switch.add_argument('--on', action='store_true', help='offer grades made from now on to the outbox')
+    switch.add_argument('--off', action='store_true', help='grades only (parallel behaviour)')
     stop = commands.add_parser('stop')
     stop.add_argument('--reason', default='operator')
     stop.add_argument('--clear', action='store_true')
@@ -1240,6 +1254,11 @@ def main(argv=None):
         store = Store(Path(args.db) if args.db else default)
         if args.command == 'status':
             print(json.dumps(status(store), ensure_ascii=False, indent=1, default=str))
+            return 0
+        if args.command == 'delivery':
+            if args.on or args.off:
+                dl.switch(store, args.on, time.time())
+            print(json.dumps(dl.summary(store), ensure_ascii=False, indent=1))
             return 0
         if args.command == 'stop':
             print(json.dumps({'stop': set_stop(store, args.reason, time.time(), args.clear)}, ensure_ascii=False))
@@ -1283,7 +1302,8 @@ def main(argv=None):
             out = run_once(store, rules=rules, pinned=pinned, rss=readers.get('rss'), live=args.live,
                            reader=readers.get('reader'), family_reader=readers.get('family_reader'),
                            list_reader=readers.get('list_reader'), transport=transport, max_items=args.max_items,
-                           mode='live' if args.live else 'dry-run' if args.dry_run else 'replay', input_chars=chars)
+                           mode='live' if args.live else 'dry-run' if args.dry_run else 'replay', input_chars=chars,
+                           outbox=os.environ.get(dl.OUTBOX_ENV))
         text = json.dumps(out, ensure_ascii=False, indent=1)
         print(text.replace(key, '[REDACTED]') if key else text)
         return 0 if 'halt' not in out or out['halt'] in ('run_cap', 'daily_cap', 'paused') else 3
