@@ -10,7 +10,7 @@ Separation from v1 (checked by tests):
   offered once to the v1 dashboard outbox table (INSERT OR IGNORE); there is no Telegram.
 
 Flow per disclosure (DESIGN 2): v1 target filter -> earnings branch (queue, no AI) -> body from the public viewer
--> types -> correction link and diff (recorded only) -> Flash-Lite summary -> number trace -> Decision v3 ->
+-> types -> correction link and diff (recorded only) -> Flash-Lite summary -> number trace -> Decision (criteria v4) ->
 grade engine with the pinned policy v3. Each correction also gets the "correction + critical -> review" final as
 a second, after-the-fact column. AI failures, budget exhaustion after 24 hours, unreadable bodies and inputs over
 half the Flash-Lite TPM end as `review`; nothing is turned into `exclude` by a failure.
@@ -46,8 +46,8 @@ from .earnings import Targets, classify as classify_earnings
 from .gemini_budget import Limits, Result, minute_wait
 from .gemini_contract import DECISION, FLASH, Response, flash_call, usage
 from .gemini_trial import ENDPOINTS, _classify, _post
-from .importance_eval import (CHOICES, CRITERIA_SHA256, INSTRUCTIONS, PROMPT_VERSION_V3, candidate_flags,
-                              candidate_numbers, decision_request_v3, load_criteria)
+from .importance_eval import (CHOICES, CRITERIA_V4_SHA256, INSTRUCTIONS, PROMPT_VERSION_V3, PROMPT_VERSION_V4,
+                              candidate_flags, candidate_numbers, decision_request_v3, load_criteria_v4)
 from .number_trace import trace
 from .replay import RSS_CREATOR
 from .summary_eval import PROMPT, PROMPT_VERSION, digest, format_ok, prompt_for
@@ -290,7 +290,7 @@ def pins():
         raise ValueError('pinned policy is not v3')
     if file_hash(RULES) != RULES_SHA256:
         raise ValueError('type rules differ from the pinned rules')
-    criteria = load_criteria()
+    criteria = load_criteria_v4()   # DART-012B: Decision criteria v4 (v3 file kept for comparison/rollback)
     if digest(PROMPT) != SUMMARY_PROMPT_SHA256 or PROMPT_VERSION != 'dart005-summary-v1':
         raise ValueError('summary prompt differs from the pinned prompt')
     decision_text = INSTRUCTIONS + '\n' + json.dumps(CHOICES, ensure_ascii=False, sort_keys=True)
@@ -300,8 +300,8 @@ def pins():
             'record': {'format': FORMAT, 'policy_file_sha256': POLICY_FILE_SHA256,
                        'policy_sha256': ge.policy_sha256(policy), 'policy_version': policy['version'],
                        'engine_version': ge.ENGINE_VERSION, 'rules_sha256': RULES_SHA256,
-                       'criteria_sha256': CRITERIA_SHA256, 'summary_prompt': PROMPT_VERSION,
-                       'summary_prompt_sha256': SUMMARY_PROMPT_SHA256, 'decision_prompt': PROMPT_VERSION_V3,
+                       'criteria_sha256': CRITERIA_V4_SHA256, 'summary_prompt': PROMPT_VERSION,
+                       'summary_prompt_sha256': SUMMARY_PROMPT_SHA256, 'decision_prompt': PROMPT_VERSION_V4,
                        'decision_instructions_sha256': DECISION_INSTRUCTIONS_SHA256,
                        'daily_cap': DAILY_CAP, 'models': [FLASH, DECISION]}}
 
@@ -966,7 +966,7 @@ def engine_input(store, receipt):
         types=tuple(json.loads(item['types'] or '["other"]')), is_correction=bool(item['is_correction']),
         summary_state=summary['state'] if summary and summary['state'] in ge.SUMMARY_STATES else 'missing',
         number_flags=json.loads(summary['flags']) if summary and summary['flags'] else {}, decision=answer,
-        meta={'prompt_version': PROMPT_VERSION_V3, 'criteria_sha256': CRITERIA_SHA256, 'rules_sha256': RULES_SHA256,
+        meta={'prompt_version': PROMPT_VERSION_V4, 'criteria_sha256': CRITERIA_V4_SHA256, 'rules_sha256': RULES_SHA256,
               'summary_sha256': summary and summary['output_sha256'],
               'request_sha256': decision and decision['request_sha256'],
               'decided_at_utc': decision and decision['decided_at'] and utc_text(decision['decided_at'])})

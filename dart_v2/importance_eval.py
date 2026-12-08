@@ -294,23 +294,34 @@ CRITERIA_SHA256 = '3102f952341dd547b881afb4e314c0ab8d7eac349c416ab4015a0acb72c9b
 CRITERIA_HEADER = '[공시 유형별 기준]'
 
 
-def validate_criteria(data):
+# DART-012B: policy v4 minimal edition (anchors and directions, no numeric cut-offs). v3 stays unchanged; the
+# only format difference is that 'other' may carry text (ownership-change, guidance and shelf-supplement filings).
+PROMPT_VERSION_V4 = 'dart012-decision-v4'
+CRITERIA_V4 = FIXTURES / 'dart012_criteria_v4.json'
+CRITERIA_V4_SHA256 = '3e63ab71a0c3f4b32c190f0f9f96bee1c69d5f36875383abdb7492823684c359'
+
+
+def validate_criteria(data, prompt_version=PROMPT_VERSION_V3):
     from .disclosure_type import CRITERIA_TYPES
     types = data.get('types') if isinstance(data, dict) else None
-    if (data.get('prompt_version') != PROMPT_VERSION_V3 or not isinstance(types, dict) or
+    if (data.get('prompt_version') != prompt_version or not isinstance(types, dict) or
             set(types) != set(CRITERIA_TYPES) or
             any(not isinstance(v, dict) or not isinstance(v.get('text'), str) or not isinstance(v.get('status'), str)
-                for v in types.values()) or types['other']['text'] != ''):
+                for v in types.values()) or (prompt_version == PROMPT_VERSION_V3 and types['other']['text'] != '')):
         raise ValueError('criteria do not match the DART-007 format')
     return data
 
 
-def load_criteria(path=CRITERIA, expected_sha256=CRITERIA_SHA256):
-    """Frozen DART-007 criteria. The hash is computed on LF line endings and must match."""
+def load_criteria_v4():
+    return load_criteria(CRITERIA_V4, CRITERIA_V4_SHA256, PROMPT_VERSION_V4)
+
+
+def load_criteria(path=CRITERIA, expected_sha256=CRITERIA_SHA256, prompt_version=PROMPT_VERSION_V3):
+    """Frozen criteria (DART-007 v3 by default). The hash is computed on LF line endings and must match."""
     raw = Path(path).read_bytes().replace(b'\r\n', b'\n')
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
-        raise ValueError('criteria hash differs from the frozen DART-007 criteria')
-    return validate_criteria(json.loads(raw.decode('utf-8')))
+        raise ValueError('criteria hash differs from the frozen criteria')
+    return validate_criteria(json.loads(raw.decode('utf-8')), prompt_version)
 
 
 def build_decision_instructions(types, criteria):

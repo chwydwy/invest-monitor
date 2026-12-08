@@ -231,3 +231,32 @@ class DeliveryTest(Base):
         with redirect_stdout(buffer):
             pl.main(['--db', db, 'status'])
         self.assertIn('delivery', json.loads(buffer.getvalue()))
+
+
+class PolicyV4Test(Base):
+    def test_runner_pins_criteria_v4_and_keeps_v3(self):
+        from . import importance_eval as ie
+        record = pl.pins()['record']
+        self.assertEqual((record['decision_prompt'], record['criteria_sha256']),
+                         ('dart012-decision-v4', ie.CRITERIA_V4_SHA256))
+        self.assertEqual(record['policy_version'], 'dart008-policy-v3-provisional')   # engine thresholds unchanged
+        v3 = ie.load_criteria()
+        self.assertEqual(v3['types']['convertible_bond']['text'],
+                         '전환사채·교환사채·신주인수권부사채 발행 공시는 일반으로 판단하세요.')
+        v4 = ie.load_criteria_v4()
+        self.assertNotIn('일반으로 판단하세요', v4['types']['convertible_bond']['text'])
+        self.assertIn('2천억', v4['types']['convertible_bond']['text'])
+        self.assertIn('3% 수준', v4['types']['supply_contract']['text'])
+        self.assertIn('알림 제외', v4['types']['other']['text'])
+        changed = {k for k in v3['types'] if v3['types'][k]['text'] != v4['types'][k]['text']}
+        self.assertEqual(changed, {'convertible_bond', 'supply_contract', 'correction', 'other'})
+        # 'other' now gets a criteria paragraph; v3 'other' stays the bare instructions.
+        self.assertEqual(ie.build_decision_instructions(['other'], v3), ie.INSTRUCTIONS)
+        self.assertIn(v4['types']['other']['text'], ie.build_decision_instructions(['other'], v4))
+
+    def test_v4_file_is_pinned(self):
+        from . import importance_eval as ie
+        with self.assertRaises(ValueError):
+            ie.load_criteria(ie.CRITERIA_V4, ie.CRITERIA_SHA256, ie.PROMPT_VERSION_V4)
+        with self.assertRaises(ValueError):
+            ie.load_criteria(ie.CRITERIA_V4, ie.CRITERIA_V4_SHA256)   # v3 format check refuses v4
